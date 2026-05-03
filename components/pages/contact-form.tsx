@@ -70,9 +70,9 @@ export function ContactForm() {
     return (
       <div className="lg:col-span-2 flex items-center justify-center">
         <div className="text-center space-y-4">
-          <div className="text-5xl font-display">✓</div>
-          <h3 className="text-2xl font-display">Message received!</h3>
-          <p className="text-muted-foreground">
+          <div className="text-4xl md:text-5xl font-display">✓</div>
+          <h3 className="text-xl md:text-2xl font-display">Message received!</h3>
+          <p className="text-sm md:text-base text-muted-foreground">
             Thanks for reaching out. We&apos;ll get back to you within 24 hours.
           </p>
         </div>
@@ -84,7 +84,7 @@ export function ContactForm() {
     <form onSubmit={handleSubmit} className="lg:col-span-2 space-y-6">
       {/* Name */}
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">
+        <label className="block text-base md:text-sm font-medium text-foreground mb-2">
           Name *
         </label>
         <Input
@@ -101,7 +101,7 @@ export function ContactForm() {
 
       {/* Email */}
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">
+        <label className="block text-base md:text-sm font-medium text-foreground mb-2">
           Email *
         </label>
         <Input
@@ -118,7 +118,7 @@ export function ContactForm() {
 
       {/* Company */}
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">
+        <label className="block text-base md:text-sm font-medium text-foreground mb-2">
           Company
         </label>
         <Input
@@ -131,13 +131,13 @@ export function ContactForm() {
 
       {/* Project Type */}
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">
+        <label className="block text-base md:text-sm font-medium text-foreground mb-2">
           Project Type *
         </label>
         <select
           value={formData.projectType}
           onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-          className={`w-full px-4 py-2.5 rounded-lg border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20 ${
+          className={`w-full px-4 py-3 md:py-2 h-10 md:h-9 rounded-lg border bg-background text-base md:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20 ${
             errors.projectType ? 'border-red-500' : 'border-foreground/20'
           }`}
         >
@@ -156,7 +156,7 @@ export function ContactForm() {
 
       {/* Message */}
       <div>
-        <label className="block text-sm font-medium text-foreground mb-2">
+        <label className="block text-base md:text-sm font-medium text-foreground mb-2">
           Message *
         </label>
         <Textarea
@@ -164,7 +164,7 @@ export function ContactForm() {
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           placeholder="Tell us about your project and what you're looking to achieve"
           rows={6}
-          className={`${errors.message ? 'border-red-500' : ''}`}
+          className={`min-h-40 md:min-h-48 ${errors.message ? 'border-red-500' : ''}`}
         />
         {errors.message && (
           <p className="text-red-500 text-sm mt-1">{errors.message}</p>
@@ -175,7 +175,7 @@ export function ContactForm() {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full bg-foreground hover:bg-foreground/90 text-background py-6 text-base rounded-lg"
+        className="w-full bg-foreground hover:bg-foreground/90 text-background h-12 md:h-10 text-base md:text-sm rounded-lg"
       >
         {isSubmitting ? 'Sending...' : 'Send message'}
       </Button>

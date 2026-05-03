@@ -24,6 +24,12 @@ export const metadata: Metadata = {
   title: 'Dimensity Labs™ - Digital Product & AI Integration Studio',
   description: 'Premium digital agency building transformative web, mobile, and AI-powered solutions for enterprise clients and ambitious startups.',
   generator: 'v0.app',
+  viewport: {
+    width: 'device-width',
+    initialScale: 1,
+    maximumScale: 5,
+    userScalable: true,
+  },
 }
 
 export default function RootLayout({
