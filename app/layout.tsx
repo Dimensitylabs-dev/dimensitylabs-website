@@ -21,8 +21,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'COMPUTE - AI Agents for Distributed Computing',
-  description: 'Deploy autonomous AI agents on distributed infrastructure. Offload complex tasks to intelligent workers that run 24/7.',
+  title: 'Dimensity Labs™ - Digital Product & AI Integration Studio',
+  description: 'Premium digital agency building transformative web, mobile, and AI-powered solutions for enterprise clients and ambitious startups.',
   generator: 'v0.app',
 }
 

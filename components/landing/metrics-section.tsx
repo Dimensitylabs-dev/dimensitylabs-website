@@ -4,25 +4,25 @@ import { useEffect, useState, useRef } from "react";
 
 const metrics = [
   { 
-    value: 12847392, 
-    suffix: "", 
+    value: 150, 
+    suffix: "+", 
     prefix: "",
-    label: "Tasks completed today",
-    sublabel: "by 23,847 active agents",
+    label: "Projects delivered",
+    sublabel: "across 25+ countries",
   },
   { 
-    value: 99, 
-    suffix: ".99%", 
+    value: 98, 
+    suffix: "%", 
     prefix: "",
-    label: "Availability",
-    sublabel: "across all regions",
+    label: "Client satisfaction",
+    sublabel: "average rating",
   },
   { 
-    value: 340, 
-    suffix: "ms", 
-    prefix: "<",
-    label: "Average execution",
-    sublabel: "p99 latency",
+    value: 8, 
+    suffix: "yrs", 
+    prefix: "",
+    label: "Industry expertise",
+    sublabel: "since 2016",
   },
 ];
 

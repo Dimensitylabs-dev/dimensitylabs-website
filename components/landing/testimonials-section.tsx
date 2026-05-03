@@ -5,32 +5,32 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const testimonials = [
   {
-    quote: "Our agents handle 80% of our customer support tickets autonomously. The ROI was immediate.",
-    author: "Sarah Chen",
+    quote: "Dimensity Labs completely transformed our digital presence. Their understanding of both design and technology is unmatched.",
+    author: "Victoria Hoffman",
+    role: "CEO",
+    company: "Nebula Ventures",
+    metric: { value: "3x", label: "Revenue growth" },
+  },
+  {
+    quote: "The team delivered our AI-powered platform in 4 months. Quality, speed, and professionalism at every step.",
+    author: "David Park",
+    role: "Founder",
+    company: "Synapse AI",
+    metric: { value: "4mo", label: "Delivery timeline" },
+  },
+  {
+    quote: "Working with Dimensity Labs was like having a world-class tech team on staff. Highly recommended.",
+    author: "Amanda Chen",
+    role: "Product Director",
+    company: "Orbital Systems",
+    metric: { value: "98%", label: "Satisfaction score" },
+  },
+  {
+    quote: "They didn't just build our app—they helped us think strategically about product and growth.",
+    author: "James Montgomery",
     role: "CTO",
-    company: "Meridian Labs",
-    metric: { value: "80%", label: "Ticket resolution" },
-  },
-  {
-    quote: "We deployed research agents that work 24/7. They surface insights we'd never find manually.",
-    author: "Marcus Webb",
-    role: "Head of Research",
-    company: "Flux Systems",
-    metric: { value: "10x", label: "Research output" },
-  },
-  {
-    quote: "The multi-agent orchestration is incredible. Complex workflows that took weeks now run in hours.",
-    author: "Elena Rodriguez",
-    role: "VP Engineering",
-    company: "Beacon AI",
-    metric: { value: "40x", label: "Faster workflows" },
-  },
-  {
-    quote: "Security was our biggest concern. The sandboxing and audit trails gave us full confidence.",
-    author: "James Liu",
-    role: "CISO",
-    company: "Prism Analytics",
-    metric: { value: "0", label: "Security incidents" },
+    company: "Vertex Labs",
+    metric: { value: "50k+", label: "Active users" },
   },
 ];
 
@@ -99,8 +99,8 @@ export function TestimonialsSection() {
             <h2 className={`text-4xl lg:text-5xl font-display transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}>
-              Trusted by teams
-              <span className="text-background/40"> worldwide.</span>
+              Loved by clients
+              <span className="text-background/40"> globally.</span>
             </h2>
           </div>
           

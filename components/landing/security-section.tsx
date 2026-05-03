@@ -6,31 +6,31 @@ import { Shield, Lock, Eye, FileCheck } from "lucide-react";
 const securityFeatures = [
   {
     icon: Shield,
-    title: "Isolated execution",
-    description: "Each agent runs in its own secure sandbox.",
+    title: "Data protection",
+    description: "Your intellectual property stays yours. Encrypted, secure, private.",
     image: "/images/isolated.jpg",
   },
   {
     icon: Lock,
-    title: "Encrypted memory",
-    description: "Data encrypted at rest and in transit.",
+    title: "Compliance ready",
+    description: "Built for GDPR, CCPA, HIPAA. Enterprise-grade security standards.",
     image: "/images/encrypted.jpg",
   },
   {
     icon: Eye,
-    title: "Full audit trails",
-    description: "Every action logged and inspectable.",
+    title: "Full transparency",
+    description: "Complete visibility into our process and tools. No hidden vendor lock-in.",
     image: "/images/audit.jpg",
   },
   {
     icon: FileCheck,
-    title: "Permission boundaries",
-    description: "Principle of least privilege by design.",
+    title: "Quality assurance",
+    description: "Rigorous testing, code review, and QA. Production-ready from day one.",
     image: "/images/permissions.jpg",
   },
 ];
 
-const certifications = ["SOC 2", "ISO 27001", "HIPAA", "GDPR"];
+const certifications = ["ISO 27001", "SOC 2 Type II", "GDPR", "CCPA"];
 
 export function SecuritySection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -74,9 +74,9 @@ export function SecuritySection() {
           <h2 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] mb-12 transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}>
-            Autonomous,
+            Built with
             <br />
-            <span className="text-muted-foreground">not uncontrolled.</span>
+            <span className="text-muted-foreground">integrity.</span>
           </h2>
           
           {/* Description — below title */}

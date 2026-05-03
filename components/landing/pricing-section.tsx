@@ -5,48 +5,48 @@ import { ArrowRight, Check, Zap } from "lucide-react";
 
 const plans = [
   {
-    name: "Explorer",
-    description: "For tinkering and small automations",
-    price: { monthly: 0, annual: 0 },
+    name: "Startup",
+    description: "Perfect for MVPs and early-stage companies",
+    price: { monthly: 9999, annual: 99999 },
     features: [
-      "3 concurrent agents",
-      "1,000 tasks/month",
-      "Community support",
-      "Basic logging",
-      "Public integrations",
+      "Up to 100k MAU",
+      "2 core products",
+      "4 week timeline",
+      "Post-launch support",
+      "Standard infrastructure",
     ],
-    cta: "Start free",
+    cta: "Get started",
     highlight: false,
   },
   {
-    name: "Builder",
-    description: "For teams shipping with agents",
-    price: { monthly: 79, annual: 65 },
+    name: "Growth",
+    description: "Best for scaling businesses with ambition",
+    price: { monthly: 19999, annual: 199999 },
     features: [
-      "25 concurrent agents",
-      "50,000 tasks/month",
-      "Priority support",
-      "Full audit trails",
-      "Private integrations",
-      "Team workspaces",
-      "Custom agent roles",
+      "Up to 1M MAU",
+      "Unlimited products",
+      "Custom timeline",
+      "6 months dedicated support",
+      "Premium infrastructure",
+      "AI integration",
+      "Team collaboration",
     ],
-    cta: "Start trial",
+    cta: "Schedule call",
     highlight: true,
   },
   {
-    name: "Scale",
-    description: "For agent-first organizations",
+    name: "Enterprise",
+    description: "For large organizations with custom needs",
     price: { monthly: null, annual: null },
     features: [
-      "Unlimited agents",
-      "Unlimited tasks",
-      "24/7 dedicated support",
-      "On-premise deployment",
-      "SLA guarantee",
-      "Custom LLM routing",
-      "Advanced security",
-      "Dedicated compute",
+      "Unlimited MAU",
+      "Custom scope",
+      "Custom timeline",
+      "12 months support",
+      "Enterprise infrastructure",
+      "On-premise options",
+      "Advanced analytics",
+      "Dedicated account team",
     ],
     cta: "Contact sales",
     highlight: false,
@@ -83,9 +83,9 @@ export function PricingSection() {
             <h2 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
-              Pay for
+              Investment
               <br />
-              <span className="text-stroke">results.</span>
+              <span className="text-stroke">that scales.</span>
             </h2>
           </div>
           

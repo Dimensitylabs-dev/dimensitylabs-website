@@ -4,23 +4,23 @@ import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 const footerLinks = {
-  Product: [
-    { name: "Agent capabilities", href: "#features" },
-    { name: "How it works", href: "#how-it-works" },
-    { name: "Pricing", href: "#pricing" },
-    { name: "Integrations", href: "#integrations" },
+  Services: [
+    { name: "Web Development", href: "#services" },
+    { name: "Mobile Apps", href: "#services" },
+    { name: "AI Integration", href: "#services" },
+    { name: "Design & UX", href: "#services" },
   ],
-  Developers: [
-    { name: "Documentation", href: "#developers" },
-    { name: "Agent SDK", href: "#" },
-    { name: "API Reference", href: "#developers" },
-    { name: "Status", href: "#" },
+  Studio: [
+    { name: "Our Process", href: "#process" },
+    { name: "Case Studies", href: "#work" },
+    { name: "Pricing", href: "#pricing" },
+    { name: "Clients", href: "#clients" },
   ],
   Company: [
-    { name: "About", href: "#" },
+    { name: "About us", href: "#" },
     { name: "Blog", href: "#" },
     { name: "Careers", href: "#", badge: "Hiring" },
-    { name: "Contact", href: "#" },
+    { name: "Contact", href: "#contact" },
   ],
   Legal: [
     { name: "Privacy", href: "#" },
@@ -115,8 +115,8 @@ export function FooterSection() {
             {/* Brand Column */}
             <div className="col-span-2">
               <a href="#" className="inline-flex items-center gap-2 mb-6">
-                <span className="text-2xl font-display text-white">COMPUTE</span>
-                <span className="text-xs text-white/40 font-mono">TM</span>
+                <span className="text-2xl font-display text-white">DIMENSITY</span>
+                <span className="text-xs text-white/40 font-mono">LABS™</span>
               </a>
 
               <p className="text-white/50 leading-relaxed mb-8 max-w-xs text-sm">

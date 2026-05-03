@@ -5,27 +5,27 @@ import { useEffect, useRef, useState } from "react";
 const features = [
   {
     number: "01",
-    title: "Autonomous Execution",
-    description: "Deploy AI agents that work independently. They analyze, decide, and execute complex multi-step tasks without human intervention.",
-    stats: { value: "99.7%", label: "task completion" },
+    title: "Web & Mobile Development",
+    description: "Native iOS, Android, and responsive web applications built with cutting-edge frameworks. We craft pixel-perfect experiences that users love.",
+    stats: { value: "150+", label: "apps launched" },
   },
   {
     number: "02",
-    title: "Distributed Computing",
-    description: "Offload compute-heavy tasks to our global network. Your agents run on optimized infrastructure across 50+ regions worldwide.",
-    stats: { value: "50+", label: "global regions" },
+    title: "AI Integration & Automation",
+    description: "Embed generative AI, machine learning, and intelligent automation into your products. From LLM integration to custom AI solutions.",
+    stats: { value: "40+", label: "AI projects" },
   },
   {
     number: "03",
-    title: "Multi-Agent Orchestration",
-    description: "Coordinate teams of specialized agents. They communicate, delegate, and collaborate to solve complex problems together.",
-    stats: { value: "1000x", label: "parallel execution" },
+    title: "Design & UX Strategy",
+    description: "Strategic design thinking that drives business outcomes. User research, prototyping, and design systems that scale with your product.",
+    stats: { value: "500k+", label: "users impacted" },
   },
   {
     number: "04",
-    title: "Secure Sandboxing",
-    description: "Each agent runs in isolated environments. Full audit trails, encrypted execution, and zero data leakage between tasks.",
-    stats: { value: "0", label: "data breaches" },
+    title: "Digital Transformation",
+    description: "Modernize legacy systems and unlock new revenue streams through digital innovation. Cloud migration, APIs, and platform architecture.",
+    stats: { value: "35+", label: "enterprise clients" },
   },
 ];
 
@@ -147,7 +147,7 @@ export function FeaturesSection() {
 
   return (
     <section
-      id="features"
+      id="services"
       ref={sectionRef}
       className="relative py-24 lg:py-32 overflow-hidden"
     >
