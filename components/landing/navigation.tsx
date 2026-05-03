@@ -5,11 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { name: "Work",          href: "#work"           },
-  { name: "Services",      href: "#services"       },
+  { name: "Work",          href: "/work"           },
+  { name: "Services",      href: "/services"       },
+  { name: "About",         href: "/about"          },
   { name: "Process",       href: "#process"        },
-  { name: "Clients",       href: "#clients"        },
-  { name: "Contact",       href: "#contact"        },
+  { name: "Contact",       href: "/contact"        },
 ];
 
 export function Navigation() {
@@ -45,7 +45,7 @@ export function Navigation() {
           }`}
         >
           {/* Logo */}
-          <a href="#" className="flex items-center gap-2 group">
+          <a href="/" className="flex items-center gap-2 group">
             <span className={`font-display tracking-tight transition-all duration-500 ${isScrolled ? "text-xl text-foreground" : "text-2xl text-white"}`}>DIMENSITY</span>
             <span className={`font-mono transition-all duration-500 ${isScrolled ? "text-[10px] mt-0.5 text-muted-foreground" : "text-xs mt-1 text-white/60"}`}>LABS™</span>
           </a>
@@ -66,7 +66,7 @@ export function Navigation() {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
-            <a href="#" className={`transition-all duration-500 ${isScrolled ? "text-xs text-foreground/70 hover:text-foreground" : "text-sm text-white/70 hover:text-white"}`}>
+            <a href="/contact" className={`transition-all duration-500 ${isScrolled ? "text-xs text-foreground/70 hover:text-foreground" : "text-sm text-white/70 hover:text-white"}`}>
               Book a call
             </a>
             <Button

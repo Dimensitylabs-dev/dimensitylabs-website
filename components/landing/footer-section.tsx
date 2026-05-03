@@ -5,27 +5,27 @@ import { useEffect, useRef } from "react";
 
 const footerLinks = {
   Services: [
-    { name: "Web Development", href: "#services" },
-    { name: "Mobile Apps", href: "#services" },
-    { name: "AI Integration", href: "#services" },
-    { name: "Design & UX", href: "#services" },
+    { name: "Web Development", href: "/services" },
+    { name: "Mobile Apps", href: "/services" },
+    { name: "AI Integration", href: "/services" },
+    { name: "Design & UX", href: "/services" },
   ],
   Studio: [
     { name: "Our Process", href: "#process" },
-    { name: "Case Studies", href: "#work" },
-    { name: "Pricing", href: "#pricing" },
-    { name: "Clients", href: "#clients" },
+    { name: "Case Studies", href: "/work" },
+    { name: "Services", href: "/services" },
+    { name: "Portfolio", href: "/work" },
   ],
   Company: [
-    { name: "About us", href: "#" },
+    { name: "About us", href: "/about" },
     { name: "Blog", href: "#" },
     { name: "Careers", href: "#", badge: "Hiring" },
-    { name: "Contact", href: "#contact" },
+    { name: "Contact", href: "/contact" },
   ],
   Legal: [
     { name: "Privacy", href: "#" },
     { name: "Terms", href: "#" },
-    { name: "Security", href: "#security" },
+    { name: "Security", href: "#" },
   ],
 };
 
@@ -114,7 +114,7 @@ export function FooterSection() {
           <div className="grid grid-cols-2 md:grid-cols-6 gap-12 lg:gap-8">
             {/* Brand Column */}
             <div className="col-span-2">
-              <a href="#" className="inline-flex items-center gap-2 mb-6">
+              <a href="/" className="inline-flex items-center gap-2 mb-6">
                 <span className="text-2xl font-display text-white">DIMENSITY</span>
                 <span className="text-xs text-white/40 font-mono">LABS™</span>
               </a>
