@@ -18,21 +18,21 @@ const footerLinks = {
   ],
   Company: [
     { name: "About us", href: "/about" },
-    { name: "Blog", href: "#" },
-    { name: "Careers", href: "#", badge: "Hiring" },
+    { name: "Blog", href: "https://blog.dimensitylabs.com" },
+    { name: "Careers", href: "mailto:careers@dimensitylabs.com", badge: "Hiring" },
     { name: "Contact", href: "/contact" },
   ],
   Legal: [
-    { name: "Privacy", href: "#" },
-    { name: "Terms", href: "#" },
-    { name: "Security", href: "#" },
+    { name: "Privacy", href: "https://dimensitylabs.com/privacy" },
+    { name: "Terms", href: "https://dimensitylabs.com/terms" },
+    { name: "Security", href: "https://dimensitylabs.com/security" },
   ],
 };
 
 const socialLinks = [
-  { name: "Twitter", href: "#" },
-  { name: "GitHub", href: "#" },
-  { name: "LinkedIn", href: "#" },
+  { name: "Twitter", href: "https://twitter.com/dimensitylabs" },
+  { name: "GitHub", href: "https://github.com/dimensitylabs" },
+  { name: "LinkedIn", href: "https://linkedin.com/company/dimensitylabs" },
 ];
 
 function AnimatedWaveCanvas() {
@@ -120,7 +120,7 @@ export function FooterSection() {
               </a>
 
               <p className="text-white/50 leading-relaxed mb-8 max-w-xs text-sm">
-                Autonomous AI agents for distributed computing. Delegate complex tasks to intelligent workers.
+                Honest. Senior-only. No shortcuts. Founded in 2024.
               </p>
 
               {/* Social Links */}
@@ -167,15 +167,8 @@ export function FooterSection() {
         {/* Bottom Bar */}
         <div className="py-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-white/30">
-            &copy; 2025 COMPUTE. All rights reserved.
+            &copy; 2025 Dimensity Labs™. All rights reserved.
           </p>
-
-          <div className="flex items-center gap-4 text-sm text-white/30">
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#eca8d6]" />
-              All agents operational
-            </span>
-          </div>
         </div>
       </div>
     </footer>

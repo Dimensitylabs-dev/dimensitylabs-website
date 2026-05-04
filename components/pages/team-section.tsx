@@ -4,76 +4,46 @@ import { useEffect, useState } from 'react';
 
 const teamMembers = [
   {
-    name: "Alex Thompson",
-    role: "CEO & Co-founder",
-    bio: "Product visionary with 10+ years building digital products. Previously led engineering at Vercel.",
-    specialty: "Product Strategy"
+    name: "[Founder 1 Name]",
+    role: "Founder & CEO",
+    bio: "Built and shipped products at scale. Experienced in product strategy, architecture decisions, and what actually matters to users.",
+    specialty: "Product & Strategy"
   },
   {
-    name: "Maya Patel",
-    role: "CTO & Co-founder",
-    bio: "Full-stack engineer obsessed with scalability and developer experience. Built infrastructure for 500k+ users.",
-    specialty: "Engineering"
+    name: "[Founder 2 Name]",
+    role: "Founder & CTO",
+    bio: "Full-stack engineer. Deep expertise in scalable architecture, database design, and shipping products that don't break.",
+    specialty: "Engineering & Backend"
   },
   {
-    name: "James Chen",
-    role: "Creative Director & Co-founder",
-    bio: "Award-winning designer with a background in brand strategy. Believes design is about solving problems.",
-    specialty: "Design & UX"
+    name: "[Senior Engineer Name]",
+    role: "Senior Full-Stack Engineer",
+    bio: "10+ years experience. Works across frontend, backend, and infrastructure. No BS approach to code quality.",
+    specialty: "Full-Stack Development"
   },
   {
-    name: "Sarah Johnson",
+    name: "[Design Lead Name]",
+    role: "Lead Designer",
+    bio: "Focuses on product thinking before pixels. Ensures every design decision serves user and business goals.",
+    specialty: "Product Design"
+  },
+  {
+    name: "[Senior Engineer Name]",
     role: "Senior Frontend Engineer",
-    bio: "React specialist with deep knowledge of modern web architecture. Passionate about performance and accessibility.",
-    specialty: "Frontend"
+    bio: "React and Next.js specialist. Obsessed with performance, accessibility, and code that's actually maintainable.",
+    specialty: "Frontend & Performance"
   },
   {
-    name: "Marcus Rodriguez",
-    role: "Senior Backend Engineer",
-    bio: "Database expert and systems designer. Loves building APIs that developers enjoy using.",
-    specialty: "Backend"
-  },
-  {
-    name: "Emma Wilson",
-    role: "Product Designer",
-    bio: "User-centered designer focused on creating intuitive interfaces. Conducts extensive user research for every project.",
-    specialty: "UI/UX Design"
-  },
-  {
-    name: "David Kim",
+    name: "[Mobile Engineer Name]",
     role: "Mobile Engineer",
-    bio: "React Native and Swift specialist. Built native apps with millions of downloads.",
+    bio: "Builds iOS and Android apps that work reliably. Experience shipping to production with millions of users.",
     specialty: "Mobile Development"
   },
   {
-    name: "Jessica Lee",
-    role: "AI/ML Engineer",
-    bio: "Machine learning expert specializing in LLM integration and custom AI solutions.",
-    specialty: "AI Integration"
-  },
-  {
-    name: "Tom Brady",
-    role: "QA & DevOps",
-    bio: "Ensures quality across all projects. Infrastructure expert building reliable systems.",
-    specialty: "QA & DevOps"
-  },
-  {
-    name: "Nina Gupta",
-    role: "Project Manager",
-    bio: "Keeps projects on track and teams communicating. Passionate about client success.",
-    specialty: "Project Management"
-  },
-  {
-    name: "Lucas Santos",
-    role: "Frontend Engineer",
-    bio: "Talented developer specializing in interactive experiences and animation.",
-    specialty: "Frontend"
-  },
-  {
-    name: "Ava Martinez",
-    role: "UX Researcher",
-    bio: "Conducts user research and usability testing. Data-driven approach to design decisions.",
-    specialty: "Research"
+    name: "[Operations Name]",
+    role: "Operations & Growth",
+    bio: "Handles projects, clients, and making sure everything runs smoothly. The glue that holds us together.",
+    specialty: "Operations"
   }
 ];
 
@@ -93,10 +63,10 @@ export function TeamSection() {
             isVisible ? "opacity-100" : "opacity-0"
           }`}>
             <h2 className="text-5xl md:text-6xl font-display leading-tight">
-              The team
+              Just the senior team
             </h2>
             <p className="text-xl text-muted-foreground mt-6">
-              35+ talented individuals passionate about building exceptional digital products.
+              No juniors. No middle-layers. Everyone who works on your project is someone whose work you&apos;d recognize.
             </p>
           </div>
 

@@ -30,7 +30,7 @@ const securityFeatures = [
   },
 ];
 
-const certifications = ["ISO 27001", "SOC 2 Type II", "GDPR", "CCPA"];
+const certifications = ["GDPR-aware", "CCPA-aware", "NDA-first"];
 
 export function SecuritySection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -84,7 +84,7 @@ export function SecuritySection() {
             isVisible ? "opacity-100" : "opacity-0"
           }`}>
             <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl">
-              Your agents are powerful but constrained. Enterprise-grade security ensures they only do what you allow.
+              We take data protection, transparency, and quality seriously on every project.
             </p>
           </div>
         </div>
@@ -109,11 +109,7 @@ export function SecuritySection() {
             </div>
             
             <div className="relative z-10">
-              <span className="font-mono text-sm text-muted-foreground">Active protection</span>
-              <div className="mt-8">
-                <span className="text-7xl lg:text-8xl font-display">0</span>
-                <span className="block text-muted-foreground mt-2">Security incidents this year</span>
-              </div>
+              <span className="font-mono text-sm text-muted-foreground">Enterprise-grade security</span>
             </div>
             
             {/* Certification badges */}

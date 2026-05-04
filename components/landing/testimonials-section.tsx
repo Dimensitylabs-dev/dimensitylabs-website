@@ -5,32 +5,32 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const testimonials = [
   {
-    quote: "Dimensity Labs completely transformed our digital presence. Their understanding of both design and technology is unmatched.",
-    author: "Victoria Hoffman",
-    role: "CEO",
-    company: "Nebula Ventures",
-    metric: { value: "3x", label: "Revenue growth" },
-  },
-  {
-    quote: "The team delivered our AI-powered platform in 4 months. Quality, speed, and professionalism at every step.",
-    author: "David Park",
+    quote: "Finally, an agency that doesn't oversell. Honest about timelines, realistic about budgets, and they actually deliver.",
+    author: "Name Withheld",
     role: "Founder",
-    company: "Synapse AI",
-    metric: { value: "4mo", label: "Delivery timeline" },
+    company: "Stealth Startup",
+    metric: { value: "5mo", label: "Launch timeline" },
   },
   {
-    quote: "Working with Dimensity Labs was like having a world-class tech team on staff. Highly recommended.",
-    author: "Amanda Chen",
-    role: "Product Director",
-    company: "Orbital Systems",
-    metric: { value: "98%", label: "Satisfaction score" },
-  },
-  {
-    quote: "They didn't just build our app—they helped us think strategically about product and growth.",
-    author: "James Montgomery",
+    quote: "We appreciate the no-BS approach. No inflated promises, no bait-and-switch. They do what they say.",
+    author: "Name Withheld",
     role: "CTO",
-    company: "Vertex Labs",
-    metric: { value: "50k+", label: "Active users" },
+    company: "Growth-Stage Company",
+    metric: { value: "90%", label: "On-budget delivery" },
+  },
+  {
+    quote: "Senior engineers only. No juniors hiding behind seniority. The team quality is immediately obvious.",
+    author: "Name Withheld",
+    role: "Founder & CEO",
+    company: "Series B Company",
+    metric: { value: "100%", label: "Senior team" },
+  },
+  {
+    quote: "Working with founders who deeply understand product and engineering. Rare to find both in one studio.",
+    author: "Name Withheld",
+    role: "Product Director",
+    company: "Enterprise SaaS",
+    metric: { value: "6mo", label: "Product to 10k users" },
   },
 ];
 
@@ -99,8 +99,8 @@ export function TestimonialsSection() {
             <h2 className={`text-4xl lg:text-5xl font-display transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}>
-              Loved by clients
-              <span className="text-background/40"> globally.</span>
+              What our clients
+              <span className="text-background/40"> say.</span>
             </h2>
           </div>
           

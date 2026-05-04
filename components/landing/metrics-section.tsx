@@ -4,25 +4,25 @@ import { useEffect, useState, useRef } from "react";
 
 const metrics = [
   { 
-    value: 150, 
+    value: 10, 
     suffix: "+", 
     prefix: "",
-    label: "Projects delivered",
-    sublabel: "across 25+ countries",
+    label: "Founding clients",
+    sublabel: "handpicked partnerships",
   },
   { 
-    value: 98, 
+    value: 20, 
+    suffix: "+", 
+    prefix: "",
+    label: "Countries",
+    sublabel: "active across",
+  },
+  { 
+    value: 100, 
     suffix: "%", 
     prefix: "",
-    label: "Client satisfaction",
-    sublabel: "average rating",
-  },
-  { 
-    value: 8, 
-    suffix: "yrs", 
-    prefix: "",
-    label: "Industry expertise",
-    sublabel: "since 2016",
+    label: "Senior team",
+    sublabel: "no juniors, no outsourcing",
   },
 ];
 
@@ -259,9 +259,9 @@ export function MetricsSection() {
             <h2 className={`text-6xl md:text-7xl lg:text-[140px] font-display tracking-tight leading-[0.95] transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
-              Real-time
+              Honest
               <br />
-              <span className="text-muted-foreground">agent metrics.</span>
+              <span className="text-muted-foreground">metrics only.</span>
             </h2>
           </div>
         </div>
@@ -324,15 +324,11 @@ export function MetricsSection() {
           ))}
         </div>
 
-        {/* Bottom ticker */}
-        <div className={`mt-16 pt-8 border-t border-foreground/10 flex flex-wrap items-center gap-x-12 gap-y-4 text-sm font-mono text-muted-foreground transition-all duration-1000 delay-500 ${
+        {/* Bottom tagline */}
+        <div className={`mt-16 pt-8 border-t border-foreground/10 text-sm font-mono text-muted-foreground transition-all duration-1000 delay-500 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}>
-          <span>OpenAI GPT-4 Turbo</span>
-          <span>Anthropic Claude 3</span>
-          <span>Mistral Large</span>
-          <span>Llama 3</span>
-          <span className="text-foreground">+12 more models</span>
+          <span>No inflated projections. No fake testimonials. No empty promises.</span>
         </div>
       </div>
     </section>

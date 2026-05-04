@@ -6,56 +6,56 @@ import { Button } from '@/components/ui/button';
 const caseStudies = [
   {
     id: 1,
-    title: "Nebula Ventures Platform",
+    title: "Investment Platform (Confidential)",
     category: "web",
-    description: "Full-stack investment management platform for a venture capital firm.",
-    metrics: { value: "3x", label: "faster deal analysis" },
-    tags: ["React", "Next.js", "PostgreSQL", "AI Integration"],
+    description: "Full-stack platform helping institutional clients manage complex investment workflows. Built with senior engineers only. NDA prevents public discussion.",
+    metrics: { value: "2yr", label: "ongoing partnership" },
+    tags: ["React", "Next.js", "PostgreSQL", "AWS"],
     image: "Portfolio case study showing modern SaaS interface design"
   },
   {
     id: 2,
-    title: "Synapse AI Mobile App",
+    title: "Mobile Analytics App (Confidential)",
     category: "mobile",
-    description: "Native iOS and Android app for real-time AI-powered analytics.",
-    metrics: { value: "50k+", label: "active users" },
-    tags: ["React Native", "TypeScript", "Firebase", "ML Models"],
+    description: "Native iOS and Android app for real-time data analysis. Client chose us for technical depth and long-term reliability over quick solutions.",
+    metrics: { value: "18mo", label: "active development" },
+    tags: ["React Native", "TypeScript", "Firebase"],
     image: "Professional portfolio image of mobile application screens"
   },
   {
     id: 3,
-    title: "Orbital Systems Dashboard",
+    title: "B2B SaaS Dashboard (Confidential)",
     category: "web",
-    description: "Real-time monitoring and control system for satellite operations.",
-    metrics: { value: "24/7", label: "uptime achieved" },
-    tags: ["Next.js", "WebSockets", "AWS", "D3.js"],
+    description: "Enterprise dashboard handling complex workflows for a Series B company. Focused on performance and scalability from day one.",
+    metrics: { value: "1.5yr", label: "live production" },
+    tags: ["Next.js", "Node.js", "PostgreSQL"],
     image: "Portfolio image of real-time data visualization dashboard"
   },
   {
     id: 4,
-    title: "Vertex Labs SaaS",
+    title: "Portfolio Soon",
     category: "saas",
-    description: "B2B SaaS platform connecting teams across enterprises.",
-    metrics: { value: "500+", label: "enterprise clients" },
-    tags: ["Next.js", "Node.js", "PostgreSQL", "Stripe"],
+    description: "We're building a portfolio section. Currently most clients are under NDA. Public examples coming as agreements allow.",
+    metrics: { value: "Ask us", label: "about our work" },
+    tags: ["Under NDA", "Contact for details"],
     image: "Corporate SaaS product interface portfolio showcase"
   },
   {
     id: 5,
-    title: "Meridian eCommerce",
+    title: "Portfolio Coming",
     category: "web",
-    description: "High-performance e-commerce platform with AI-powered recommendations.",
-    metrics: { value: "8M", label: "annual revenue" },
-    tags: ["Next.js", "Shopify", "Machine Learning", "CDN"],
+    description: "Our clients prefer confidentiality. We respect that. Drop us a line and we can discuss our experience in your specific domain.",
+    metrics: { value: "10+", label: "active clients" },
+    tags: ["Confidential partnerships"],
     image: "E-commerce product catalog with search functionality"
   },
   {
     id: 6,
-    title: "Flux Systems Mobile",
+    title: "More Details Available",
     category: "mobile",
-    description: "Fitness tracking app with social features and wearable integration.",
-    metrics: { value: "100k", label: "downloads" },
-    tags: ["React Native", "Wearables", "Health APIs", "Cloud Sync"],
+    description: "Schedule a call with our founders. They can walk through specific projects and how we approach problems in your space.",
+    metrics: { value: "Book now", label: "30 minute call" },
+    tags: ["Founder discussion", "Custom deep-dives"],
     image: "Mobile fitness app with activity tracking interface"
   },
 ];
@@ -97,57 +97,16 @@ export function CaseStudies() {
           ))}
         </div>
 
-        {/* Case Studies Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filteredStudies.map((study, index) => (
-            <div
-              key={study.id}
-              className={`group cursor-pointer transition-all duration-700 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-              }`}
-              style={{ transitionDelay: `${index * 100}ms` }}
-            >
-              <a href="#" className="block">
-                {/* Image placeholder */}
-                <div className="relative overflow-hidden rounded-lg bg-foreground/5 aspect-video mb-6 group-hover:bg-foreground/10 transition-colors">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-center text-muted-foreground/50 px-4">
-                      <p className="text-sm font-mono">{study.image}</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="space-y-3">
-                  <h3 className="text-2xl font-display text-foreground group-hover:text-foreground/80 transition-colors">
-                    {study.title}
-                  </h3>
-                  
-                  <p className="text-muted-foreground text-sm leading-relaxed">
-                    {study.description}
-                  </p>
-
-                  {/* Metrics */}
-                  <div className="flex items-center gap-2 pt-2">
-                    <span className="text-lg font-semibold text-foreground">{study.metrics.value}</span>
-                    <span className="text-sm text-muted-foreground">{study.metrics.label}</span>
-                  </div>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2 pt-4">
-                    {study.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-3 py-1 rounded-full bg-foreground/5 text-xs text-muted-foreground border border-foreground/10"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </a>
-            </div>
-          ))}
+        {/* Case Studies Coming Soon */}
+        <div className="col-span-full text-center py-24">
+          <p className="text-sm text-muted-foreground font-mono mb-4">04 — Selected work</p>
+          <h2 className="text-3xl font-medium mb-6">Case studies coming soon.</h2>
+          <p className="text-muted-foreground max-w-md mx-auto mb-8">
+            We&apos;re documenting our first client projects. In the meantime, book a call to hear directly about our current work.
+          </p>
+          <a href="/contact" className="inline-flex items-center gap-2 border border-border px-5 py-2.5 rounded-full text-sm hover:bg-accent transition-colors">
+            Book a call →
+          </a>
         </div>
       </div>
     </section>

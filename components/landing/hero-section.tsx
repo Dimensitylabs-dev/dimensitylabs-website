@@ -185,12 +185,8 @@ export function HeroSection() {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
-            <span className="block whitespace-nowrap">Digital products we</span>
-            <span className="block whitespace-nowrap">
-              <span className="relative inline-block">
-                <BlurWord word={words[wordIndex]} trigger={wordIndex} />
-              </span>
-            </span>
+            <span className="block whitespace-nowrap">Digital products</span>
+            <span className="block whitespace-nowrap">we build.</span>
           </h1>
         </div>
         </div>
@@ -204,9 +200,9 @@ export function HeroSection() {
       >
         <div className="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-start gap-6 sm:gap-10 lg:gap-20">
           {[
-            { value: "150+", label: "projects delivered" },
-            { value: "35+", label: "team members" },
-            { value: "8yrs", label: "industry expertise" },
+            { value: "10+", label: "founding clients" },
+            { value: "100%", label: "senior team" },
+            { value: "2024", label: "founded" },
           ].map((stat) => (
             <div key={stat.label} className="flex flex-col gap-2">
               <span className="text-3xl lg:text-4xl font-display text-white">{stat.value}</span>
