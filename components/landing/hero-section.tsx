@@ -202,7 +202,7 @@ export function HeroSection() {
           {[
             { value: "10+", label: "founding clients" },
             { value: "100%", label: "senior team" },
-            { value: "2024", label: "founded" },
+            { value: "2025", label: "founded" },
           ].map((stat) => (
             <div key={stat.label} className="flex flex-col gap-2">
               <span className="text-3xl lg:text-4xl font-display text-white">{stat.value}</span>

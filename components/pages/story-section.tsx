@@ -20,7 +20,7 @@ export function StorySection() {
               Our story
             </span>
             <h2 className="text-5xl md:text-6xl font-display mt-4 leading-tight">
-              Founded in 2024 by engineers who won&apos;t compromise.
+              Founded in 2025 by engineers who won&apos;t compromise.
             </h2>
           </div>
 
@@ -49,7 +49,7 @@ export function StorySection() {
           {/* Core metrics */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-8 mt-16 pt-16 border-t border-foreground/10">
             {[
-              { value: "2024", label: "Founded" },
+              { value: "2025", label: "Founded" },
               { value: "10+", label: "Founding clients" },
               { value: "20+", label: "Countries" },
               { value: "100%", label: "Senior engineers" },

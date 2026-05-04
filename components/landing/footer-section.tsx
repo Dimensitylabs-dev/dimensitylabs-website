@@ -2,6 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 
 const footerLinks = {
   Services: [
@@ -23,9 +24,9 @@ const footerLinks = {
     { name: "Contact", href: "/contact" },
   ],
   Legal: [
-    { name: "Privacy", href: "https://dimensitylabs.com/privacy" },
-    { name: "Terms", href: "https://dimensitylabs.com/terms" },
-    { name: "Security", href: "https://dimensitylabs.com/security" },
+    { name: "Privacy", href: "https://dimensitylabs.dev/privacy" },
+    { name: "Terms", href: "https://dimensitylabs.dev/terms" },
+    { name: "Security", href: "https://dimensitylabs.dev/security" },
   ],
 };
 
@@ -93,7 +94,7 @@ function AnimatedWaveCanvas() {
 
 export function FooterSection() {
   return (
-    <footer className="relative bg-black">
+    <footer className="relative bg-black" aria-label="Site footer">
       {/* Panoramic banner image */}
       <div className="relative w-full h-[340px] md:h-[420px] overflow-hidden">
         <img
@@ -114,13 +115,13 @@ export function FooterSection() {
           <div className="grid grid-cols-2 md:grid-cols-6 gap-12 lg:gap-8">
             {/* Brand Column */}
             <div className="col-span-2">
-              <a href="/" className="inline-flex items-center gap-2 mb-6">
+              <Link href="/" className="inline-flex items-center gap-2 mb-6">
                 <span className="text-2xl font-display text-white">DIMENSITY</span>
                 <span className="text-xs text-white/40 font-mono">LABS™</span>
-              </a>
+              </Link>
 
               <p className="text-white/50 leading-relaxed mb-8 max-w-xs text-sm">
-                Honest. Senior-only. No shortcuts. Founded in 2024.
+                Honest. Senior-only. No shortcuts. Founded in 2025.
               </p>
 
               {/* Social Links */}
@@ -129,6 +130,8 @@ export function FooterSection() {
                   <a
                     key={link.name}
                     href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="text-sm text-white/40 hover:text-white transition-colors flex items-center gap-1 group"
                   >
                     {link.name}

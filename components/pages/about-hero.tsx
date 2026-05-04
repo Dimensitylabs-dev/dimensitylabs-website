@@ -34,7 +34,7 @@ export function AboutHero() {
           <p className={`text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed transition-all duration-1000 delay-100 ${
             isVisible ? "opacity-100" : "opacity-0"
           }`}>
-            We started Dimensity Labs in 2024 because great digital products need great design AND great engineering working together from day one. This is our story.
+            We started Dimensity Labs in 2025 because great digital products need great design AND great engineering working together from day one. This is our story.
           </p>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import React from "react"
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
@@ -20,16 +20,68 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains'
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://dimensitylabs.dev'
+
 export const metadata: Metadata = {
-  title: 'Dimensity Labs™ - Digital Product & AI Integration Studio',
-  description: 'Premium digital agency building transformative web, mobile, and AI-powered solutions for enterprise clients and ambitious startups.',
-  generator: 'v0.app',
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 5,
-    userScalable: true,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'Dimensity Labs™ — Digital Product & AI Integration Studio',
+    template: '%s | Dimensity Labs™',
   },
+  description:
+    'Premium digital agency building transformative web, mobile, and AI-powered solutions for enterprise clients and ambitious startups. Senior-only team, founded 2025.',
+  keywords: [
+    'digital agency',
+    'AI integration',
+    'web development',
+    'mobile app development',
+    'UX design',
+    'digital transformation',
+    'machine learning solutions',
+    'product studio',
+  ],
+  authors: [{ name: 'Dimensity Labs', url: SITE_URL }],
+  creator: 'Dimensity Labs',
+  publisher: 'Dimensity Labs',
+  robots: { index: true, follow: true },
+  alternates: { canonical: SITE_URL },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: SITE_URL,
+    siteName: 'Dimensity Labs',
+    title: 'Dimensity Labs™ — Digital Product & AI Integration Studio',
+    description:
+      'Premium digital agency building transformative web, mobile, and AI-powered solutions for enterprise clients and ambitious startups.',
+    images: [
+      {
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: 'Dimensity Labs — Digital Product & AI Integration Studio',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    site: '@dimensitylabs',
+    creator: '@dimensitylabs',
+    title: 'Dimensity Labs™ — Digital Product & AI Integration Studio',
+    description:
+      'Premium digital agency building transformative web, mobile, and AI-powered solutions.',
+    images: [`${SITE_URL}/og-image.png`],
+  },
+  icons: {
+    icon: '/icon.svg',
+    apple: '/apple-icon.png',
+  },
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
 }
 
 export default function RootLayout({
@@ -40,6 +92,41 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@graph': [
+                {
+                  '@type': 'Organization',
+                  '@id': `${SITE_URL}/#organization`,
+                  name: 'Dimensity Labs',
+                  url: SITE_URL,
+                  logo: {
+                    '@type': 'ImageObject',
+                    url: `${SITE_URL}/icon.svg`,
+                  },
+                  sameAs: [
+                    'https://twitter.com/dimensitylabs',
+                    'https://github.com/dimensitylabs',
+                    'https://linkedin.com/company/dimensitylabs',
+                  ],
+                  foundingDate: '2025',
+                  description:
+                    'Premium digital agency building transformative web, mobile, and AI-powered solutions.',
+                },
+                {
+                  '@type': 'WebSite',
+                  '@id': `${SITE_URL}/#website`,
+                  url: SITE_URL,
+                  name: 'Dimensity Labs',
+                  publisher: { '@id': `${SITE_URL}/#organization` },
+                },
+              ],
+            }),
+          }}
+        />
         {children}
         <Analytics />
       </body>
