@@ -4,28 +4,28 @@ import { useEffect, useState } from 'react';
 
 const values = [
   {
-    title: "Excellence",
-    description: "We never settle for good enough. Every pixel, every line of code, every interaction is crafted with precision and care."
+    title: "No BS",
+    description: "We tell you the truth. If something will take 6 months, we say 6 months. If we're not the right fit, we say that too. No inflated promises, no fake metrics."
   },
   {
-    title: "Partnership",
-    description: "Your success is our success. We work as an extension of your team, deeply invested in your long-term vision and outcomes."
+    title: "Senior-only",
+    description: "Every person on your project is experienced. No juniors, no outsourcing, no training wheels. You get our best people doing the work, not shadowing it."
   },
   {
-    title: "Innovation",
-    description: "We stay curious and push boundaries. We embrace new technologies and methodologies to give our clients competitive advantages."
+    title: "Quality first",
+    description: "We'd rather skip a project than take one we can't do right. Technical debt isn't a feature—it's a problem we solve from day one."
   },
   {
-    title: "Transparency",
-    description: "We communicate clearly and honestly. You always know where things stand, what decisions we're making, and why."
+    title: "Direct access",
+    description: "You talk to the people building your product. Founders and senior engineers. No account managers, no middlemen translating vision into gibberish."
   },
   {
-    title: "Respect",
-    description: "We respect our clients, our team, and the craft. We listen more than we talk, and we value every perspective."
+    title: "Long-term thinking",
+    description: "We build products that last. Architecture that scales. Code that your team can understand and maintain years from now."
   },
   {
-    title: "Impact",
-    description: "We build products that matter. Every project is a chance to make a real difference in our clients' businesses and users' lives."
+    title: "Selective partners",
+    description: "We say no more than we say yes. We work with founders and teams who value quality over speed, investment over shortcuts."
   }
 ];
 
@@ -45,7 +45,7 @@ export function ValuesSection() {
             isVisible ? "opacity-100" : "opacity-0"
           }`}>
             <h2 className="text-5xl md:text-6xl font-display leading-tight">
-              Our values
+              What we actually believe
             </h2>
           </div>
 

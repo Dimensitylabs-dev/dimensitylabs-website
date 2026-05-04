@@ -20,42 +20,48 @@ export function StorySection() {
               Our story
             </span>
             <h2 className="text-5xl md:text-6xl font-display mt-4 leading-tight">
-              Eight years of building, learning, and growing.
+              Founded in 2024 by engineers who won&apos;t compromise.
             </h2>
           </div>
 
           <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
             <p>
-              Dimensity Labs was born from a simple observation: most digital agencies focus on one thing—either amazing design or solid engineering. We wanted to do both, equally well.
+              We started Dimensity Labs because we were tired of agencies promising everything and delivering mediocrity. We&apos;d worked with dozens of studios—large and small—and saw the same pattern: sales promises that engineering can&apos;t keep, budgets that multiply, timelines that slip, and teams where juniors do the work while seniors take credit.
             </p>
 
             <p>
-              In 2016, our founders came together with a vision to build a studio where designers and engineers collaborated seamlessly, where product strategy informed every decision, and where quality was never compromised for speed. We started small—just three of us—but our ambition was enormous.
+              So we built something different. A studio with only senior engineers. No juniors. No outsourcing. No pretense. We have ten founding clients who chose us specifically because they value this honesty. They know our names, they know our work directly, and they know what they&apos;re getting.
             </p>
 
             <p>
-              Over the past eight years, we&apos;ve grown to 35+ talented individuals. We&apos;ve delivered 150+ projects for startups and enterprises across 25+ countries. We&apos;ve built web applications, native apps, AI-powered platforms, and everything in between. More importantly, we&apos;ve built a culture that celebrates excellence, embraces challenges, and puts our clients&apos; success above everything else.
+              Our approach is simple: say what we can do. Do exactly that. No inflated timelines. No fake testimonials. No fabricated metrics. If we don&apos;t think we&apos;re the right fit, we&apos;ll tell you. If we think you need a bigger firm, we&apos;ll recommend one.
             </p>
 
             <p>
-              Every project teaches us something new. Every team member brings a unique perspective. Every challenge pushes us to innovate. This is what drives us forward.
+              We work with founders and builders who value product quality over speed to market. Clients who would rather wait for excellence than live with technical debt. Partners who understand that great products require great engineering, and great engineering takes time and investment.
+            </p>
+
+            <p>
+              We&apos;re small by design. We&apos;re selective by principle. And we&apos;re built to last.
             </p>
           </div>
 
-          {/* Timeline milestones */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16 pt-16 border-t border-foreground/10">
+          {/* Core metrics */}
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-8 mt-16 pt-16 border-t border-foreground/10">
             {[
-              { year: "2016", label: "Founded" },
-              { year: "2018", label: "15 team members" },
-              { year: "2020", label: "100 projects" },
-              { year: "2024", label: "150+ projects" }
-            ].map((milestone) => (
-              <div key={milestone.year} className="text-center">
+              { value: "2024", label: "Founded" },
+              { value: "10+", label: "Founding clients" },
+              { value: "20+", label: "Countries" },
+              { value: "100%", label: "Senior engineers" },
+              { value: "0", label: "Juniors or outsourcing" },
+              { value: "Always", label: "Honest" }
+            ].map((stat) => (
+              <div key={stat.label} className="text-center">
                 <div className="text-3xl font-display text-foreground">
-                  {milestone.year}
+                  {stat.value}
                 </div>
                 <div className="text-sm text-muted-foreground mt-2">
-                  {milestone.label}
+                  {stat.label}
                 </div>
               </div>
             ))}
