@@ -26,15 +26,15 @@ export function AboutHero() {
           <h1 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}>
-            Building together
+            Built for the
             <br />
-            <span className="text-muted-foreground">since 2016.</span>
+            <span className="text-muted-foreground">AI era.</span>
           </h1>
 
           <p className={`text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed transition-all duration-1000 delay-100 ${
             isVisible ? "opacity-100" : "opacity-0"
           }`}>
-            We&apos;re a team of craftspeople, designers, and engineers obsessed with building digital products that matter. This is our story.
+            We started Dimensity Labs in 2024 because great digital products need great design AND great engineering working together from day one. This is our story.
           </p>
         </div>
       </div>

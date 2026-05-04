@@ -7,7 +7,7 @@ const features = [
     number: "01",
     title: "Web & Mobile Development",
     description: "Native iOS, Android, and responsive web applications built with cutting-edge frameworks. We craft pixel-perfect experiences that users love.",
-    stats: { value: "150+", label: "apps launched" },
+    stats: null,
   },
   {
     number: "02",
@@ -25,7 +25,7 @@ const features = [
     number: "04",
     title: "Digital Transformation",
     description: "Modernize legacy systems and unlock new revenue streams through digital innovation. Cloud migration, APIs, and platform architecture.",
-    stats: { value: "35+", label: "enterprise clients" },
+    stats: null,
   },
 ];
 
@@ -165,16 +165,16 @@ export function FeaturesSection() {
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
               >
-                Intelligent
+                What we
                 <br />
-                <span className="text-muted-foreground">workers.</span>
+                <span className="text-muted-foreground">build.</span>
               </h2>
             </div>
             <div className="lg:col-span-5 lg:pb-4">
               <p className={`text-xl text-muted-foreground leading-relaxed transition-all duration-1000 delay-200 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}>
-                Deploy autonomous AI agents that execute complex tasks across distributed infrastructure. No supervision required.
+                Full-spectrum digital product work — from first wireframe to production. Senior engineers and designers on every project, no exceptions.
               </p>
             </div>
           </div>

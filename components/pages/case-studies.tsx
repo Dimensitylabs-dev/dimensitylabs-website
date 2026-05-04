@@ -97,57 +97,16 @@ export function CaseStudies() {
           ))}
         </div>
 
-        {/* Case Studies Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filteredStudies.map((study, index) => (
-            <div
-              key={study.id}
-              className={`group cursor-pointer transition-all duration-700 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-              }`}
-              style={{ transitionDelay: `${index * 100}ms` }}
-            >
-              <a href="#" className="block">
-                {/* Image placeholder */}
-                <div className="relative overflow-hidden rounded-lg bg-foreground/5 aspect-video mb-6 group-hover:bg-foreground/10 transition-colors">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-center text-muted-foreground/50 px-4">
-                      <p className="text-sm font-mono">{study.image}</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="space-y-3">
-                  <h3 className="text-2xl font-display text-foreground group-hover:text-foreground/80 transition-colors">
-                    {study.title}
-                  </h3>
-                  
-                  <p className="text-muted-foreground text-sm leading-relaxed">
-                    {study.description}
-                  </p>
-
-                  {/* Metrics */}
-                  <div className="flex items-center gap-2 pt-2">
-                    <span className="text-lg font-semibold text-foreground">{study.metrics.value}</span>
-                    <span className="text-sm text-muted-foreground">{study.metrics.label}</span>
-                  </div>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2 pt-4">
-                    {study.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-3 py-1 rounded-full bg-foreground/5 text-xs text-muted-foreground border border-foreground/10"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </a>
-            </div>
-          ))}
+        {/* Case Studies Coming Soon */}
+        <div className="col-span-full text-center py-24">
+          <p className="text-sm text-muted-foreground font-mono mb-4">04 — Selected work</p>
+          <h2 className="text-3xl font-medium mb-6">Case studies coming soon.</h2>
+          <p className="text-muted-foreground max-w-md mx-auto mb-8">
+            We&apos;re documenting our first client projects. In the meantime, book a call to hear directly about our current work.
+          </p>
+          <a href="/contact" className="inline-flex items-center gap-2 border border-border px-5 py-2.5 rounded-full text-sm hover:bg-accent transition-colors">
+            Book a call →
+          </a>
         </div>
       </div>
     </section>

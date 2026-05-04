@@ -34,7 +34,7 @@ export function PortfolioHero() {
           <p className={`text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed transition-all duration-1000 delay-100 ${
             isVisible ? "opacity-100" : "opacity-0"
           }`}>
-            From concept to launch, we&apos;ve helped 150+ companies build products that matter. Here&apos;s what we&apos;ve created.
+            We build products that matter. Here&apos;s a selection of recent work.
           </p>
         </div>
       </div>

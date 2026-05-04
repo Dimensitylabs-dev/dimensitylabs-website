@@ -78,9 +78,7 @@ export function CtaSection() {
                   </Button>
                 </div>
 
-                <p className="text-sm text-muted-foreground mt-8 font-mono">
-                  1,000 free tasks with COMPUTE
-                </p>
+
               </div>
 
               {/* Right image */}

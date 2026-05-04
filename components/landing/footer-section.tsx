@@ -169,13 +169,6 @@ export function FooterSection() {
           <p className="text-sm text-white/30">
             &copy; 2025 Dimensity Labs™. All rights reserved.
           </p>
-
-          <div className="flex items-center gap-4 text-sm text-white/30">
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#eca8d6]" />
-              All agents operational
-            </span>
-          </div>
         </div>
       </div>
     </footer>

@@ -99,8 +99,8 @@ export function TestimonialsSection() {
             <h2 className={`text-4xl lg:text-5xl font-display transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}>
-              Loved by clients
-              <span className="text-background/40"> globally.</span>
+              What our clients
+              <span className="text-background/40"> say.</span>
             </h2>
           </div>
           

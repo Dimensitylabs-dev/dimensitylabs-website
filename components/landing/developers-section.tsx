@@ -5,7 +5,7 @@ import { useState, useEffect, useRef } from "react";
 const features = [
   { 
     title: "Expert engineers", 
-    description: "World-class developers with 8+ years of experience."
+    description: "World-class developers with deep product and engineering expertise."
   },
   { 
     title: "Modern stack", 
@@ -84,8 +84,7 @@ export function DevelopersSection() {
           }`}
         >
           <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-md">
-            A powerful SDK for building, deploying, and orchestrating AI agents. 
-            Define behaviors in code or natural language.
+            A small, senior team obsessed with craft. Every project gets our founders and leads — not a rotation of juniors.
           </p>
           <div className="grid grid-cols-2 gap-6">
             {features.map((feature, index) => (
