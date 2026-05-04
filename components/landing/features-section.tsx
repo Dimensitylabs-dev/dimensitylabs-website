@@ -200,10 +200,12 @@ export function FeaturesSection() {
                 <p className="text-lg text-muted-foreground leading-relaxed max-w-md mb-8">
                   {features[0].description}
                 </p>
-                <div>
-                  <span className="text-5xl lg:text-6xl font-display">{features[0].stats.value}</span>
-                  <span className="block text-sm text-muted-foreground font-mono mt-2">{features[0].stats.label}</span>
-                </div>
+                {features[0].stats && (
+                  <div>
+                    <span className="text-5xl lg:text-6xl font-display">{features[0].stats.value}</span>
+                    <span className="block text-sm text-muted-foreground font-mono mt-2">{features[0].stats.label}</span>
+                  </div>
+                )}
               </div>
             </div>
 
