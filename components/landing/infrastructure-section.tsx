@@ -104,6 +104,12 @@ export function InfrastructureSection() {
             <span className="block text-sm text-muted-foreground mt-2">Communication</span>
           </div>
         </div>
+
+        {/* Regions grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+          {regions.map((region, index) => (
+            <div
+              key={region.name}
               className={`p-6 border transition-all duration-300 cursor-default ${
                 activeRegion === index 
                   ? "border-foreground/30 bg-foreground/[0.04]" 
