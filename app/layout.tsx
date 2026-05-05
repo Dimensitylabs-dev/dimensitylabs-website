@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     images: [`${SITE_URL}/og-image.png`],
   },
   icons: {
-    icon: '/icon.svg',
+    icon: '/favicon.ico',
     apple: '/apple-icon.png',
   },
 }

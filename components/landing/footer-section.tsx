@@ -12,21 +12,20 @@ const footerLinks = {
     { name: "Design & UX", href: "/services" },
   ],
   Studio: [
-    { name: "Our Process", href: "#process" },
     { name: "Case Studies", href: "/work" },
     { name: "Services", href: "/services" },
     { name: "Portfolio", href: "/work" },
   ],
   Company: [
     { name: "About us", href: "/about" },
-    { name: "Blog", href: "https://blog.dimensitylabs.com" },
-    { name: "Careers", href: "mailto:careers@dimensitylabs.com", badge: "Hiring" },
+    { name: "Blog", href: "https://blog.dimensitylabs.dev" },
+    { name: "Careers", href: "mailto:careers@dimensitylabs.dev", badge: "Hiring" },
     { name: "Contact", href: "/contact" },
   ],
   Legal: [
-    { name: "Privacy", href: "https://dimensitylabs.dev/privacy" },
-    { name: "Terms", href: "https://dimensitylabs.dev/terms" },
-    { name: "Security", href: "https://dimensitylabs.dev/security" },
+    { name: "Privacy", href: "/privacy" },
+    { name: "Terms", href: "/terms" },
+    { name: "Security", href: "/security" },
   ],
 };
 

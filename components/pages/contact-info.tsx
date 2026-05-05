@@ -12,14 +12,14 @@ export function ContactInfo() {
         <div className="space-y-5">
           {/* Email */}
           <a
-            href="mailto:hello@dimensitylabs.com"
+            href="mailto:hello@dimensitylabs.dev"
             className="flex items-start gap-4 group"
           >
             <Mail className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors mt-1 flex-shrink-0" />
             <div>
               <div className="text-sm font-mono text-muted-foreground/70">Email</div>
               <div className="text-foreground group-hover:text-foreground/80 transition-colors">
-                hello@dimensitylabs.com
+                hello@dimensitylabs.dev
               </div>
             </div>
           </a>
