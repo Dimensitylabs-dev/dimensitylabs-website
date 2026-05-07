@@ -52,18 +52,30 @@ export function ContactForm() {
 
     setIsSubmitting(true);
 
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
 
-    setSubmitted(true);
-    setFormData({ name: '', email: '', company: '', projectType: '', message: '' });
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.error || 'Failed to send message');
+      }
 
-    // Reset after 3 seconds
-    setTimeout(() => {
-      setSubmitted(false);
-    }, 3000);
+      setSubmitted(true);
+      setFormData({ name: '', email: '', company: '', projectType: '', message: '' });
 
-    setIsSubmitting(false);
+      // Reset after 3 seconds
+      setTimeout(() => {
+        setSubmitted(false);
+      }, 3000);
+    } catch (err) {
+      setErrors({ form: err instanceof Error ? err.message : 'Something went wrong. Please try again.' });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -170,6 +182,10 @@ export function ContactForm() {
           <p className="text-red-500 text-sm mt-1">{errors.message}</p>
         )}
       </div>
+
+      {errors.form && (
+        <p className="text-red-500 text-sm">{errors.form}</p>
+      )}
 
       {/* Submit button */}
       <Button
