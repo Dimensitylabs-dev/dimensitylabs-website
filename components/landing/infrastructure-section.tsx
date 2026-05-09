@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import Image from "next/image";
 
 const regions = [
   { name: "North America", nodes: 8, status: "operational" },
@@ -52,9 +53,11 @@ export function InfrastructureSection() {
             <div className={`w-48 lg:w-72 xl:w-80 shrink-0 transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
-              <img
+              <Image
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/world-3i68QNWJwmO7W19ztZWbevAwJQHzYL.png"
                 alt="Global network sphere"
+                width={320}
+                height={320}
                 className="w-full h-full object-contain object-center"
               />
             </div>
@@ -72,7 +75,7 @@ export function InfrastructureSection() {
               <p className={`mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg transition-all duration-1000 delay-100 ${
                 isVisible ? "opacity-100" : "opacity-0"
               }`}>
-                Our team collaborates globally with clients across 20+ countries. We speak your language and understand your markets.
+                Our remote-first team collaborates across time zones. We work where our clients are and communicate on your schedule.
               </p>
             </div>
           </div>
@@ -84,16 +87,16 @@ export function InfrastructureSection() {
           <div className={`p-8 border border-foreground/10 bg-foreground/[0.02] transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}>
-            <span className="text-5xl lg:text-6xl font-display">20+</span>
-            <span className="block text-sm text-muted-foreground mt-2">Countries served</span>
+            <span className="text-5xl lg:text-6xl font-display">Global</span>
+            <span className="block text-sm text-muted-foreground mt-2">Remote-first team</span>
           </div>
 
           {/* Stat card 2 */}
           <div className={`p-8 border border-foreground/10 bg-foreground/[0.02] transition-all duration-700 delay-100 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}>
-            <span className="text-5xl lg:text-6xl font-display">4</span>
-            <span className="block text-sm text-muted-foreground mt-2">Continents</span>
+            <span className="text-5xl lg:text-6xl font-display">24/7</span>
+            <span className="block text-sm text-muted-foreground mt-2">Timezone coverage</span>
           </div>
 
           {/* Stat card 3 */}

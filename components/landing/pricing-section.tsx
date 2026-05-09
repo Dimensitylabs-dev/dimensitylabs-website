@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { ArrowRight, Check, Zap } from "lucide-react";
 
 const plans = [
@@ -94,10 +95,12 @@ export function PricingSection() {
             <div className={`absolute inset-0 pointer-events-none transition-all duration-1000 delay-100 ${
               isVisible ? "opacity-100" : "opacity-0"
             }`}>
-              <img
+              <Image
                 src="/images/whale.png"
                 alt="Organic whale"
-                className="w-full h-full object-contain object-center"
+                fill
+                className="object-contain object-center"
+                sizes="100vw"
               />
             </div>
 

@@ -1,112 +1,99 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { Button } from '@/components/ui/button';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
-const caseStudies = [
+const projects = [
   {
     id: 1,
-    title: "Investment Platform (Confidential)",
-    category: "web",
-    description: "Full-stack platform helping institutional clients manage complex investment workflows. Built with senior engineers only. NDA prevents public discussion.",
-    metrics: { value: "2yr", label: "ongoing partnership" },
+    title: "Investment Platform",
+    type: "Web Application",
+    description: "Full-stack platform helping institutional clients manage complex investment workflows. Built with senior engineers only.",
+    duration: "2yr ongoing partnership",
     tags: ["React", "Next.js", "PostgreSQL", "AWS"],
-    image: "Portfolio case study showing modern SaaS interface design"
   },
   {
     id: 2,
-    title: "Mobile Analytics App (Confidential)",
-    category: "mobile",
-    description: "Native iOS and Android app for real-time data analysis. Client chose us for technical depth and long-term reliability over quick solutions.",
-    metrics: { value: "18mo", label: "active development" },
+    title: "Mobile Analytics App",
+    type: "Mobile Application",
+    description: "Native iOS and Android app for real-time data analysis. Client chose us for technical depth and long-term reliability.",
+    duration: "18mo active development",
     tags: ["React Native", "TypeScript", "Firebase"],
-    image: "Professional portfolio image of mobile application screens"
   },
   {
     id: 3,
-    title: "B2B SaaS Dashboard (Confidential)",
-    category: "web",
+    title: "B2B SaaS Dashboard",
+    type: "Web Application",
     description: "Enterprise dashboard handling complex workflows for a Series B company. Focused on performance and scalability from day one.",
-    metrics: { value: "1.5yr", label: "live production" },
+    duration: "1.5yr live production",
     tags: ["Next.js", "Node.js", "PostgreSQL"],
-    image: "Portfolio image of real-time data visualization dashboard"
-  },
-  {
-    id: 4,
-    title: "Portfolio Soon",
-    category: "saas",
-    description: "We're building a portfolio section. Currently most clients are under NDA. Public examples coming as agreements allow.",
-    metrics: { value: "Ask us", label: "about our work" },
-    tags: ["Under NDA", "Contact for details"],
-    image: "Corporate SaaS product interface portfolio showcase"
-  },
-  {
-    id: 5,
-    title: "Portfolio Coming",
-    category: "web",
-    description: "Our clients prefer confidentiality. We respect that. Drop us a line and we can discuss our experience in your specific domain.",
-    metrics: { value: "10+", label: "active clients" },
-    tags: ["Confidential partnerships"],
-    image: "E-commerce product catalog with search functionality"
-  },
-  {
-    id: 6,
-    title: "More Details Available",
-    category: "mobile",
-    description: "Schedule a call with our founders. They can walk through specific projects and how we approach problems in your space.",
-    metrics: { value: "Book now", label: "30 minute call" },
-    tags: ["Founder discussion", "Custom deep-dives"],
-    image: "Mobile fitness app with activity tracking interface"
   },
 ];
 
-const categories = ["all", "web", "mobile", "saas"];
-
 export function CaseStudies() {
-  const [activeCategory, setActiveCategory] = useState("all");
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     setIsVisible(true);
   }, []);
 
-  const filteredStudies = activeCategory === "all" 
-    ? caseStudies 
-    : caseStudies.filter(study => study.category === activeCategory);
-
   return (
     <section className="py-24 bg-background">
       <div className="max-w-6xl mx-auto px-6 lg:px-12">
-        {/* Filters */}
-        <div className={`mb-20 flex flex-wrap gap-3 transition-all duration-700 ${
-          isVisible ? "opacity-100" : "opacity-0"
-        }`}>
-          {categories.map((category) => (
-            <Button
-              key={category}
-              onClick={() => setActiveCategory(category)}
-              variant={activeCategory === category ? "default" : "outline"}
-              className={`capitalize rounded-full ${
-                activeCategory === category
-                  ? "bg-foreground text-background hover:bg-foreground/90"
-                  : "border-foreground/20 text-foreground hover:bg-foreground/5"
+        {/* Intro */}
+        <div className={`mb-16 transition-all duration-700 ${isVisible ? "opacity-100" : "opacity-0"}`}>
+          <p className="text-sm text-muted-foreground font-mono mb-4">Our work</p>
+          <h2 className="text-3xl font-medium mb-4">Selected projects</h2>
+          <p className="text-muted-foreground max-w-lg">
+            Most of our client work is under NDA. Here&apos;s a summary of recent engagements. 
+            For detailed case studies, book a call with our team.
+          </p>
+        </div>
+
+        {/* Project cards */}
+        <div className="space-y-6 mb-16">
+          {projects.map((project, index) => (
+            <div
+              key={project.id}
+              className={`border border-foreground/10 p-8 transition-all duration-700 hover:border-foreground/20 ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}
+              style={{ transitionDelay: `${index * 100}ms` }}
             >
-              {category === "saas" ? "SaaS" : category}
-            </Button>
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+                <div>
+                  <span className="text-xs font-mono text-muted-foreground block mb-2">{project.type} — Confidential</span>
+                  <h3 className="text-xl font-medium">{project.title}</h3>
+                </div>
+                <span className="text-sm text-muted-foreground font-mono shrink-0">{project.duration}</span>
+              </div>
+              <p className="text-muted-foreground mb-4 max-w-2xl">{project.description}</p>
+              <div className="flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span key={tag} className="text-xs font-mono px-2.5 py-1 border border-foreground/10 text-muted-foreground">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
 
-        {/* Case Studies Coming Soon */}
-        <div className="col-span-full text-center py-24">
-          <p className="text-sm text-muted-foreground font-mono mb-4">04 — Selected work</p>
-          <h2 className="text-3xl font-medium mb-6">Case studies coming soon.</h2>
-          <p className="text-muted-foreground max-w-md mx-auto mb-8">
-            We&apos;re documenting our first client projects. In the meantime, book a call to hear directly about our current work.
+        {/* CTA */}
+        <div className={`text-center py-12 border border-dashed border-foreground/10 transition-all duration-700 delay-300 ${
+          isVisible ? "opacity-100" : "opacity-0"
+        }`}>
+          <p className="text-muted-foreground mb-6">
+            Want to learn more about our work? Let&apos;s talk.
           </p>
-          <a href="/contact" className="inline-flex items-center gap-2 border border-border px-5 py-2.5 rounded-full text-sm hover:bg-accent transition-colors">
-            Book a call →
-          </a>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3 rounded-full text-sm font-medium hover:bg-foreground/90 transition-colors group"
+          >
+            Book a call
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
     </section>

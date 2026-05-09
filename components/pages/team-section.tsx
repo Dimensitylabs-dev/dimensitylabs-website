@@ -4,46 +4,40 @@ import { useEffect, useState } from 'react';
 
 const teamMembers = [
   {
-    name: "[Founder 1 Name]",
-    role: "Founder & CEO",
+    name: "Suraj Phirke",
+    role: "Founder",
     bio: "Built and shipped products at scale. Experienced in product strategy, architecture decisions, and what actually matters to users.",
     specialty: "Product & Strategy"
   },
   {
-    name: "[Founder 2 Name]",
-    role: "Founder & CTO",
-    bio: "Full-stack engineer. Deep expertise in scalable architecture, database design, and shipping products that don't break.",
-    specialty: "Engineering & Backend"
+    name: "James Lewis",
+    role: "Co-founder & CEO",
+    bio: "Drives business growth and client relationships. Ensures every engagement delivers real value and long-term partnership.",
+    specialty: "Business & Operations"
   },
   {
-    name: "[Senior Engineer Name]",
-    role: "Senior Full-Stack Engineer",
-    bio: "10+ years experience. Works across frontend, backend, and infrastructure. No BS approach to code quality.",
+    name: "Bhavesh Verma",
+    role: "Co-founder & CTO",
+    bio: "Full-stack engineer. Deep expertise in scalable architecture, database design, and shipping products that don't break.",
+    specialty: "Engineering & Architecture"
+  },
+  {
+    name: "Soham Sawant",
+    role: "Developer",
+    bio: "Works across frontend, backend, and infrastructure. No BS approach to code quality and performance.",
     specialty: "Full-Stack Development"
   },
   {
-    name: "[Design Lead Name]",
-    role: "Lead Designer",
-    bio: "Focuses on product thinking before pixels. Ensures every design decision serves user and business goals.",
-    specialty: "Product Design"
+    name: "Priyanshi Saparia",
+    role: "CMO",
+    bio: "Leads marketing strategy and brand positioning. Connects our work to the right audience with clarity and purpose.",
+    specialty: "Marketing & Growth"
   },
   {
-    name: "[Senior Engineer Name]",
-    role: "Senior Frontend Engineer",
-    bio: "React and Next.js specialist. Obsessed with performance, accessibility, and code that's actually maintainable.",
-    specialty: "Frontend & Performance"
-  },
-  {
-    name: "[Mobile Engineer Name]",
-    role: "Mobile Engineer",
-    bio: "Builds iOS and Android apps that work reliably. Experience shipping to production with millions of users.",
-    specialty: "Mobile Development"
-  },
-  {
-    name: "[Operations Name]",
-    role: "Operations & Growth",
+    name: "Jhanvi Chitre",
+    role: "Project Manager",
     bio: "Handles projects, clients, and making sure everything runs smoothly. The glue that holds us together.",
-    specialty: "Operations"
+    specialty: "Project Management"
   }
 ];
 

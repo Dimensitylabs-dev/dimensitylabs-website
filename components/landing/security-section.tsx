@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import Image from "next/image";
 import { Shield, Lock, Eye, FileCheck } from "lucide-react";
 
 const securityFeatures = [
@@ -13,7 +14,7 @@ const securityFeatures = [
   {
     icon: Lock,
     title: "Compliance ready",
-    description: "Built for GDPR, CCPA, HIPAA. Enterprise-grade security standards.",
+    description: "Built with GDPR and CCPA compliance in mind. Enterprise-grade security standards.",
     image: "/images/encrypted.jpg",
   },
   {
@@ -30,7 +31,7 @@ const securityFeatures = [
   },
 ];
 
-const certifications = ["GDPR-aware", "CCPA-aware", "NDA-first"];
+const certifications = ["GDPR compliant", "CCPA compliant", "NDA-first approach"];
 
 export function SecuritySection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -98,12 +99,14 @@ export function SecuritySection() {
             {/* Dynamic feature image with cross-fade — desktop only */}
             <div className="absolute inset-0 pointer-events-none items-center justify-end hidden lg:flex">
               {securityFeatures.map((feature, index) => (
-                <img
+                <Image
                   key={feature.image}
                   src={feature.image}
                   alt={feature.title}
-                  className="absolute h-3/4 w-3/4 object-contain object-right transition-opacity duration-500"
+                  fill
+                  className="object-contain object-right transition-opacity duration-500"
                   style={{ opacity: activeFeature === index ? 0.85 : 0 }}
+                  sizes="(max-width: 1024px) 0vw, 50vw"
                 />
               ))}
             </div>

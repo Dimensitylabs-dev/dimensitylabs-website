@@ -1,28 +1,29 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 const metrics = [
-  { 
-    value: 10, 
-    suffix: "+", 
-    prefix: "",
-    label: "Founding clients",
-    sublabel: "handpicked partnerships",
-  },
-  { 
-    value: 20, 
-    suffix: "+", 
-    prefix: "",
-    label: "Countries",
-    sublabel: "active across",
-  },
   { 
     value: 100, 
     suffix: "%", 
     prefix: "",
-    label: "Senior team",
+    label: "Senior engineers",
     sublabel: "no juniors, no outsourcing",
+  },
+  { 
+    value: 0, 
+    suffix: "", 
+    prefix: "",
+    label: "Outsourced work",
+    sublabel: "everything in-house",
+  },
+  { 
+    value: 24, 
+    suffix: "/7", 
+    prefix: "",
+    label: "Timezone coverage",
+    sublabel: "global remote-first",
   },
 ];
 
@@ -270,11 +271,13 @@ export function MetricsSection() {
         <div className={`w-full mb-0 transition-all duration-1000 delay-200 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}>
-          <img
+          <Image
             src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/real-time-graph-INFmn3u0MlUwvNPynoIhwxtPaPjxM5.png"
             alt=""
             aria-hidden="true"
-            className="w-full h-auto object-cover"
+            width={1400}
+            height={300}
+            className="w-full h-auto"
           />
         </div>
 

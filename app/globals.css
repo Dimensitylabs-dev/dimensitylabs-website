@@ -91,6 +91,10 @@
   html {
     scroll-behavior: smooth;
   }
+  /* WCAG 2.1 — visible focus ring for keyboard navigation */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
 }
 
 @layer utilities {

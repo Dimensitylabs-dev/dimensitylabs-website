@@ -50,10 +50,10 @@ export function StorySection() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-8 mt-16 pt-16 border-t border-foreground/10">
             {[
               { value: "2025", label: "Founded" },
-              { value: "10+", label: "Founding clients" },
-              { value: "20+", label: "Countries" },
               { value: "100%", label: "Senior engineers" },
               { value: "0", label: "Juniors or outsourcing" },
+              { value: "Global", label: "Remote-first team" },
+              { value: "NDA", label: "Default for all clients" },
               { value: "Always", label: "Honest" }
             ].map((stat) => (
               <div key={stat.label} className="text-center">

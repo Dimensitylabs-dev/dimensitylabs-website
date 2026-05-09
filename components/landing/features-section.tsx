@@ -1,31 +1,28 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 const features = [
   {
     number: "01",
     title: "Web & Mobile Development",
     description: "Native iOS, Android, and responsive web applications built with cutting-edge frameworks. We craft pixel-perfect experiences that users love.",
-    stats: null,
   },
   {
     number: "02",
     title: "AI Integration & Automation",
     description: "Embed generative AI, machine learning, and intelligent automation into your products. From LLM integration to custom AI solutions.",
-    stats: { value: "40+", label: "AI projects" },
   },
   {
     number: "03",
     title: "Design & UX Strategy",
     description: "Strategic design thinking that drives business outcomes. User research, prototyping, and design systems that scale with your product.",
-    stats: { value: "500k+", label: "users impacted" },
   },
   {
     number: "04",
     title: "Digital Transformation",
     description: "Modernize legacy systems and unlock new revenue streams through digital innovation. Cloud migration, APIs, and platform architecture.",
-    stats: null,
   },
 ];
 
@@ -200,23 +197,19 @@ export function FeaturesSection() {
                 <p className="text-lg text-muted-foreground leading-relaxed max-w-md mb-8">
                   {features[0].description}
                 </p>
-                {features[0].stats && (
-                  <div>
-                    <span className="text-5xl lg:text-6xl font-display">{features[0].stats.value}</span>
-                    <span className="block text-sm text-muted-foreground font-mono mt-2">{features[0].stats.label}</span>
-                  </div>
-                )}
               </div>
             </div>
 
             {/* Right: mirrored image, full height */}
             <div className="hidden lg:block relative w-[42%] shrink-0 overflow-hidden">
-              <img
+              <Image
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Upscaled%20Image%20%2812%29-ng3RrNnsPMJ5CrtOjcPTmhHg01W11q.png"
                 alt=""
                 aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover object-center"
+                fill
+                className="object-cover object-center"
                 style={{ transform: "scaleX(-1)" }}
+                sizes="42vw"
               />
               {/* Fade left edge into black */}
               <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent" />

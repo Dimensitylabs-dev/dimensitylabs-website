@@ -69,12 +69,14 @@ export function Navigation() {
             <Link href="/contact" className={`transition-all duration-500 ${isScrolled ? "text-xs text-foreground/70 hover:text-foreground" : "text-sm text-white/70 hover:text-white"}`}>
               Book a call
             </Link>
-            <Button
-              size="sm"
-              className={`rounded-full transition-all duration-500 ${isScrolled ? "bg-foreground hover:bg-foreground/90 text-background px-4 h-8 text-xs" : "bg-white hover:bg-white/90 text-black px-6"}`}
-            >
-              Start a project
-            </Button>
+            <Link href="/contact">
+              <Button
+                size="sm"
+                className={`rounded-full transition-all duration-500 ${isScrolled ? "bg-foreground hover:bg-foreground/90 text-background px-4 h-8 text-xs" : "bg-white hover:bg-white/90 text-black px-6"}`}
+              >
+                Start a project
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -130,12 +132,13 @@ export function Navigation() {
           }`}
           style={{ transitionDelay: isMobileMenuOpen ? "300ms" : "0ms" }}
           >
-            <Button 
-              className="w-full bg-foreground text-background rounded-full h-14 text-base"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Book a call
-            </Button>
+            <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>
+              <Button 
+                className="w-full bg-foreground text-background rounded-full h-14 text-base"
+              >
+                Book a call
+              </Button>
+            </Link>
           </div>
         </div>
       </div>

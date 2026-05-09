@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import Image from "next/image";
 
 const logos: Record<string, React.ReactNode> = {
   OpenAI: (
@@ -130,10 +131,12 @@ export function IntegrationsSection() {
       <div className={`relative left-1/2 -translate-x-1/2 w-screen -mt-16 transition-all duration-1000 delay-200 ${
         isVisible ? "opacity-100" : "opacity-0"
       }`}>
-        <img
+        <Image
           src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/connection-KeJwWPQvn6l0a7C48tCARYtNEdC92H.png"
           alt=""
           aria-hidden="true"
+          width={1400}
+          height={400}
           className="w-full h-auto object-cover"
         />
       </div>
@@ -210,7 +213,7 @@ export function IntegrationsSection() {
         }`}>
           <div className="flex flex-wrap gap-12">
             {[
-              { value: "100+", label: "Integrations" },
+              { value: "12+", label: "Core technologies" },
               { value: "OAuth", label: "Auth built-in" },
               { value: "Webhooks", label: "Real-time sync" },
             ].map((stat) => (
@@ -221,8 +224,8 @@ export function IntegrationsSection() {
             ))}
           </div>
 
-          <a href="#" className="group inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-foreground transition-colors">
-            View all integrations
+          <a href="/services" className="group inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-foreground transition-colors">
+            View all services
             <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
           </a>
         </div>

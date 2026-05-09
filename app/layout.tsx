@@ -2,6 +2,7 @@ import React from "react"
 import type { Metadata, Viewport } from 'next'
 import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { CookieConsent } from '@/components/cookie-consent'
 import './globals.css'
 
 const instrumentSans = Instrument_Sans({ 
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
       'Premium digital agency building transformative web, mobile, and AI-powered solutions for enterprise clients and ambitious startups.',
     images: [
       {
-        url: `${SITE_URL}/og-image.png`,
+        url: `${SITE_URL}/opengraph-image`,
         width: 1200,
         height: 630,
         alt: 'Dimensity Labs — Digital Product & AI Integration Studio',
@@ -69,7 +70,7 @@ export const metadata: Metadata = {
     title: 'Dimensity Labs™ — Digital Product & AI Integration Studio',
     description:
       'Premium digital agency building transformative web, mobile, and AI-powered solutions.',
-    images: [`${SITE_URL}/og-image.png`],
+    images: [`${SITE_URL}/opengraph-image`],
   },
   icons: {
     icon: '/favicon.ico',
@@ -127,7 +128,14 @@ export default function RootLayout({
             }),
           }}
         />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:bg-foreground focus:text-background focus:px-4 focus:py-2 focus:rounded-md focus:text-sm focus:font-medium"
+        >
+          Skip to main content
+        </a>
         {children}
+        <CookieConsent />
         <Analytics />
       </body>
     </html>

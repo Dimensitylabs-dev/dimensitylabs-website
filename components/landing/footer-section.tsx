@@ -3,6 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 const footerLinks = {
   Services: [
@@ -26,6 +27,7 @@ const footerLinks = {
     { name: "Privacy", href: "/privacy" },
     { name: "Terms", href: "/terms" },
     { name: "Security", href: "/security" },
+    { name: "Accessibility", href: "/accessibility" },
   ],
 };
 
@@ -96,10 +98,13 @@ export function FooterSection() {
     <footer className="relative bg-black" aria-label="Site footer">
       {/* Panoramic banner image */}
       <div className="relative w-full h-[340px] md:h-[420px] overflow-hidden">
-        <img
+        <Image
           src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Upscaled%20Image%20%2810%29-UnDKstODkIENp5xqTYUEpt0Sm8tNOw.png"
           alt="Bioluminescent landscape"
-          className="w-full h-full object-cover object-center"
+          fill
+          className="object-cover object-center"
+          priority={false}
+          sizes="100vw"
         />
         {/* Gradient fade to black at bottom */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black" />
