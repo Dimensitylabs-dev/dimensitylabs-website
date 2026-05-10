@@ -16,7 +16,7 @@ const teamMembers = [
     specialty: "Business & Operations"
   },
   {
-    name: "Bhavesh Verma",
+    name: "Bhavesh Varma",
     role: "Co-founder & CTO",
     bio: "Full-stack engineer. Deep expertise in scalable architecture, database design, and shipping products that don't break.",
     specialty: "Engineering & Architecture"
@@ -27,12 +27,12 @@ const teamMembers = [
     bio: "Works across frontend, backend, and infrastructure. No BS approach to code quality and performance.",
     specialty: "Full-Stack Development"
   },
-  {
-    name: "Priyanshi Saparia",
-    role: "CMO",
-    bio: "Leads marketing strategy and brand positioning. Connects our work to the right audience with clarity and purpose.",
-    specialty: "Marketing & Growth"
-  },
+  // {
+  //   name: "Priyanshi Saparia",
+  //   role: "CMO",
+  //   bio: "Leads marketing strategy and brand positioning. Connects our work to the right audience with clarity and purpose.",
+  //   specialty: "Marketing & Growth"
+  // },
   {
     name: "Jhanvi Chitre",
     role: "Project Manager",
