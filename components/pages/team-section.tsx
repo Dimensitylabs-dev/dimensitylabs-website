@@ -98,6 +98,7 @@ export function TeamSection() {
                     </span>
                   </div>
                 </div>
+                
               </div>
             ))}
           </div>

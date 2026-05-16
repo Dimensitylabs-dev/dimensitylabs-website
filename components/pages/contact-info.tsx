@@ -12,14 +12,14 @@ export function ContactInfo() {
         <div className="space-y-5">
           {/* Email */}
           <a
-            href="mailto:hello@dimensitylabs.dev"
+            href="mailto:business@dimensitylabs.dev"
             className="flex items-start gap-4 group"
           >
             <Mail className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors mt-1 flex-shrink-0" />
             <div>
               <div className="text-sm font-mono text-muted-foreground/70">Email</div>
               <div className="text-foreground group-hover:text-foreground/80 transition-colors">
-                hello@dimensitylabs.dev
+                business@dimensitylabs.dev
               </div>
             </div>
           </a>
@@ -33,13 +33,13 @@ export function ContactInfo() {
             <div>
               <div className="text-sm font-mono text-muted-foreground/70">Phone</div>
               <div className="text-foreground group-hover:text-foreground/80 transition-colors">
-                +1 (415) 555-1234
+                +91 9137117451
               </div>
             </div>
           </a>
 
           {/* Address */}
-          <div className="flex items-start gap-4">
+          {/* <div className="flex items-start gap-4">
             <MapPin className="w-5 h-5 text-muted-foreground mt-1 flex-shrink-0" />
             <div>
               <div className="text-sm font-mono text-muted-foreground/70">Address</div>
@@ -48,7 +48,7 @@ export function ContactInfo() {
                 <div>San Francisco, CA 94105</div>
               </div>
             </div>
-          </div>
+          </div> */}
 
           {/* Hours */}
           <div className="flex items-start gap-4">
@@ -56,8 +56,8 @@ export function ContactInfo() {
             <div>
               <div className="text-sm font-mono text-muted-foreground/70">Hours</div>
               <div className="text-foreground text-sm">
-                <div>Mon–Fri: 9am–6pm PST</div>
-                <div>Sat–Sun: Closed</div>
+                <div>Mon–Fri: 9am–7pm </div>
+                <div>Sat–Sun: 10am-4pm </div>
               </div>
             </div>
           </div>

@@ -85,7 +85,7 @@ The site has strong visual design, solid technical foundations, and a clear bran
 - **DO add CCPA-specific provisions** to the Privacy Policy: categories of personal information collected, right to know, right to delete, right to opt-out of sale, non-discrimination clause.
 - **DO specify governing law jurisdiction** in Terms of Service (e.g., "State of Delaware").
 - **DO add your legal entity name and type** (e.g., "Dimensity Labs LLC, a Delaware limited liability company").
-- **DO verify all contact emails** (`legal@dimensitylabs.com`, `security@dimensitylabs.com`, `hello@dimensitylabs.dev`, `careers@dimensitylabs.dev`) are actually configured and receiving mail.
+- **DO verify all contact emails** (`legal@dimensitylabs.com`, `security@dimensitylabs.com`, `business@dimensitylabs.dev`, `careers@dimensitylabs.dev`) are actually configured and receiving mail.
 - **DO add an Accessibility Statement** page — required for ADA compliance signaling in the US market.
 
 ### Security

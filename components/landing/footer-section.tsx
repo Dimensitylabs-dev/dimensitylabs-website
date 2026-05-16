@@ -174,7 +174,7 @@ export function FooterSection() {
         {/* Bottom Bar */}
         <div className="py-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-white/30">
-            &copy; 2025 Dimensity Labs™. All rights reserved.
+            &copy; 2026 Dimensity Labs™. All rights reserved.
           </p>
         </div>
       </div>

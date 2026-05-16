@@ -42,7 +42,7 @@ const sections = [
   {
     title: "5. Feedback & Contact",
     content: [
-      "We welcome your feedback on the accessibility of our website. If you encounter any accessibility barriers or have suggestions for improvement, please contact us at hello@dimensitylabs.dev.",
+      "We welcome your feedback on the accessibility of our website. If you encounter any accessibility barriers or have suggestions for improvement, please contact us at business@dimensitylabs.dev.",
       "We take all feedback seriously and will respond within 5 business days. We will work with you to find a suitable solution and ensure access to the information or services you need.",
     ],
   },
