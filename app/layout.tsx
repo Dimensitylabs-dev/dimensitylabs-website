@@ -21,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains'
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://dimensitylabs.dev'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dimensitylabs.dev'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -56,10 +56,11 @@ export const metadata: Metadata = {
       'Premium digital agency building transformative web, mobile, and AI-powered solutions for enterprise clients and ambitious startups.',
     images: [
       {
-        url: `${SITE_URL}/opengraph-image`,
+        url: `${SITE_URL}/og-image.png`,
         width: 1200,
         height: 630,
         alt: 'Dimensity Labs — Digital Product & AI Integration Studio',
+        type: 'image/png',
       },
     ],
   },
@@ -70,12 +71,18 @@ export const metadata: Metadata = {
     title: 'Dimensity Labs™ — Digital Product & AI Integration Studio',
     description:
       'Premium digital agency building transformative web, mobile, and AI-powered solutions.',
-    images: [`${SITE_URL}/opengraph-image`],
+    images: [`${SITE_URL}/og-image.png`],
   },
   icons: {
-    icon: '/favicon.ico',
-    apple: '/apple-icon.png',
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon-dark-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: '/favicon.ico',
   },
+  manifest: '/manifest.json',
 }
 
 export const viewport: Viewport = {
@@ -106,8 +113,11 @@ export default function RootLayout({
                   url: SITE_URL,
                   logo: {
                     '@type': 'ImageObject',
-                    url: `${SITE_URL}/icon.svg`,
+                    url: `${SITE_URL}/icon-512x512.png`,
+                    width: 512,
+                    height: 512,
                   },
+                  image: `${SITE_URL}/og-image.png`,
                   sameAs: [
                     'https://twitter.com/dimensitylabs',
                     'https://github.com/dimensitylabs',
