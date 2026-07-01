@@ -192,7 +192,7 @@ export const projects: Project[] = [
     problem: "Traditional procurement is a fragmented, error-prone manual process involving endless spreadsheets, vendor emails, compliance headaches, and ERP bottlenecks.",
     solution: "We designed a multi-agent state machine (FastAPI & Next.js) where specialized agents collaborate synchronously, allowing users to initiate complex procurement cycles via plain text and authorize purchases with one-click dashboard approvals.",
     results: "Reduced average procurement cycle latency by 85%, automated 90% of vendor validation tasks, and ensured 100% policy compliance via hardcoded validation guardrails.",
-    duration: "4mo active phase",
+    duration: "4m active phase",
     client: "Internal R&D / Enterprise Pilot",
     role: "Full-stack Engineering & AI Orchestration",
     year: "2026",
