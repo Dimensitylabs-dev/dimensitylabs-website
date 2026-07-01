@@ -13,9 +13,9 @@ const footerLinks = {
     { name: "Design & UX", href: "/services" },
   ],
   Studio: [
-    { name: "Case Studies", href: "/work" },
+    { name: "Case Studies", href: "/projects" },
     { name: "Services", href: "/services" },
-    { name: "Portfolio", href: "/work" },
+    { name: "Portfolio", href: "/projects" },
   ],
   Company: [
     { name: "About us", href: "/about" },
