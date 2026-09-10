@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     siteName: 'Dimensity Labs',
     title: 'Dimensity Labs™ — Digital Product & AI Integration Studio',
     description:
-      'Premium digital agency building transformative web, mobile, and AI-powered solutions for enterprise clients and ambitious startups.',
+      'Digital product studio building transformative web, mobile, and AI-powered solutions for enterprise clients and ambitious startups.',
     images: [
       {
         url: `${SITE_URL}/og-image.png`,
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     creator: '@dimensitylabs',
     title: 'Dimensity Labs™ — Digital Product & AI Integration Studio',
     description:
-      'Premium digital agency building transformative web, mobile, and AI-powered solutions.',
+      'Digital agency building transformative web, mobile, and AI-powered solutions.',
     images: [`${SITE_URL}/og-image.png`],
   },
   icons: {
