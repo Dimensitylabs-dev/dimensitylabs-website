@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Calendar, Clock, Sparkles, User } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, Clock, Sparkles, User, ExternalLink } from 'lucide-react';
 import { Navigation } from '@/components/landing/navigation';
 import { FooterSection } from '@/components/landing/footer-section';
 import { projects } from '@/lib/projects-data';
@@ -80,6 +80,32 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed max-w-3xl">
               {project.description}
             </p>
+
+            {/* Direct Project Action Buttons */}
+            <div className="flex flex-wrap items-center gap-3 pt-6">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-foreground text-background px-5 py-2.5 rounded-lg text-xs font-mono font-bold hover:bg-foreground/90 transition-colors shadow-sm"
+                >
+                  <span>Live Platform</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+              {project.githubUrl && project.githubUrl !== project.liveUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-foreground/20 text-foreground px-5 py-2.5 rounded-lg text-xs font-mono hover:bg-foreground/5 transition-colors"
+                >
+                  <span>GitHub Repository</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+            </div>
           </div>
 
           {/* Project Metadata Block */}

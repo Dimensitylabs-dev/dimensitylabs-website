@@ -25,6 +25,29 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 9,
+    slug: "mend-x",
+    title: "MEND - X — Industrial Intelligence Platform",
+    type: "Industrial AI & RAG Platform",
+    description: "Edge-to-cloud industrial diagnostics and deterministic RAG platform delivering sub-second fault triage, lockout/tagout protocols, and OEM manual citations for plant technicians.",
+    fullDescription: "MEND - X (Maintenance, Engineering & Networked Diagnostics — Next Generation) is an enterprise-grade industrial diagnostics and Retrieval-Augmented Generation (RAG) platform engineered by Dimensity Labs for manufacturing facilities, robotic workcells, and automated assembly lines. It implements a Three-Tier Intelligence Architecture (NORD edge tier, FORGE mid tier, APEX enterprise tier) to balance real-time edge latency (<350ms) and multi-manual reasoning. The system features a deterministic hallucination barrier with a hard-stop safety gate (>=0.75 cosine similarity baseline), dual-pass PDF ingestion (PyMuPDF + pdfplumber) preserving tabular schematics, dual-store persistence (PostgreSQL 16 with pgvector + ChromaDB + Redis), and an omni-channel technician suite spanning Next.js 16 and an Expo React Native mobile scanner.",
+    problem: "In manufacturing facilities, unplanned machine stoppages cost up to $250,000 per hour. When a critical alarm or fault code occurs, maintenance technicians typically spend 45+ minutes thumbing through 500-to-1,200-page OEM manuals or fragmented documentation while downtime cascades across production lines.",
+    solution: "Engineered an edge-to-cloud 5-stage RAG pipeline (Classification ➔ Hybrid Retrieval ➔ Cross-Encoder Reranking ➔ Deterministic Gate ➔ Tiered LLM Generator) backed by FastEmbed (BAAI/bge-small-en-v1.5) and dual stores (pgvector & ChromaDB). Introduced a strict >=0.75 cosine similarity evidence validator that aborts low-confidence queries to prevent hallucinations, cross-manual entity disambiguation for collision-free fault lookups, and dual-pass extraction preserving pinout tables.",
+    results: "Reduced critical downtime triage from 45+ minutes to under 350ms on air-gapped edge devices, guaranteed 100% deterministic source traceability with exact page/section citations, eliminated cross-manual fault collision, and delivered zero-hallucination safety protocols.",
+    duration: "Hackathon & Pilot Sprint",
+    client: "VCET HackC++thon 2026 / Industrial Manufacturing",
+    role: "AI Architecture, RAG Pipeline & Full-stack Engineering",
+    year: "2026",
+    tags: ["FastAPI", "Python", "RAG", "PostgreSQL", "pgvector", "ChromaDB", "FastEmbed", "Next.js 16", "React Native", "Expo", "Redis", "Docker", "Ollama", "Groq LPU"],
+    metrics: [
+      { value: "<350ms", label: "Edge Triage Latency (NORD)" },
+      { value: ">=0.75", label: "Deterministic Gate Baseline" },
+      { value: "$250k/h", label: "Downtime Cost Mitigated" }
+    ],
+    liveUrl: "https://mend-x.dimensitylabs.dev/",
+    githubUrl: "https://github.com/Surajphirke3/VH26-37-DIMENSITYLABS"
+  },
+  {
     id: 1,
     slug: "hugs-and-mugs",
     title: "Hugs and Mugs",

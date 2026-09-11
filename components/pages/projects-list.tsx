@@ -13,7 +13,9 @@ import {
   Activity, 
   Wrench, 
   GraduationCap, 
-  Trophy 
+  Trophy,
+  ShieldCheck,
+  Zap
 } from 'lucide-react';
 import { Project } from '@/lib/projects-data';
 
@@ -57,6 +59,48 @@ export function ProjectsList({ initialProjects }: ProjectsListProps) {
   // Render a beautiful interactive CSS mockup for each project card
   const renderProjectMockup = (slug: string) => {
     switch (slug) {
+      case 'mend-x':
+        return (
+          <div className="w-full h-36 bg-foreground/[0.03] border border-cyan-500/20 rounded-lg overflow-hidden flex flex-col justify-between p-3.5 font-mono text-[9px] relative group-hover:border-cyan-500/40 transition-colors">
+            {/* Top Bar simulating Edge Telemetry */}
+            <div className="flex items-center justify-between border-b border-foreground/5 pb-2 text-muted-foreground">
+              <div className="flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+                <span className="font-semibold text-foreground tracking-tight">MEND - X // INDUSTRIAL RAG</span>
+              </div>
+              <div className="flex items-center gap-1 bg-cyan-500/10 text-cyan-400 px-1.5 py-0.5 rounded border border-cyan-500/20 text-[8px]">
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
+                <span>NORD: &lt;350ms</span>
+              </div>
+            </div>
+
+            {/* 3-Tier Architecture Display */}
+            <div className="grid grid-cols-3 gap-1.5 my-auto">
+              <div className="bg-blue-500/10 border border-blue-500/20 rounded p-1.5 flex flex-col items-center text-center">
+                <span className="text-[8px] font-bold text-blue-400">🔵 NORD</span>
+                <span className="text-[7px] text-muted-foreground mt-0.5">Edge &lt;350ms</span>
+              </div>
+              <div className="bg-amber-500/10 border border-amber-500/20 rounded p-1.5 flex flex-col items-center text-center">
+                <span className="text-[8px] font-bold text-amber-400">🟠 FORGE</span>
+                <span className="text-[7px] text-muted-foreground mt-0.5">Groq LPU 1.8s</span>
+              </div>
+              <div className="bg-red-500/10 border border-red-500/20 rounded p-1.5 flex flex-col items-center text-center">
+                <span className="text-[8px] font-bold text-red-400">🔴 APEX</span>
+                <span className="text-[7px] text-muted-foreground mt-0.5">Deep LOTO 3.2s</span>
+              </div>
+            </div>
+
+            {/* Deterministic Safety Gate Status */}
+            <div className="flex items-center justify-between pt-1.5 border-t border-foreground/5 text-[8px]">
+              <span className="text-emerald-400 font-semibold flex items-center gap-1">
+                <Zap className="w-2.5 h-2.5 text-emerald-400" />
+                Gate &gt;= 0.75 (0.94 Confirmed)
+              </span>
+              <span className="text-muted-foreground font-mono">SINAMICS G120 · p.142</span>
+            </div>
+          </div>
+        );
+
       case 'procure-ai':
         return (
           <div className="w-full h-36 bg-foreground/[0.03] border border-foreground/5 rounded-lg overflow-hidden flex flex-col justify-between p-4 font-mono text-[10px] relative">
