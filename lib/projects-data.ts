@@ -25,7 +25,7 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: 9,
+    id: 1,
     slug: "mend-x",
     title: "MEND - X — Industrial Intelligence Platform",
     type: "Industrial AI & RAG Platform",
@@ -44,11 +44,10 @@ export const projects: Project[] = [
       { value: ">=0.75", label: "Deterministic Gate Baseline" },
       { value: "$250k/h", label: "Downtime Cost Mitigated" }
     ],
-    liveUrl: "https://mend-x.dimensitylabs.dev/",
-    githubUrl: "https://github.com/Surajphirke3/VH26-37-DIMENSITYLABS"
+    liveUrl: "https://mend-x.dimensitylabs.dev/"
   },
   {
-    id: 1,
+    id: 2,
     slug: "hugs-and-mugs",
     title: "Hugs and Mugs",
     type: "Hospitality Web App",
@@ -67,10 +66,10 @@ export const projects: Project[] = [
       { value: "200+", label: "Google Reviews" },
       { value: "100%", label: "Local SEO Coverage" }
     ],
-    liveUrl: "https://hugsandmugs-demo.vercel.app/"
+    liveUrl: "https://cafe-demo.dimensitylabs.dev"
   },
   {
-    id: 2,
+    id: 3,
     slug: "dhimahi-banquet",
     title: "Dhimahi Banquet Hall",
     type: "Hospitality Web App",
@@ -92,7 +91,7 @@ export const projects: Project[] = [
     liveUrl: "https://dhimahi-banquet-demo.vercel.app/"
   },
   {
-    id: 3,
+    id: 4,
     slug: "chronos-workflow",
     title: "Chronos Workflow",
     type: "SaaS Productivity Suite",
@@ -111,11 +110,10 @@ export const projects: Project[] = [
       { value: "10", label: "Languages supported natively" },
       { value: "25+", label: "Outreach templates included" }
     ],
-    liveUrl: "https://chronosworkflow.vercel.app/",
-    githubUrl: "https://github.com/Surajphirke3/Chronos"
+    liveUrl: "https://chronosworkflows.dimensitylabs.dev"
   },
   {
-    id: 4,
+    id: 5,
     slug: "aperio",
     title: "Aperio",
     type: "Traceability System",
@@ -134,30 +132,7 @@ export const projects: Project[] = [
       { value: "-30%", label: "Audit Overhead Time" },
       { value: "Real-time", label: "Carbon calculation" }
     ],
-    liveUrl: "https://aperio26.vercel.app/",
-    githubUrl: "https://github.com/Surajphirke3/Aperio"
-  },
-  {
-    id: 5,
-    slug: "toolshelf",
-    title: "ToolShelf (Suraj Tools)",
-    type: "Developer Utility Suite",
-    description: "Curated, community-driven directory of developer utilities, productivity extensions, and AI tools with automated link verification.",
-    fullDescription: "ToolShelf (popularly known as Suraj Tools) is a high-fidelity, open-submission index built for developers, designers, and tech creators. The platform aims to bypass the noise of search engine spam and affiliate marketing by hosting a verified list of tools that are rated, submitted, and peer-reviewed by the community. Features include instant search, user additions, and automatic daily URL health check pingers.",
-    problem: "Modern developers waste hours filtering through low-quality AI directory spam and affiliate links to find genuinely useful developer helper libraries and apps.",
-    solution: "Engineered a lightweight Next.js app optimized for search engine indexing and visual speed, featuring lightweight Zustand stores, Tailwind utility variables, and background scripts that verify link health.",
-    results: "Established a frictionless, verified database with sub-200ms client search speeds and zero broken links, serving as a trusted utility drawer for engineers.",
-    duration: "2mo ongoing",
-    client: "Developer Community Utility",
-    role: "UI Design & Serverless Workflow Design",
-    year: "2026",
-    tags: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Zustand", "Lucide React"],
-    metrics: [
-      { value: "0%", label: "Affiliate Link Spam" },
-      { value: "<200ms", label: "Instant Search Latency" },
-      { value: "100%", label: "Link verification rating" }
-    ],
-    liveUrl: "https://suraj-tools.vercel.app/"
+    liveUrl: "https://aperio.dimensitylabs.dev"
   },
   {
     id: 6,
@@ -179,8 +154,7 @@ export const projects: Project[] = [
       { value: "100%", label: "Automated Certificates" },
       { value: "-90%", label: "Manual workload cut" }
     ],
-    liveUrl: "https://vcet-nsdc.vercel.app/",
-    githubUrl: "https://github.com/vcet-nsdc/vcet-nsdc"
+    liveUrl: "https://vcet-nsdc.vercel.app/"
   },
   {
     id: 7,
@@ -202,8 +176,7 @@ export const projects: Project[] = [
       { value: "6", label: "Judge Scoring Criteria" },
       { value: "Canvas", label: "Automated Certificate Gen" }
     ],
-    liveUrl: "https://tech-blitz-26.vercel.app/",
-    githubUrl: "https://github.com/vcet-nsdc/TechBlitz-26"
+    liveUrl: "https://tech-blitz-26.vercel.app/"
   },
   {
     id: 8,
@@ -225,7 +198,6 @@ export const projects: Project[] = [
       { value: "90%", label: "Auto-Validation Rate" },
       { value: "100%", label: "Compliance Pass Rate" }
     ],
-    liveUrl: "https://brutalist-ai-saas-landing-page-steel.vercel.app/",
-    githubUrl: "https://github.com/Surajphirke3/procedureai"
+    liveUrl: "https://brutalist-ai-saas-landing-page-steel.vercel.app/"
   }
 ];

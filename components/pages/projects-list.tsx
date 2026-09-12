@@ -11,7 +11,6 @@ import {
   Cpu, 
   Kanban, 
   Activity, 
-  Wrench, 
   GraduationCap, 
   Trophy,
   ShieldCheck,
@@ -214,40 +213,6 @@ export function ProjectsList({ initialProjects }: ProjectsListProps) {
           </div>
         );
 
-      case 'toolshelf':
-        return (
-          <div className="w-full h-36 bg-foreground/[0.03] border border-foreground/5 rounded-lg overflow-hidden flex flex-col justify-between p-3.5 font-mono text-[9px]">
-            {/* Search Box Mock */}
-            <div className="relative w-full">
-              <div className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-muted-foreground flex items-center justify-center">
-                <Search className="w-2.5 h-2.5" />
-              </div>
-              <div className="w-full bg-foreground/5 border border-foreground/10 rounded px-7 py-1 text-[8px] text-muted-foreground">
-                Search 142 tools...
-              </div>
-            </div>
-
-            <span className="text-[8px] text-muted-foreground uppercase tracking-widest mt-2 block font-semibold">Curated Developer Utilities</span>
-
-            {/* Simulated Tool Tags Shelf */}
-            <div className="grid grid-cols-2 gap-2 mt-2">
-              <div className="bg-background border border-foreground/10 hover:border-accent/30 p-2 rounded flex items-center justify-between group/tool transition-colors">
-                <div className="flex items-center gap-1.5">
-                  <Wrench className="w-3 h-3 text-amber-500" />
-                  <span className="font-medium text-foreground">JWT Debugger</span>
-                </div>
-                <span className="text-[7px] bg-foreground/5 px-1 py-0.2 rounded text-muted-foreground">Auth</span>
-              </div>
-              <div className="bg-background border border-foreground/10 hover:border-accent/30 p-2 rounded flex items-center justify-between group/tool transition-colors">
-                <div className="flex items-center gap-1.5">
-                  <Wrench className="w-3 h-3 text-indigo-500" />
-                  <span className="font-medium text-foreground">Regex Live</span>
-                </div>
-                <span className="text-[7px] bg-foreground/5 px-1 py-0.2 rounded text-muted-foreground">Dev</span>
-              </div>
-            </div>
-          </div>
-        );
 
       case 'vcet-nsdc-portal':
         return (

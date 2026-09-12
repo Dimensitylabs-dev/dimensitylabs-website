@@ -1,24 +1,17 @@
-
-1:
+1: ProcureAI
 https://brutalist-ai-saas-landing-page-steel.vercel.app/
-https://github.com/Surajphirke3/procedureai
 
-2:
-https://chronosworkflow.vercel.app/
-https://github.com/Surajphirke3/Chronos
+2: Chronos Workflow
+https://chronosworkflows.dimensitylabs.dev
 
-3:
-https://github.com/Surajphirke3/Aperio
-https://aperio26.vercel.app/
+3: Aperio
+https://aperio.dimensitylabs.dev
 
-4:
-https://suraj-tools.vercel.app/
+4: Hugs & Mugs
+https://cafe-demo.dimensitylabs.dev
 
-5:
+5: VCET NSDC Portal
 https://vcet-nsdc.vercel.app/
-https://github.com/vcet-nsdc/vcet-nsdc
 
-6:
+6: TechBlitz 2026
 https://tech-blitz-26.vercel.app/
-https://github.com/vcet-nsdc/TechBlitz-26
-
