@@ -22,7 +22,7 @@ export default function Home() {
       <IntegrationsSection />
       <SecuritySection />
       <DevelopersSection />
-      <TestimonialsSection />
+      {/* <TestimonialsSection /> */}
       <CtaSection />
       <FooterSection />
     </main>

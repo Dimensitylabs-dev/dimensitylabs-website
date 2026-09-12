@@ -11,6 +11,7 @@ import {
   Cpu, 
   Kanban, 
   Activity, 
+  Wrench,
   GraduationCap, 
   Trophy,
   ShieldCheck,
