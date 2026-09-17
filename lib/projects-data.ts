@@ -136,50 +136,6 @@ export const projects: Project[] = [
   },
   {
     id: 6,
-    slug: "vcet-nsdc-portal",
-    title: "VCET NSDC Portal",
-    type: "Student Community Platform",
-    description: "Official operational portal for the VCET National Students Data Corps, managing event onboarding and certificate processing.",
-    fullDescription: "The VCET National Students Data Corps (NSDC) portal is a custom-built community hub that manages Vidyavardhini College of Engineering & Technology's data science chapter. The portal drives public information outreach (events, teams, socials) and automates operations like team registrations, secure payment proof uploads, basic-auth admin check-ins, registration data exports, and student certificate downloads.",
-    problem: "Managing manual spreadsheets, verifying payment screenshot proofs, and emailing event certificates individually for hundreds of students created operational bottlenecks.",
-    solution: "Designed a consolidated Next.js and MongoDB web portal. Students upload payment proofs directly (saved as base64 in MongoDB) and look up their digital certificates via email, while admins use basic auth to review entries and export clean Excel files.",
-    results: "Successfully onboarded 1,200+ event registrations with zero administrative overhead and automated 100% of certificate lookup and distribution processes.",
-    duration: "5mo development",
-    client: "VCET NSDC Student Chapter",
-    role: "Full-stack Engineering & Database Administration",
-    year: "2025 - 2026",
-    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "MongoDB", "Framer Motion", "xlsx", "jsPDF"],
-    metrics: [
-      { value: "1,200+", label: "Onboarded Registrations" },
-      { value: "100%", label: "Automated Certificates" },
-      { value: "-90%", label: "Manual workload cut" }
-    ],
-    liveUrl: "https://vcet-nsdc.vercel.app/"
-  },
-  {
-    id: 7,
-    slug: "techblitz-2026",
-    title: "TechBlitz 2026",
-    type: "Hackathon Management Platform",
-    description: "Energetic manga-themed registration, scoring, and automated certificate generation platform for 73+ competing teams.",
-    fullDescription: "TechBlitz 2026 is the official hackathon platform built for VCET NSDC's annual tech tournament. Adopting a high-voltage, responsive manga-themed styling (using GSAP animations), the platform coordinates team registrations, schedules, judge evaluation workflows (6 criteria, lab navigation), live leaderboard rankings, and automatic certificate generation via Canvas API.",
-    problem: "Running a fast-paced hackathon with 73 teams spread across 8 college labs requires real-time coordination of scores, promotions, and instant certificate issuance.",
-    solution: "Engineered a Next.js 16 App Router platform with TanStack Query and MongoDB. Built a judge portal with passcode validation and a certificate portal utilizing HTML Canvas to dynamically draw and export PNG certificates.",
-    results: "Hosted the entire event lifecycle for 73 student teams with live leaderboard updates, and enabled instant certificate retrieval with names rendered in UPPERCASE.",
-    duration: "2mo sprint",
-    client: "VCET NSDC Hackathon Committee",
-    role: "Lead Full-stack Engineer",
-    year: "2026",
-    tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "GSAP", "MongoDB", "TanStack Query", "Canvas API"],
-    metrics: [
-      { value: "73", label: "Active Competing Teams" },
-      { value: "6", label: "Judge Scoring Criteria" },
-      { value: "Canvas", label: "Automated Certificate Gen" }
-    ],
-    liveUrl: "https://tech-blitz-26.vercel.app/"
-  },
-  {
-    id: 8,
     slug: "procure-ai",
     title: "ProcureAI",
     type: "AI SaaS Platform",
