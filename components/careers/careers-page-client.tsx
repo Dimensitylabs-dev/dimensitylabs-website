@@ -1,0 +1,34 @@
+'use client';
+
+import { useState } from 'react';
+import { CareersHero } from './careers-hero';
+import { CareersAccordion } from './careers-accordion';
+import { CultureValues } from './culture-values';
+import { ApplicationForm } from './application-form';
+
+export function CareersPageClient() {
+  const [selectedPosition, setSelectedPosition] = useState<string>('');
+
+  const handleSelectPosition = (posTitle: string) => {
+    setSelectedPosition(posTitle);
+  };
+
+  return (
+    <div className="relative min-h-screen">
+      {/* 1. Hero Section */}
+      <CareersHero />
+
+      {/* 2. Open Positions (Accordion) */}
+      <CareersAccordion onSelectPosition={handleSelectPosition} />
+
+      {/* 3. Culture & Values strip */}
+      <CultureValues />
+
+      {/* 4. Candidate Application Form */}
+      <ApplicationForm
+        selectedPosition={selectedPosition}
+        onPositionChange={setSelectedPosition}
+      />
+    </div>
+  );
+}

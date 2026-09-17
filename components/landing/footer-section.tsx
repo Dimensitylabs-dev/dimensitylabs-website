@@ -20,7 +20,7 @@ const footerLinks = {
   Company: [
     { name: "About us", href: "/about" },
     { name: "Blog", href: "https://blog.dimensitylabs.dev" },
-    { name: "Careers", href: "mailto:careers@dimensitylabs.dev", badge: "Hiring" },
+    { name: "Careers", href: "/careers", badge: "Hiring" },
     { name: "Contact", href: "/contact" },
   ],
   Legal: [
