@@ -11,9 +11,6 @@ import {
   Cpu, 
   Kanban, 
   Activity, 
-  Wrench,
-  GraduationCap, 
-  Trophy,
   ShieldCheck,
   Zap
 } from 'lucide-react';
@@ -209,68 +206,6 @@ export function ProjectsList({ initialProjects }: ProjectsListProps) {
                   <span>Recycler ID: 228x</span>
                   <span>Carbon: -12.4t</span>
                 </div>
-              </div>
-            </div>
-          </div>
-        );
-
-
-      case 'vcet-nsdc-portal':
-        return (
-          <div className="w-full h-36 bg-foreground/[0.03] border border-foreground/5 rounded-lg overflow-hidden flex flex-col justify-between p-4 font-mono text-[10px]">
-            {/* Top header */}
-            <div className="flex items-center justify-between border-b border-foreground/5 pb-2 text-[9px] text-muted-foreground">
-              <div className="flex items-center gap-1.5">
-                <GraduationCap className="w-4 h-4 text-indigo-400" />
-                <span className="font-semibold text-foreground">NSDC Operations Hub</span>
-              </div>
-              <span className="bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 px-1.5 py-0.2 rounded">College chapter</span>
-            </div>
-
-            {/* Simulated registration card */}
-            <div className="my-auto bg-background/50 border border-foreground/5 rounded p-2 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-sans font-bold">
-                SP
-              </div>
-              <div className="flex-1 min-w-0 space-y-1">
-                <div className="text-[9px] font-semibold truncate text-foreground">Suraj Phirke</div>
-                <div className="text-[8px] text-muted-foreground truncate">Role: Administrator</div>
-              </div>
-              <div className="text-right">
-                <span className="text-[8px] bg-green-500/10 text-green-400 border border-green-500/20 px-1.5 py-0.5 rounded font-semibold uppercase">Verified</span>
-              </div>
-            </div>
-          </div>
-        );
-
-      case 'techblitz-2026':
-        return (
-          <div className="w-full h-36 bg-background border border-foreground/5 rounded-lg overflow-hidden flex flex-col justify-between p-3.5 font-mono text-[9px] relative group-hover:border-red-500/20 transition-colors">
-            {/* Cyberpunk manga border */}
-            <div className="absolute top-0 right-0 w-12 h-12 bg-red-600/10 border-l border-b border-red-500/20 flex items-center justify-center text-red-500 font-bold text-[8px] uppercase tracking-wider">
-              Manga
-            </div>
-
-            <div className="flex items-center gap-1.5 border-b border-foreground/5 pb-1.5 text-muted-foreground">
-              <Trophy className="w-3.5 h-3.5 text-red-500" />
-              <span className="font-semibold text-red-500 uppercase tracking-widest">TechBlitz // 26</span>
-            </div>
-
-            {/* Simulated Leaderboard rankings */}
-            <div className="my-auto space-y-1.5">
-              <div className="flex items-center justify-between bg-red-500/5 border border-red-500/10 p-1.5 rounded">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-bold text-red-500">#1</span>
-                  <span className="text-foreground truncate font-semibold">Team Scythe</span>
-                </div>
-                <span className="font-bold text-red-500">98 / 100</span>
-              </div>
-              <div className="flex items-center justify-between bg-foreground/[0.02] border border-foreground/5 p-1.5 rounded">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-muted-foreground">#2</span>
-                  <span className="text-muted-foreground truncate">Team Cybernet</span>
-                </div>
-                <span className="text-muted-foreground">94 / 100</span>
               </div>
             </div>
           </div>

@@ -10,8 +10,3 @@ https://aperio.dimensitylabs.dev
 4: Hugs & Mugs
 https://cafe-demo.dimensitylabs.dev
 
-5: VCET NSDC Portal
-https://vcet-nsdc.vercel.app/
-
-6: TechBlitz 2026
-https://tech-blitz-26.vercel.app/
