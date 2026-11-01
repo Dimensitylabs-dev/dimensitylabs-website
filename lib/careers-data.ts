@@ -164,6 +164,43 @@ export const careerPositions: CareerPosition[] = [
       "Integrating cutting-edge generative AI capabilities into live client products",
     ],
   },
+  {
+    id: "marketing-intern",
+    number: "05",
+    title: "Marketing Intern",
+    badge: "Internship",
+    department: "Growth & Marketing",
+    location: "Remote / Hybrid",
+    type: "Internship Track",
+    aboutRole:
+      "Support growth initiatives, market research, campaign strategy, and brand outreach to expand Dimensity Labs' digital footprint and drive engagement.",
+    responsibilities: [
+      "Assisting in the design and execution of multi-channel marketing campaigns",
+      "Conducting competitive analysis, market research, and industry benchmarking",
+      "Managing inbound lead generation, email newsletters, and outreach strategies",
+      "Tracking key marketing KPIs, conversion metrics, and audience engagement",
+      "Collaborating with the design, content, and product teams on promotional assets",
+      "Exploring new growth channels, developer communities, and partnership opportunities",
+    ],
+    requirements:
+      "Ambitious students or freshers passionate about marketing, digital growth, data analytics, and communication who want hands-on experience in a fast-growing tech studio.",
+    goodToHave: [
+      "Digital Marketing",
+      "Market Research",
+      "Content Strategy",
+      "Email Marketing",
+      "SEO & SEM Basics",
+      "Google Analytics",
+      "HubSpot / CRM Tools",
+      "Communication",
+    ],
+    whatYoullLearn: [
+      "Growth marketing frameworks, funnel optimization, and conversion tracking",
+      "Data-driven campaign experimentation and audience segmentation",
+      "B2B and B2C brand positioning for cutting-edge software and AI products",
+      "Cross-functional collaboration with designers, developers, and leadership",
+    ],
+  },
 ];
 
 export const culturePrinciples: CulturePrinciple[] = [

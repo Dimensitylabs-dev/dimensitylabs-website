@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Careers at Dimensity Labs — Internship Opportunities',
     description:
-      'Join our team. Explore open internship roles in web development, social media, operations, and AI.',
+      'Join our team. Explore open internship roles in web development, marketing, social media, operations, and AI.',
     url: '/careers',
   },
 };
