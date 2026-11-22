@@ -1,22 +1,77 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { PACKAGES } from '@/components/pricing/currency-constants';
+
+const VALID_PROJECT_TYPES = new Set(['web', 'mobile', 'both', 'ai', 'design', 'other']);
+
+function buildPrefill(searchParams: URLSearchParams) {
+  const packageId = searchParams.get('package')?.trim() || '';
+  const type = searchParams.get('type')?.trim() || '';
+  const currency = searchParams.get('currency')?.trim() || '';
+
+  let projectType = '';
+  let message = '';
+
+  if (type === 'custom') {
+    projectType = 'other';
+    message =
+      "I'm interested in a custom engagement outside the standard packages. Here's what I need:\n\n";
+  }
+
+  if (packageId) {
+    const pkg = PACKAGES.find((p) => p.id === packageId);
+    if (pkg) {
+      projectType = projectType || 'web';
+      const currencyNote = currency ? ` (${currency})` : '';
+      message =
+        `I'm interested in the ${pkg.name} package${currencyNote}.\n\n` +
+        `Looking for: ${pkg.pages}, ${pkg.delivery}.\n\n` +
+        `Additional details:\n`;
+    }
+  }
+
+  // Allow explicit project type override via ?type=web|mobile|...
+  if (type && VALID_PROJECT_TYPES.has(type)) {
+    projectType = type;
+  }
+
+  return { projectType, message };
+}
 
 export function ContactForm() {
+  const searchParams = useSearchParams();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     company: '',
     projectType: '',
-    message: ''
+    message: '',
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    const { projectType, message } = buildPrefill(searchParams);
+    if (!projectType && !message) return;
+
+    setFormData((prev) => {
+      // Apply once while fields are still empty so we don't overwrite user edits
+      if (prev.projectType || prev.message) return prev;
+      return {
+        ...prev,
+        projectType: projectType || prev.projectType,
+        message: message || prev.message,
+      };
+    });
+  }, [searchParams]);
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
@@ -197,7 +252,11 @@ export function ContactForm() {
       </Button>
 
       <p className="text-xs text-muted-foreground/70">
-        We respect your privacy. Read our privacy policy.
+        We respect your privacy. Read our{' '}
+        <Link href="/privacy" className="underline hover:text-foreground transition-colors">
+          privacy policy
+        </Link>
+        .
       </p>
     </form>
   );

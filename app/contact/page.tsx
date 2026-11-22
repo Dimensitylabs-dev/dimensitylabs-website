@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Navigation } from "@/components/landing/navigation";
 import { FooterSection } from "@/components/landing/footer-section";
 import { ContactHero } from "@/components/pages/contact-hero";
@@ -24,7 +25,9 @@ export default function ContactPage() {
       <Navigation />
       <ContactHero />
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 max-w-6xl mx-auto px-6 lg:px-12 py-24 bg-background">
-        <ContactForm />
+        <Suspense fallback={<div className="lg:col-span-2 min-h-[420px]" aria-hidden />}>
+          <ContactForm />
+        </Suspense>
         <ContactInfo />
       </div>
       <FooterSection />

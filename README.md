@@ -24,6 +24,30 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Environment variables
+
+Create a `.env.local` file for local development (and set the same values in production):
+
+```bash
+# Public site URL (no trailing slash). Used for canonicals, sitemap, and robots.
+NEXT_PUBLIC_SITE_URL=https://dimensitylabs.dev
+
+# SMTP — required for the contact form to deliver mail
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USER=
+SMTP_PASS=
+CONTACT_TO_EMAIL=
+
+# Careers applications (optional overrides; falls back to CONTACT_TO_EMAIL)
+CAREERS_EMAIL=
+SMTP_SECURE=false
+```
+
+Notes:
+- `/api/contact` requires SMTP and `CONTACT_TO_EMAIL`; without them submissions return 500.
+- `/api/careers/apply` still accepts applications when SMTP is missing (logged server-side only) and emails when SMTP is configured.
+
 ## Learn More
 
 To learn more, take a look at the following resources:

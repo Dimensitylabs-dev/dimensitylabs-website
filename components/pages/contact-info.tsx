@@ -26,7 +26,7 @@ export function ContactInfo() {
 
           {/* Phone */}
           <a
-            href="tel:+14155551234"
+            href="tel:+919137117451"
             className="flex items-start gap-4 group"
           >
             <Phone className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors mt-1 flex-shrink-0" />

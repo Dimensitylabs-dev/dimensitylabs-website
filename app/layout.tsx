@@ -21,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains'
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dimensitylabs.dev'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://dimensitylabs.dev'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -1,8 +1,16 @@
 import type { MetadataRoute } from 'next'
+import { projects } from '@/lib/projects-data'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://dimensitylabs.dev'
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const projectEntries: MetadataRoute.Sitemap = projects.map((project) => ({
+    url: `${SITE_URL}/projects/${project.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }))
+
   return [
     {
       url: SITE_URL,
@@ -17,9 +25,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${SITE_URL}/work`,
+      url: `${SITE_URL}/projects`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    ...projectEntries,
+    {
+      url: `${SITE_URL}/pricing`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
       priority: 0.8,
     },
     {

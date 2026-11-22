@@ -136,7 +136,11 @@ export async function POST(request: Request) {
           auth: { user, pass },
         });
 
-        const toEmail = process.env.CAREERS_EMAIL || process.env.CONTACT_EMAIL || user;
+        const toEmail =
+          process.env.CAREERS_EMAIL ||
+          process.env.CONTACT_TO_EMAIL ||
+          process.env.CONTACT_EMAIL ||
+          user;
 
         await transporter.sendMail({
           from: `"Dimensity Labs Careers" <${user}>`,
@@ -172,12 +176,15 @@ export async function POST(request: Request) {
         console.warn('[Careers Apply] SMTP notification failed, logging application instead:', mailError);
       }
     } else {
-      console.log(`[Careers Apply] Application recorded for ${name} (${position}) - ${resume.name}`);
+      console.warn(
+        `[Careers Apply] SMTP not configured. Application accepted but not emailed: ${name} (${position}) — ${resume.name}. Set SMTP_HOST, SMTP_USER, SMTP_PASS, and CONTACT_TO_EMAIL (or CAREERS_EMAIL) to enable delivery.`
+      );
     }
 
     return NextResponse.json({
       success: true,
       message: 'Application received successfully.',
+      emailed: Boolean(host && user && pass),
     });
   } catch (error) {
     console.error('Careers Application API error:', error);
