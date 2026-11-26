@@ -2,27 +2,32 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const features = [
   {
     number: "01",
     title: "Web & Mobile Development",
-    description: "Native iOS, Android, and responsive web applications built with cutting-edge frameworks. We craft pixel-perfect experiences that users love.",
+    description: "Native iOS, Android, and responsive web apps—from local hospitality sites to full product platforms with clean architecture.",
+    href: "/services/web-development",
   },
   {
     number: "02",
     title: "AI Integration & Automation",
-    description: "Embed generative AI, machine learning, and intelligent automation into your products. From LLM integration to custom AI solutions.",
+    description: "Production RAG, agents, and automation with guardrails—citations, refusal behavior, and evals instead of demo theater.",
+    href: "/services/ai-integration",
   },
   {
     number: "03",
     title: "Design & UX Strategy",
-    description: "Strategic design thinking that drives business outcomes. User research, prototyping, and design systems that scale with your product.",
+    description: "Research, prototypes, and design systems tied to conversion and clarity—not decoration layered on after engineering.",
+    href: "/services",
   },
   {
     number: "04",
     title: "Digital Transformation",
-    description: "Modernize legacy systems and unlock new revenue streams through digital innovation. Cloud migration, APIs, and platform architecture.",
+    description: "Modernize legacy workflows with APIs, cloud migration, and platform architecture that your team can actually own.",
+    href: "/services",
   },
 ];
 
@@ -171,22 +176,20 @@ export function FeaturesSection() {
               <p className={`text-xl text-muted-foreground leading-relaxed transition-all duration-1000 delay-200 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}>
-                Full-spectrum digital product work — from first wireframe to production. Senior engineers and designers on every project, no exceptions.
+                Full-spectrum digital product work — from first wireframe to production. Founders and leads on every project, no handoffs to a black box.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Bento Grid Layout */}
+        {/* Featured capability + remaining three */}
         <div className="grid lg:grid-cols-12 gap-4 lg:gap-6">
-          {/* Large feature card */}
-          <div 
-            className={`lg:col-span-12 relative bg-black border border-foreground/10 min-h-[500px] overflow-hidden group transition-all duration-700 flex ${
+          <div
+            className={`lg:col-span-12 relative bg-black border border-foreground/10 min-h-[420px] overflow-hidden group transition-all duration-700 flex ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
             }`}
             onMouseEnter={() => setActiveFeature(0)}
           >
-            {/* Left: text content */}
             <div className="relative flex-1 p-8 lg:p-12 bg-black">
               <ParticleVisualization />
               <div className="relative z-10">
@@ -197,10 +200,15 @@ export function FeaturesSection() {
                 <p className="text-lg text-muted-foreground leading-relaxed max-w-md mb-8">
                   {features[0].description}
                 </p>
+                <Link
+                  href={features[0].href}
+                  className="inline-flex text-sm font-medium text-white/80 hover:text-white transition-colors underline underline-offset-4"
+                >
+                  Explore web development
+                </Link>
               </div>
             </div>
 
-            {/* Right: mirrored image, full height */}
             <div className="hidden lg:block relative w-[42%] shrink-0 overflow-hidden">
               <Image
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Upscaled%20Image%20%2812%29-ng3RrNnsPMJ5CrtOjcPTmhHg01W11q.png"
@@ -211,10 +219,29 @@ export function FeaturesSection() {
                 style={{ transform: "scaleX(-1)" }}
                 sizes="42vw"
               />
-              {/* Fade left edge into black */}
               <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent" />
             </div>
           </div>
+
+          {features.slice(1).map((feature, index) => (
+            <Link
+              key={feature.number}
+              href={feature.href}
+              onMouseEnter={() => setActiveFeature(index + 1)}
+              className={`lg:col-span-4 border border-foreground/10 bg-foreground/[0.02] p-8 hover:border-foreground/25 hover:bg-foreground/[0.04] transition-all duration-500 group ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+              } ${activeFeature === index + 1 ? "border-foreground/30" : ""}`}
+              style={{ transitionDelay: `${(index + 1) * 80}ms` }}
+            >
+              <span className="font-mono text-xs text-muted-foreground">{feature.number}</span>
+              <h3 className="text-2xl font-display mt-4 mb-3 group-hover:translate-x-1 transition-transform duration-300">
+                {feature.title}
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {feature.description}
+              </p>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

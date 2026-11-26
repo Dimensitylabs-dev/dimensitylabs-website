@@ -67,7 +67,7 @@ export function Navigation() {
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
             <Link href="/contact" className={`transition-all duration-500 ${isScrolled ? "text-xs text-foreground/70 hover:text-foreground" : "text-sm text-white/70 hover:text-white"}`}>
-              Book a call
+              Request a call
             </Link>
             <Link href="/contact">
               <Button
@@ -136,7 +136,7 @@ export function Navigation() {
               <Button 
                 className="w-full bg-foreground text-background rounded-full h-14 text-base"
               >
-                Book a call
+                Start a project
               </Button>
             </Link>
           </div>

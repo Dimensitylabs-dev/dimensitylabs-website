@@ -21,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains'
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://dimensitylabs.dev'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dimensitylabs.dev'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: '%s | Dimensity Labs™',
   },
   description:
-    'Premium digital agency building transformative web, mobile, and AI-powered solutions for enterprise clients and ambitious startups. Senior-only team, founded 2025.',
+    'Digital Product & AI Integration Studio. Founders and engineers ship production web, mobile, and AI products—with honest timelines and no agency layers. Founded 2025.',
   keywords: [
     'digital agency',
     'AI integration',
@@ -125,7 +125,7 @@ export default function RootLayout({
                   ],
                   foundingDate: '2025',
                   description:
-                    'Premium digital agency building transformative web, mobile, and AI-powered solutions.',
+                    'Digital Product & AI Integration Studio. Founders and engineers ship production web, mobile, and AI products with honest timelines.',
                 },
                 {
                   '@type': 'WebSite',

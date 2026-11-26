@@ -51,7 +51,7 @@ export const careerPositions: CareerPosition[] = [
       "Modern full-stack architecture & reactive UI patterns",
       "Production deployment pipelines, version control, and CI/CD",
       "Writing clean, maintainable, scalable code in agile sprints",
-      "Direct pairing with senior engineers on client-facing applications",
+      "Direct pairing with client-project leads on real applications",
     ],
   },
   {

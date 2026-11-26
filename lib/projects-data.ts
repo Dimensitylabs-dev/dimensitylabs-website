@@ -3,11 +3,21 @@ export interface ProjectMetric {
   label: string;
 }
 
+export type EngagementTier = 'live-client' | 'reference-build' | 'internal-rd';
+
+export const ENGAGEMENT_TIER_LABELS: Record<EngagementTier, string> = {
+  'live-client': 'Live client',
+  'reference-build': 'Reference build',
+  'internal-rd': 'Internal R&D',
+};
+
 export interface Project {
   id: number;
   slug: string;
   title: string;
   type: string;
+  /** Honest framing: live client work vs demo/reference vs internal R&D */
+  engagement: EngagementTier;
   description: string;
   fullDescription: string;
   problem: string;
@@ -29,6 +39,7 @@ export const projects: Project[] = [
     slug: "mend-x",
     title: "MEND - X — Industrial Intelligence Platform",
     type: "Industrial AI & RAG Platform",
+    engagement: "reference-build",
     description: "Edge-to-cloud industrial diagnostics and deterministic RAG platform delivering sub-second fault triage, lockout/tagout protocols, and OEM manual citations for plant technicians.",
     fullDescription: "MEND - X (Maintenance, Engineering & Networked Diagnostics — Next Generation) is an enterprise-grade industrial diagnostics and Retrieval-Augmented Generation (RAG) platform engineered by Dimensity Labs for manufacturing facilities, robotic workcells, and automated assembly lines. It implements a Three-Tier Intelligence Architecture (NORD edge tier, FORGE mid tier, APEX enterprise tier) to balance real-time edge latency (<350ms) and multi-manual reasoning. The system features a deterministic hallucination barrier with a hard-stop safety gate (>=0.75 cosine similarity baseline), dual-pass PDF ingestion (PyMuPDF + pdfplumber) preserving tabular schematics, dual-store persistence (PostgreSQL 16 with pgvector + ChromaDB + Redis), and an omni-channel technician suite spanning Next.js 16 and an Expo React Native mobile scanner.",
     problem: "In manufacturing facilities, unplanned machine stoppages cost up to $250,000 per hour. When a critical alarm or fault code occurs, maintenance technicians typically spend 45+ minutes thumbing through 500-to-1,200-page OEM manuals or fragmented documentation while downtime cascades across production lines.",
@@ -51,6 +62,7 @@ export const projects: Project[] = [
     slug: "hugs-and-mugs",
     title: "Hugs and Mugs",
     type: "Hospitality Web App",
+    engagement: "live-client",
     description: "Cozy marketing website and digital ordering system built for an artisan café, featuring aesthetic visual menus and local SEO optimization.",
     fullDescription: "Hugs and Mugs is a highly aesthetic web application built for an artisan café located in Navi Mumbai. It manages the digital storefront, showcases a visually-appealing menu, provides location details, highlights dine-in/drive-through facilities, and structures local SEO parameters to maximize search visibility. The web interface has been tailored with cozy, warm tones.",
     problem: "Boutique cafes lose digital engagement and orders to generic aggregators due to the lack of an immersive, direct-to-consumer web presence and local SEO indexing.",
@@ -73,6 +85,7 @@ export const projects: Project[] = [
     slug: "dhimahi-banquet",
     title: "Dhimahi Banquet Hall",
     type: "Hospitality Web App",
+    engagement: "live-client",
     description: "Grand marketing and booking engine for a premier celebrations venue, organizing wedding schedules, guest limits, and custom packages.",
     fullDescription: "Dhimahi Banquet Hall is a luxury event showcase and online booking engine designed for a premier celebrations venue in Virar. Operating since 2009, the venue hosts weddings, receptions, and corporate events. The digital platform provides immersive gallery showcases, catalog packages, catering options, and an integrated reservation inquiry module.",
     problem: "Event venues struggle to capture and qualify high-intent bookings online, relying on manual office consultations and disjointed phone catalogs.",
@@ -95,6 +108,7 @@ export const projects: Project[] = [
     slug: "chronos-workflow",
     title: "Chronos Workflow",
     type: "SaaS Productivity Suite",
+    engagement: "reference-build",
     description: "All-in-one workspace for startups, merging Kanban sprints, real-time chats, collaborative docs, and visual outreach workflows.",
     fullDescription: "Chronos Workflow (Startup Workspace) is an enterprise-grade productivity platform that serves as a single source of truth for modern squads. It combines project backlog tracking (Kanban), Slack-like real-time direct messaging and group channels, collaborative doc editors (TipTap), and a powerful sales outreach automation engine with n8n webhooks and email integrations. The entire application is localized in 10 languages.",
     problem: "Teams suffer from software fatigue, scattering context across Trello, Notion, Slack, and automation tools, resulting in disjointed workflows and high licensing costs.",
@@ -117,6 +131,7 @@ export const projects: Project[] = [
     slug: "aperio",
     title: "Aperio",
     type: "Traceability System",
+    engagement: "reference-build",
     description: "AI-powered recycled materials and lifecycle traceability platform built for ESG compliance, manufacturers, and regulators.",
     fullDescription: "Aperio (TraceFlow) is a traceability web application engineered to track recycled materials across complex supply chains. Built for manufacturers, recyclers, and environmental regulators, it monitors material lifecycle stages (such as battery recycling), carbon emissions output, vendor reliability, and ESG compliance. The system uses AI to parse compliance audits and verify supplier performance metrics.",
     problem: "Lack of transparent, verifiable tracking in recycling supply chains leads to greenwashing, compliance violations, and slow ESG reporting cycles.",
@@ -139,6 +154,7 @@ export const projects: Project[] = [
     slug: "procure-ai",
     title: "ProcureAI",
     type: "AI SaaS Platform",
+    engagement: "internal-rd",
     description: "Autonomous multi-agent enterprise procurement operating system, automating vendor research, compliance checks, and PO coordination.",
     fullDescription: "ProcureAI is a state-of-the-art enterprise procurement operating system powered by cooperative, autonomous AI agents. The platform automates complex workflows such as natural language requirement extraction, web-scraping supplier catalogs, comparing vendor quotes, auditing corporate budget limits, coordinating approvals, and tracking deliveries. A real-time dashboard gives human managers interactive control and validation checkpoints.",
     problem: "Traditional procurement is a fragmented, error-prone manual process involving endless spreadsheets, vendor emails, compliance headaches, and ERP bottlenecks.",

@@ -57,10 +57,10 @@ export function TeamSection() {
             isVisible ? "opacity-100" : "opacity-0"
           }`}>
             <h2 className="text-5xl md:text-6xl font-display leading-tight">
-              Just the senior team
+              The people on your project
             </h2>
             <p className="text-xl text-muted-foreground mt-6">
-              No juniors. No middle-layers. Everyone who works on your project is someone whose work you&apos;d recognize.
+              No middle-layers. You work with founders and leads whose names you&apos;ll know—and whose work you can check.
             </p>
           </div>
 

@@ -53,14 +53,14 @@ export function CtaSection() {
               {/* Left content */}
               <div className="flex-1">
                 <h2 className="text-6xl md:text-7xl lg:text-[72px] font-display tracking-tight mb-8 leading-[0.95]">
-                  Ready to build
+                  Ready to ship
                   <br />
-                  something remarkable?
+                  something real?
                 </h2>
 
                 <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-xl">
-                  Partner with Dimensity Labs to transform your idea into a powerful digital product. 
-                  Let&apos;s create something extraordinary together.
+                  Tell us the product, the constraint, and the deadline. We&apos;ll give you an honest
+                  fit check—and a clear next step if we&apos;re the right studio.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-start gap-4">
@@ -73,13 +73,13 @@ export function CtaSection() {
                       <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
                     </Button>
                   </Link>
-                  <Link href="/contact">
+                  <Link href="/projects">
                     <Button
                       size="lg"
                       variant="outline"
                       className="h-14 px-8 text-base rounded-full border-foreground/20 hover:bg-foreground/5"
                     >
-                      Book a call
+                      View work
                     </Button>
                   </Link>
                 </div>

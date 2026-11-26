@@ -5,11 +5,11 @@ import Image from "next/image";
 
 const metrics = [
   { 
-    value: 100, 
-    suffix: "%", 
+    value: 0, 
+    suffix: "", 
     prefix: "",
-    label: "Senior engineers",
-    sublabel: "no juniors, no outsourcing",
+    label: "Agency layers",
+    sublabel: "founders on the work",
   },
   { 
     value: 0, 

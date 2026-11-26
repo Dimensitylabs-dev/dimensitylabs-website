@@ -19,11 +19,11 @@ const testimonials = [
     metric: { value: "90%", label: "On-budget delivery" },
   },
   {
-    quote: "Senior engineers only. No juniors hiding behind seniority. The team quality is immediately obvious.",
+    quote: "Founders on the work. Direct access. No account-manager theater. The team quality is immediately obvious.",
     author: "Name Withheld",
     role: "Founder & CEO",
     company: "Series B Company",
-    metric: { value: "100%", label: "Senior team" },
+    metric: { value: "Direct", label: "Founder access" },
   },
   {
     quote: "Working with founders who deeply understand product and engineering. Rare to find both in one studio.",

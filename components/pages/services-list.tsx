@@ -1,12 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 const services = [
   {
     number: "01",
     title: "Web Development",
+    href: "/services/web-development",
     description: "Custom web applications built with React, Next.js, and modern frameworks. From responsive interfaces to complex distributed systems.",
     details: [
       "Single Page Applications",
@@ -20,6 +22,7 @@ const services = [
   {
     number: "02",
     title: "Mobile Development",
+    href: undefined as string | undefined,
     description: "Native iOS, Android, and cross-platform apps using React Native and native technologies. User-centric design meets powerful functionality.",
     details: [
       "Native iOS Apps",
@@ -33,20 +36,22 @@ const services = [
   {
     number: "03",
     title: "AI Integration",
-    description: "Embed generative AI, machine learning, and intelligent automation into your products. Custom models, LLM integration, and data intelligence.",
+    href: "/services/ai-integration",
+    description: "Production RAG, agents, and automation with guardrails—citations, refusal behavior, and evals for real workflows.",
     details: [
       "LLM Integration (OpenAI, Anthropic)",
-      "Custom ML Models",
-      "Recommendation Systems",
+      "Deterministic RAG pipelines",
+      "Multi-agent orchestration",
       "Natural Language Processing",
-      "Computer Vision",
-      "Autonomous Workflows"
+      "Eval harnesses & traceability",
+      "Human-in-the-loop dashboards"
     ]
   },
   {
     number: "04",
     title: "Design & UX",
-    description: "Strategic design that drives business outcomes. User research, design systems, and pixel-perfect interfaces that users love.",
+    href: undefined as string | undefined,
+    description: "Strategic design that drives business outcomes. User research, design systems, and interfaces tied to conversion—not decoration.",
     details: [
       "User Research & Testing",
       "Wireframing & Prototyping",
@@ -59,6 +64,7 @@ const services = [
   {
     number: "05",
     title: "Digital Transformation",
+    href: undefined as string | undefined,
     description: "Modernize legacy systems and unlock new possibilities. Cloud migration, API architecture, and platform modernization.",
     details: [
       "Legacy System Modernization",
@@ -72,6 +78,7 @@ const services = [
   {
     number: "06",
     title: "Consultation & Strategy",
+    href: undefined as string | undefined,
     description: "Expert guidance on technology choices, product roadmaps, and market positioning. Help you make informed decisions.",
     details: [
       "Technology Selection",
@@ -145,6 +152,15 @@ export function ServicesList() {
                       </div>
                     ))}
                   </div>
+                  {service.href && (
+                    <Link
+                      href={service.href}
+                      className="inline-flex items-center gap-2 mt-6 text-sm font-medium text-foreground hover:text-foreground/70 transition-colors"
+                    >
+                      Open full service page
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  )}
                 </div>
               )}
             </div>

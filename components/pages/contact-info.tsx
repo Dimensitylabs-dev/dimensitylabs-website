@@ -1,16 +1,14 @@
 'use client';
 
-import { Mail, Phone, MapPin, Clock } from 'lucide-react';
+import { Mail, Phone, Clock } from 'lucide-react';
 
 export function ContactInfo() {
   return (
     <div className="space-y-12">
-      {/* Quick contact info */}
       <div className="space-y-6">
         <h3 className="text-2xl font-display">Get in touch</h3>
 
         <div className="space-y-5">
-          {/* Email */}
           <a
             href="mailto:business@dimensitylabs.dev"
             className="flex items-start gap-4 group"
@@ -24,7 +22,6 @@ export function ContactInfo() {
             </div>
           </a>
 
-          {/* Phone */}
           <a
             href="tel:+919137117451"
             className="flex items-start gap-4 group"
@@ -38,33 +35,20 @@ export function ContactInfo() {
             </div>
           </a>
 
-          {/* Address */}
-          {/* <div className="flex items-start gap-4">
-            <MapPin className="w-5 h-5 text-muted-foreground mt-1 flex-shrink-0" />
-            <div>
-              <div className="text-sm font-mono text-muted-foreground/70">Address</div>
-              <div className="text-foreground">
-                <div>123 Innovation Street</div>
-                <div>San Francisco, CA 94105</div>
-              </div>
-            </div>
-          </div> */}
-
-          {/* Hours */}
           <div className="flex items-start gap-4">
             <Clock className="w-5 h-5 text-muted-foreground mt-1 flex-shrink-0" />
             <div>
-              <div className="text-sm font-mono text-muted-foreground/70">Hours</div>
+              <div className="text-sm font-mono text-muted-foreground/70">Hours (IST)</div>
               <div className="text-foreground text-sm">
-                <div>Mon–Fri: 9am–7pm </div>
-                <div>Sat–Sun: 10am-4pm </div>
+                <div>Mon–Fri: 9am–7pm IST</div>
+                <div>Sat–Sun: 10am–4pm IST</div>
+                <div className="text-muted-foreground mt-1">India-based, remote-first</div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Additional info */}
       <div className="pt-12 border-t border-foreground/10 space-y-6">
         <h4 className="text-lg font-display">FAQ</h4>
 
@@ -74,16 +58,30 @@ export function ContactInfo() {
               What&apos;s your typical project timeline?
             </h5>
             <p className="text-sm text-muted-foreground">
-              Most projects take 2-6 months depending on scope and complexity. We&apos;ll give you a clear timeline during our discovery phase.
+              Custom product and AI work usually lands in a 2–6 month range after discovery.
+              Smaller marketing or brochure sites can ship in days to a few weeks. We give a
+              clear timeline before you commit.
             </p>
           </div>
 
           <div>
             <h5 className="font-medium text-foreground mb-2">
-              Do you work with startups?
+              Who is a good fit?
             </h5>
             <p className="text-sm text-muted-foreground">
-              Absolutely! We love working with early-stage companies and have flexible engagement models to fit your budget.
+              Founders and teams who want honest timelines, founder access, and production-ready
+              web, mobile, or AI systems—not agency theater or endless discovery decks.
+            </p>
+          </div>
+
+          <div>
+            <h5 className="font-medium text-foreground mb-2">
+              Who is this not for?
+            </h5>
+            <p className="text-sm text-muted-foreground">
+              Pure staff augmentation volume, local marketing-only brochure work when you need a
+              product studio, or buyers who want inflated promises and fake metrics. If we&apos;re
+              not the right fit, we&apos;ll say so—and refer you when we can.
             </p>
           </div>
 
@@ -92,7 +90,8 @@ export function ContactInfo() {
               Can you help with post-launch support?
             </h5>
             <p className="text-sm text-muted-foreground">
-              Yes, we offer ongoing support, maintenance, and enhancement plans for all projects.
+              Yes. We offer ongoing support, maintenance, and enhancement plans when the product
+              warrants it.
             </p>
           </div>
         </div>

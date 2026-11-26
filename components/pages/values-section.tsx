@@ -8,8 +8,8 @@ const values = [
     description: "We tell you the truth. If something will take 6 months, we say 6 months. If we're not the right fit, we say that too. No inflated promises, no fake metrics."
   },
   {
-    title: "Senior-only",
-    description: "Every person on your project is experienced. No juniors, no outsourcing, no training wheels. You get our best people doing the work, not shadowing it."
+    title: "Hands-on delivery",
+    description: "Experienced people do the work—not shadow it. No outsourcing theater, no black-box handoffs. You get the people who own the outcome."
   },
   {
     title: "Quality first",
@@ -17,7 +17,7 @@ const values = [
   },
   {
     title: "Direct access",
-    description: "You talk to the people building your product. Founders and senior engineers. No account managers, no middlemen translating vision into gibberish."
+    description: "You talk to the people building your product. Founders and builders. No account managers, no middlemen translating vision into gibberish."
   },
   {
     title: "Long-term thinking",

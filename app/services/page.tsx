@@ -4,6 +4,7 @@ import { FooterSection } from "@/components/landing/footer-section";
 import { ServicesHero } from "@/components/pages/services-hero";
 import { ServicesList } from "@/components/pages/services-list";
 import { ServiceProcess } from "@/components/pages/service-process";
+import { PageCtaBand } from "@/components/pages/page-cta-band";
 
 export const metadata: Metadata = {
   title: "Services — Web, Mobile, AI & Design Solutions",
@@ -25,6 +26,11 @@ export default function ServicesPage() {
       <ServicesHero />
       <ServicesList />
       <ServiceProcess />
+      <PageCtaBand
+        headline="Ready to scope a build?"
+        description="Tell us the product, the constraint, and the timeline. We'll tell you if we're the right fit—and what a first sprint looks like."
+        location="services"
+      />
       <FooterSection />
     </>
   );

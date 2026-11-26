@@ -207,7 +207,7 @@ export default async function Image() {
               maxWidth: '560px',
             }}
           >
-            Senior-only team building transformative web, mobile, and AI-powered solutions.
+            Founders and engineers shipping production web, mobile, and AI products.
           </div>
 
           {/* URL */}

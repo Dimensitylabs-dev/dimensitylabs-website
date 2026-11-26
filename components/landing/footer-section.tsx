@@ -7,15 +7,15 @@ import Image from "next/image";
 
 const footerLinks = {
   Services: [
-    { name: "Web Development", href: "/services" },
-    { name: "Mobile Apps", href: "/services" },
-    { name: "AI Integration", href: "/services" },
+    { name: "Web Development", href: "/services/web-development" },
+    { name: "AI Integration", href: "/services/ai-integration" },
+    { name: "All Services", href: "/services" },
     { name: "Design & UX", href: "/services" },
   ],
   Studio: [
     { name: "Case Studies", href: "/projects" },
-    { name: "Services", href: "/services" },
-    { name: "Portfolio", href: "/projects" },
+    { name: "Industrial AI", href: "/industries/industrial-ai" },
+    { name: "Hospitality", href: "/industries/hospitality" },
   ],
   Company: [
     { name: "About us", href: "/about" },
@@ -125,7 +125,7 @@ export function FooterSection() {
               </Link>
 
               <p className="text-white/50 leading-relaxed mb-8 max-w-xs text-sm">
-                Honest. Senior-only. No shortcuts. Founded in 2025.
+                Honest. No shortcuts. Founded in 2025.
               </p>
 
               {/* Social Links */}

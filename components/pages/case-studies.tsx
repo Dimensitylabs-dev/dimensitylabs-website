@@ -101,7 +101,7 @@ export function CaseStudies() {
             href="/contact"
             className="inline-flex items-center gap-2 bg-foreground text-background px-6 py-3 rounded-full text-sm font-medium hover:bg-foreground/90 transition-colors group"
           >
-            Book a call
+            Start a project
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>

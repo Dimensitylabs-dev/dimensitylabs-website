@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Calendar, Clock, Sparkles, User, ExternalLink } from 'lucide-react';
 import { Navigation } from '@/components/landing/navigation';
 import { FooterSection } from '@/components/landing/footer-section';
-import { projects } from '@/lib/projects-data';
+import { ENGAGEMENT_TIER_LABELS, projects } from '@/lib/projects-data';
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dimensitylabs.dev';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -50,8 +52,27 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   // Find next project for looping/continuation CTA
   const nextProject = projects[(projectIndex + 1) % projects.length];
 
+  const creativeWorkJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: project.title,
+    description: project.description,
+    url: `${SITE_URL}/projects/${project.slug}`,
+    dateCreated: project.year,
+    creator: {
+      '@type': 'Organization',
+      name: 'Dimensity Labs',
+      url: SITE_URL,
+    },
+    keywords: project.tags.join(', '),
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkJsonLd) }}
+      />
       <Navigation />
       
       <main className="min-h-screen bg-background text-foreground pt-32 pb-24 relative overflow-hidden">
@@ -72,7 +93,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {/* Project Title & Breadcrumb */}
           <div className="mb-16">
             <span className="text-xs font-mono text-muted-foreground block mb-4">
-              Case Study — {project.type}
+              Case Study — {ENGAGEMENT_TIER_LABELS[project.engagement]} · {project.type}
             </span>
             <h1 className="text-5xl md:text-7xl font-display mb-8 tracking-tight">
               {project.title}
@@ -213,9 +234,27 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
           </div>
 
-          {/* Pagination Navigation & CTA */}
+          {/* Inquiry CTA — peak intent after proof */}
+          <div className="border border-foreground/10 bg-foreground/[0.02] rounded-lg p-8 md:p-12 mb-16 text-center">
+            <h2 className="text-2xl md:text-3xl font-display mb-3">
+              Build something like this
+            </h2>
+            <p className="text-muted-foreground text-sm md:text-base max-w-md mx-auto mb-8 leading-relaxed">
+              Tell us what you&apos;re shipping. We&apos;ll give you an honest fit check and a clear next step.
+            </p>
+            <Link
+              href={`/contact?ref=${project.slug}`}
+              data-cta-location="case-study"
+              data-cta-label="build-like-this"
+              className="inline-flex items-center gap-2 bg-foreground text-background px-7 h-12 rounded-full text-sm font-medium hover:bg-foreground/90 transition-colors group"
+            >
+              Start a project
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+
+          {/* Pagination Navigation */}
           <div className="border-t border-foreground/10 pt-16 flex flex-col md:flex-row items-center justify-between gap-12">
-            {/* Left link back */}
             <Link
               href="/projects"
               className="inline-flex items-center gap-2 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors group"
@@ -224,7 +263,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               All Projects
             </Link>
 
-            {/* Next project visual CTA */}
             {nextProject && (
               <Link
                 href={`/projects/${nextProject.slug}`}

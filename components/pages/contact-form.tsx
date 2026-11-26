@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { PACKAGES } from '@/components/pricing/currency-constants';
+import { trackFunnelEvent } from '@/lib/analytics';
 
 const VALID_PROJECT_TYPES = new Set(['web', 'mobile', 'both', 'ai', 'design', 'other']);
 
@@ -51,7 +52,11 @@ export function ContactForm() {
     email: '',
     company: '',
     projectType: '',
+    budget: '',
+    timeline: '',
+    source: '',
     message: '',
+    ref: '',
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -60,15 +65,15 @@ export function ContactForm() {
 
   useEffect(() => {
     const { projectType, message } = buildPrefill(searchParams);
-    if (!projectType && !message) return;
+    const ref = searchParams.get('ref')?.trim() || '';
 
     setFormData((prev) => {
-      // Apply once while fields are still empty so we don't overwrite user edits
-      if (prev.projectType || prev.message) return prev;
+      if (prev.projectType || prev.message || prev.ref) return prev;
       return {
         ...prev,
         projectType: projectType || prev.projectType,
         message: message || prev.message,
+        ref: ref || prev.ref,
       };
     });
   }, [searchParams]);
@@ -90,6 +95,14 @@ export function ContactForm() {
       newErrors.projectType = 'Please select a project type';
     }
 
+    if (!formData.budget.trim()) {
+      newErrors.budget = 'Please select a budget range';
+    }
+
+    if (!formData.timeline.trim()) {
+      newErrors.timeline = 'Please select a timeline';
+    }
+
     if (!formData.message.trim()) {
       newErrors.message = 'Message is required';
     }
@@ -106,6 +119,12 @@ export function ContactForm() {
     }
 
     setIsSubmitting(true);
+    trackFunnelEvent('contact_start', {
+      projectType: formData.projectType,
+      budget: formData.budget,
+      timeline: formData.timeline,
+      ref: formData.ref || undefined,
+    });
 
     try {
       const res = await fetch('/api/contact', {
@@ -119,10 +138,26 @@ export function ContactForm() {
         throw new Error(data.error || 'Failed to send message');
       }
 
-      setSubmitted(true);
-      setFormData({ name: '', email: '', company: '', projectType: '', message: '' });
+      trackFunnelEvent('contact_submit', {
+        projectType: formData.projectType,
+        budget: formData.budget,
+        timeline: formData.timeline,
+        ref: formData.ref || undefined,
+      });
 
-      // Reset after 3 seconds
+      setSubmitted(true);
+      setFormData({
+        name: '',
+        email: '',
+        company: '',
+        projectType: '',
+        budget: '',
+        timeline: '',
+        source: '',
+        message: '',
+        ref: '',
+      });
+
       setTimeout(() => {
         setSubmitted(false);
       }, 3000);
@@ -220,6 +255,78 @@ export function ContactForm() {
           <p className="text-red-500 text-sm mt-1">{errors.projectType}</p>
         )}
       </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label className="block text-base md:text-sm font-medium text-foreground mb-2">
+            Budget range *
+          </label>
+          <select
+            value={formData.budget}
+            onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+            className={`w-full px-4 py-3 md:py-2 h-10 md:h-9 rounded-lg border bg-background text-base md:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20 ${
+              errors.budget ? 'border-red-500' : 'border-foreground/20'
+            }`}
+          >
+            <option value="">Select a range</option>
+            <option value="under-5k">Under $5k / ₹4L</option>
+            <option value="5k-15k">$5k–$15k / ₹4L–₹12L</option>
+            <option value="15k-50k">$15k–$50k / ₹12L–₹40L</option>
+            <option value="50k-plus">$50k+ / ₹40L+</option>
+            <option value="undecided">Not sure yet</option>
+          </select>
+          {errors.budget && (
+            <p className="text-red-500 text-sm mt-1">{errors.budget}</p>
+          )}
+        </div>
+
+        <div>
+          <label className="block text-base md:text-sm font-medium text-foreground mb-2">
+            Timeline *
+          </label>
+          <select
+            value={formData.timeline}
+            onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
+            className={`w-full px-4 py-3 md:py-2 h-10 md:h-9 rounded-lg border bg-background text-base md:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20 ${
+              errors.timeline ? 'border-red-500' : 'border-foreground/20'
+            }`}
+          >
+            <option value="">Select a timeline</option>
+            <option value="asap">ASAP / &lt; 1 month</option>
+            <option value="1-3">1–3 months</option>
+            <option value="3-6">3–6 months</option>
+            <option value="6-plus">6+ months</option>
+            <option value="exploring">Just exploring</option>
+          </select>
+          {errors.timeline && (
+            <p className="text-red-500 text-sm mt-1">{errors.timeline}</p>
+          )}
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-base md:text-sm font-medium text-foreground mb-2">
+          How did you hear about us?
+        </label>
+        <select
+          value={formData.source}
+          onChange={(e) => setFormData({ ...formData, source: e.target.value })}
+          className="w-full px-4 py-3 md:py-2 h-10 md:h-9 rounded-lg border border-foreground/20 bg-background text-base md:text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-foreground/20"
+        >
+          <option value="">Select (optional)</option>
+          <option value="referral">Referral</option>
+          <option value="search">Search / Google</option>
+          <option value="linkedin">LinkedIn</option>
+          <option value="case-study">Case study / portfolio</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+
+      {formData.ref && (
+        <p className="text-xs font-mono text-muted-foreground">
+          Referring project: {formData.ref}
+        </p>
+      )}
 
       {/* Message */}
       <div>

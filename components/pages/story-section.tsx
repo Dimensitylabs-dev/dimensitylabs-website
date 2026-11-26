@@ -26,11 +26,11 @@ export function StorySection() {
 
           <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
             <p>
-              We started Dimensity Labs because we were tired of agencies promising everything and delivering mediocrity. We&apos;d worked with dozens of studios—large and small—and saw the same pattern: sales promises that engineering can&apos;t keep, budgets that multiply, timelines that slip, and teams where juniors do the work while seniors take credit.
+              We started Dimensity Labs because we were tired of agencies promising everything and delivering mediocrity. We&apos;d worked with dozens of studios—large and small—and saw the same pattern: sales promises that engineering can&apos;t keep, budgets that multiply, timelines that slip, and layers of account managers between you and the people building your product.
             </p>
 
             <p>
-              So we built something different. A studio with only senior engineers. No juniors. No outsourcing. No pretense. We have ten founding clients who chose us specifically because they value this honesty. They know our names, they know our work directly, and they know what they&apos;re getting.
+              So we built something different. A founder-led studio. No outsourcing. No pretense. We have ten founding clients who chose us specifically because they value this honesty. They know our names, they know our work directly, and they know what they&apos;re getting.
             </p>
 
             <p>
@@ -50,9 +50,9 @@ export function StorySection() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-8 mt-16 pt-16 border-t border-foreground/10">
             {[
               { value: "2025", label: "Founded" },
-              { value: "100%", label: "Senior engineers" },
-              { value: "0", label: "Juniors or outsourcing" },
-              { value: "Global", label: "Remote-first team" },
+              { value: "10+", label: "Founding clients" },
+              { value: "0", label: "Agency layers" },
+              { value: "In-house", label: "Design & engineering" },
               { value: "NDA", label: "Default for all clients" },
               { value: "Always", label: "Honest" }
             ].map((stat) => (

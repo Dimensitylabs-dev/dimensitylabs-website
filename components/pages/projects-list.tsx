@@ -14,16 +14,24 @@ import {
   ShieldCheck,
   Zap
 } from 'lucide-react';
-import { Project } from '@/lib/projects-data';
+import { ENGAGEMENT_TIER_LABELS, EngagementTier, Project } from '@/lib/projects-data';
 
 interface ProjectsListProps {
   initialProjects: Project[];
 }
 
+const TIER_FILTERS: Array<'All' | EngagementTier> = [
+  'All',
+  'live-client',
+  'reference-build',
+  'internal-rd',
+];
+
 export function ProjectsList({ initialProjects }: ProjectsListProps) {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [selectedTier, setSelectedTier] = useState<'All' | EngagementTier>('All');
   const [activeWorkflowStep, setActiveWorkflowStep] = useState(0);
 
   // Dynamic step animation for ProcureAI mockup
@@ -39,19 +47,21 @@ export function ProjectsList({ initialProjects }: ProjectsListProps) {
     return ['All', ...Array.from(new Set(initialProjects.map((p) => p.type)))];
   }, [initialProjects]);
 
-  // Filter projects based on category and search query
+  // Filter projects based on category, engagement tier, and search query
   const filteredProjects = useMemo(() => {
     return initialProjects.filter((project) => {
       const matchesCategory =
         selectedCategory === 'All' || project.type === selectedCategory;
+      const matchesTier =
+        selectedTier === 'All' || project.engagement === selectedTier;
       const matchesSearch =
         project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         project.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
         project.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
 
-      return matchesCategory && matchesSearch;
+      return matchesCategory && matchesTier && matchesSearch;
     });
-  }, [initialProjects, selectedCategory, searchQuery]);
+  }, [initialProjects, selectedCategory, selectedTier, searchQuery]);
 
   // Render a beautiful interactive CSS mockup for each project card
   const renderProjectMockup = (slug: string) => {
@@ -284,19 +294,36 @@ export function ProjectsList({ initialProjects }: ProjectsListProps) {
         <div className="mb-20 animate-fade-in">
           <div className="inline-flex items-center gap-2 px-3 py-1 border border-foreground/10 rounded-full bg-foreground/5 mb-6">
             <Sparkles className="w-3.5 h-3.5 text-muted-foreground" />
-            <span className="text-xs text-muted-foreground font-mono">Our Selected Engagements</span>
+            <span className="text-xs text-muted-foreground font-mono">Selected builds, pilots &amp; demos</span>
           </div>
           <h1 className="text-5xl md:text-7xl font-display tracking-tight mb-6">
-            Transformative <br />
-            <span className="text-muted-foreground">Digital Products</span>
+            Production work <br />
+            <span className="text-muted-foreground">&amp; reference builds</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
-            A curated look at our selected client engagements. From high-performance enterprise dashboards to fast, offline-first mobile apps, we design and engineer with absolute depth.
+            Live client projects, reference builds, and internal R&amp;D—labeled honestly so you can see what is shipped for a client versus what demonstrates capability.
           </p>
         </div>
 
         {/* Filter and Search Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-foreground/10 mb-12">
+        <div className="flex flex-col gap-6 pb-8 border-b border-foreground/10 mb-12">
+          <div className="flex flex-wrap gap-2">
+            {TIER_FILTERS.map((tier) => (
+              <button
+                key={tier}
+                onClick={() => setSelectedTier(tier)}
+                className={`px-4 py-2 rounded-full text-xs font-mono transition-all duration-300 ${
+                  selectedTier === tier
+                    ? 'bg-foreground text-background font-medium'
+                    : 'bg-foreground/5 text-muted-foreground border border-foreground/10 hover:bg-foreground/10'
+                }`}
+              >
+                {tier === 'All' ? 'All tiers' : ENGAGEMENT_TIER_LABELS[tier]}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           {/* Category Tabs */}
           <div className="flex flex-wrap gap-2">
             {categories.map((category) => (
@@ -325,6 +352,7 @@ export function ProjectsList({ initialProjects }: ProjectsListProps) {
               className="w-full bg-foreground/5 border border-foreground/10 rounded-full pl-11 pr-5 py-2.5 text-xs font-mono focus:outline-none focus:border-foreground/30 transition-all text-foreground placeholder:text-muted-foreground"
             />
           </div>
+          </div>
         </div>
 
         {/* Projects Grid */}
@@ -352,10 +380,15 @@ export function ProjectsList({ initialProjects }: ProjectsListProps) {
                   <div>
                     {/* Project Header */}
                     <div className="flex items-center justify-between gap-4 mb-3">
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-foreground/5 text-muted-foreground bg-foreground/[0.01]">
-                        {project.type}
-                      </span>
-                      <span className="text-xs font-mono text-muted-foreground">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-foreground/10 text-foreground/80 bg-foreground/[0.03]">
+                          {ENGAGEMENT_TIER_LABELS[project.engagement]}
+                        </span>
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-foreground/5 text-muted-foreground bg-foreground/[0.01]">
+                          {project.type}
+                        </span>
+                      </div>
+                      <span className="text-xs font-mono text-muted-foreground shrink-0">
                         {project.year}
                       </span>
                     </div>
@@ -426,7 +459,7 @@ export function ProjectsList({ initialProjects }: ProjectsListProps) {
         <div className="mt-24 text-center py-16 border border-dashed border-foreground/10 rounded-lg bg-foreground/[0.01]">
           <h3 className="text-2xl font-medium mb-4">Have an ambitious project in mind?</h3>
           <p className="text-muted-foreground text-sm max-w-md mx-auto mb-8 leading-relaxed">
-            Let&apos;s build something exceptional. Connect directly with our senior engineering team to discuss your goals.
+            Let&apos;s build something exceptional. Connect directly with our founders and engineering leads to discuss your goals.
           </p>
           <Link
             href="/contact"

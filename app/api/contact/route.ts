@@ -48,10 +48,10 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const { name, email, company, projectType, message } = body;
+    const { name, email, company, projectType, budget, timeline, source, message, ref } = body;
 
     // Validate required fields
-    if (!name || !email || !projectType || !message) {
+    if (!name || !email || !projectType || !budget || !timeline || !message) {
       return NextResponse.json(
         { error: 'Missing required fields' },
         { status: 400 }
@@ -67,10 +67,33 @@ export async function POST(request: Request) {
     }
 
     // Validate field lengths
-    if (name.length > 200 || email.length > 254 || (company && company.length > 200) || projectType.length > 200 || message.length > 5000) {
+    if (
+      name.length > 200 ||
+      email.length > 254 ||
+      (company && company.length > 200) ||
+      projectType.length > 200 ||
+      String(budget).length > 100 ||
+      String(timeline).length > 100 ||
+      (source && String(source).length > 100) ||
+      (ref && String(ref).length > 100) ||
+      message.length > 5000
+    ) {
       return NextResponse.json(
         { error: 'One or more fields exceed maximum length' },
         { status: 400 }
+      );
+    }
+
+    if (
+      !process.env.SMTP_HOST ||
+      !process.env.SMTP_USER ||
+      !process.env.SMTP_PASS ||
+      !process.env.CONTACT_TO_EMAIL
+    ) {
+      console.error('Contact form misconfigured: missing SMTP or CONTACT_TO_EMAIL env');
+      return NextResponse.json(
+        { error: 'Contact form is temporarily unavailable. Please email business@dimensitylabs.dev.' },
+        { status: 503 }
       );
     }
 
@@ -79,6 +102,10 @@ export async function POST(request: Request) {
     const safeEmail = escapeHtml(email);
     const safeCompany = escapeHtml(company || 'N/A');
     const safeProjectType = escapeHtml(projectType);
+    const safeBudget = escapeHtml(budget);
+    const safeTimeline = escapeHtml(timeline);
+    const safeSource = escapeHtml(source || 'N/A');
+    const safeRef = escapeHtml(ref || 'N/A');
     const safeMessage = escapeHtml(message).replace(/\n/g, '<br />');
 
     const transporter = nodemailer.createTransport({
@@ -103,6 +130,10 @@ export async function POST(request: Request) {
         <p><strong>Email:</strong> ${safeEmail}</p>
         <p><strong>Company:</strong> ${safeCompany}</p>
         <p><strong>Project Type:</strong> ${safeProjectType}</p>
+        <p><strong>Budget:</strong> ${safeBudget}</p>
+        <p><strong>Timeline:</strong> ${safeTimeline}</p>
+        <p><strong>Source:</strong> ${safeSource}</p>
+        <p><strong>Referral:</strong> ${safeRef}</p>
         <hr />
         <p><strong>Message:</strong></p>
         <p>${safeMessage}</p>
@@ -122,6 +153,8 @@ export async function POST(request: Request) {
         <p>Here's a summary of what you sent:</p>
         <ul>
           <li><strong>Project Type:</strong> ${safeProjectType}</li>
+          <li><strong>Budget:</strong> ${safeBudget}</li>
+          <li><strong>Timeline:</strong> ${safeTimeline}</li>
           <li><strong>Message:</strong> ${safeMessage}</li>
         </ul>
         <br />

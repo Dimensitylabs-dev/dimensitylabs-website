@@ -138,7 +138,7 @@ export function NotFoundClient() {
             {[
               { title: 'Work', label: 'Case studies & live builds', href: '/projects' },
               { title: 'Services', label: 'Web, mobile & AI systems', href: '/services' },
-              { title: 'About', label: 'Studio story & senior team', href: '/about' },
+              { title: 'About', label: 'Studio story & team', href: '/about' },
               { title: 'Contact', label: 'Start a project or call', href: '/contact' },
             ].map((item) => (
               <Link key={item.title} href={item.href} className="group flex flex-col gap-1">

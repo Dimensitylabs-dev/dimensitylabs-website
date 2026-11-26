@@ -4,6 +4,8 @@ import { FooterSection } from "@/components/landing/footer-section";
 import { AboutHero } from "@/components/pages/about-hero";
 import { StorySection } from "@/components/pages/story-section";
 import { ValuesSection } from "@/components/pages/values-section";
+import { TeamSection } from "@/components/pages/team-section";
+import { PageCtaBand } from "@/components/pages/page-cta-band";
 
 export const metadata: Metadata = {
   title: "About Us — Our Story & Values",
@@ -25,6 +27,12 @@ export default function AboutPage() {
       <AboutHero />
       <StorySection />
       <ValuesSection />
+      <TeamSection />
+      <PageCtaBand
+        headline="Prefer honesty over pitch decks?"
+        description="If you value clear timelines, founder access, and products that last—let's talk."
+        location="about"
+      />
       <FooterSection />
     </>
   );
