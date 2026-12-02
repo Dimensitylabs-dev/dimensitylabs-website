@@ -1,0 +1,367 @@
+/* contact page styles, scoped under .dl.pg-contact. Generated from design/redesign/assets/css/contact.css. */
+
+.dl.pg-contact .contact{
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(40px, 7vw, 120px);
+  padding-block: clamp(56px, 9vw, 120px) 120px;
+}
+
+.dl.pg-contact .contact h1{
+  font-size: clamp(44px, 6.4vw, 96px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.dl.pg-contact .contact h1 .light{
+  display: block;
+  font-weight: 300;
+}
+
+.dl.pg-contact .contact-lead{
+  max-width: 44ch;
+  margin-top: 28px;
+  color: var(--dl-muted);
+  font-size: 19px;
+}
+
+.dl.pg-contact .details{
+  display: grid;
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dl.pg-contact .detail{
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+
+.dl.pg-contact .detail:last-child{
+  border-bottom: 1px solid var(--border);
+}
+
+.dl.pg-contact .detail .label{
+  color: var(--dl-muted);
+}
+
+.dl.pg-contact .detail a{
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 19px;
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.dl.pg-contact .detail a:hover{
+  color: var(--link);
+}
+
+.dl.pg-contact .detail .hours{
+  grid-column: 2 / -1;
+  color: var(--dl-muted);
+  font-size: 16px;
+}
+
+.dl.pg-contact .copy{
+  min-height: 44px;
+  padding: 0 14px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-family: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.dl.pg-contact .copy:hover{
+  border-color: var(--text);
+}
+
+.dl.pg-contact .copy.is-done{
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.dl.pg-contact .form-card{
+  padding: clamp(24px, 4vw, 48px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.dl.pg-contact .demo-note{
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+  padding: 12px 14px;
+  border: 1px dashed var(--border);
+  color: var(--dl-muted);
+  font-size: 14px;
+}
+
+.dl.pg-contact .demo-note::before{
+  content: "i";
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+}
+
+.dl.pg-contact .form-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 20px;
+}
+
+.dl.pg-contact .field{
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.dl.pg-contact .field.full{
+  grid-column: 1 / -1;
+}
+
+.dl.pg-contact .field label{
+  color: var(--text);
+}
+
+.dl.pg-contact .field label .opt{
+  margin-left: 6px;
+  color: var(--dl-muted);
+}
+
+.dl.pg-contact .control{
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.dl.pg-contact textarea.control{
+  min-height: 150px;
+  padding: 14px 16px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.dl.pg-contact .control:hover{
+  border-color: var(--dl-muted);
+}
+
+.dl.pg-contact .control:focus-visible{
+  border-color: var(--text);
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.dl.pg-contact .control::placeholder{
+  color: var(--dl-muted);
+  opacity: 0.8;
+}
+
+.dl.pg-contact .select{
+  position: relative;
+}
+
+.dl.pg-contact .select select{
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 44px;
+}
+
+.dl.pg-contact .select::after{
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.dl.pg-contact .field.has-error .control{
+  border-color: var(--danger);
+}
+
+.dl.pg-contact .error{
+  display: none;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--danger);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.dl.pg-contact .error::before{
+  content: "!";
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-family: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.dl.pg-contact .field.has-error .error{
+  display: flex;
+  animation: error-in 0.3s var(--ease);
+}
+
+@keyframes error-in{
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+
+}
+
+.dl.pg-contact .counter{
+  justify-self: end;
+  color: var(--dl-muted);
+}
+
+.dl.pg-contact .form-actions{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.dl.pg-contact .form-summary{
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.dl.pg-contact .success{
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  padding-block: 16px;
+}
+
+.dl.pg-contact .success[hidden]{
+  display: none;
+}
+
+.dl.pg-contact .success svg{
+  width: 72px;
+  height: 72px;
+}
+
+.dl.pg-contact .success .ring,.dl.pg-contact .success .tick{
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+}
+
+.dl.pg-contact .success.is-shown .ring{
+  animation: draw 0.9s var(--ease) forwards;
+}
+
+.dl.pg-contact .success.is-shown .tick{
+  stroke: var(--violet);
+  animation: draw 0.7s var(--ease) 0.5s forwards;
+}
+
+@keyframes draw{
+  to {
+    stroke-dashoffset: 0;
+  }
+
+}
+
+.dl.pg-contact .success h2{
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 800;
+  outline: none;
+}
+
+.dl.pg-contact .success p{
+  max-width: 46ch;
+  color: var(--dl-muted);
+  font-size: 17px;
+}
+
+.dl.pg-contact .success .actions{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 8px;
+}
+
+@media (max-width: 960px){.dl.pg-contact .contact{
+    grid-template-columns: 1fr;
+  }
+
+
+}
+
+@media (max-width: 560px){.dl.pg-contact .form-grid{
+    grid-template-columns: 1fr;
+  }
+
+.dl.pg-contact .detail{
+    grid-template-columns: 1fr auto;
+  }
+
+.dl.pg-contact .detail .label{
+    grid-column: 1 / -1;
+  }
+
+.dl.pg-contact .detail .hours{
+    grid-column: 1 / -1;
+  }
+
+.dl.pg-contact .detail a{
+    font-size: 16px;
+    overflow-wrap: normal;
+  }
+
+
+}
+
+
