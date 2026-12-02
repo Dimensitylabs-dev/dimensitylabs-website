@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dimensity Labs | Services</title>
+  <meta name="description" content="Founders and engineers ship real products with honest timelines and no middle layers. From industrial AI systems to polished digital products.">
+  <link rel="canonical" href="https://www.dimensitylabs.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dimensity Labs | Services">
+  <meta property="og:description" content="Production web, mobile, and AI, without agency theater.">
+  <meta property="og:image" content="/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    /* Runs before first paint: theme, JS flag, and first-visit loader. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('dimensity-appearance');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved;
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!sessionStorage.getItem('dimensity-loaded') && !reduced) root.classList.add('has-loader');
+      } catch (e) { /* storage may be blocked */ }
+      root.setAttribute('data-theme', mode);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  </head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Dimensity Labs, home">
+        <span class="logo-tile"><img src="../logo/dimensity-mark.png" alt="" width="28" height="28"></span>
+        <span class="wordmark">DIMENSITY<span>LABS</span></span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="services.html" aria-current="page">Services</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-outline" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-solid" href="contact.html" data-magnetic>Start a Project</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Appearance: System">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+                aria-controls="site-nav" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap stub">
+      <p class="kicker mono">Next to build</p>
+      <h1 class="display">Services.</h1>
+      <p class="stub-lead">What we build, how we work, our stack and how we protect your work.</p>
+      <p class="stub-note mono">This page is not built yet. The home page sets the design system.</p>
+      <a class="link-underline" href="index.html">← Back to home</a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html" aria-label="Dimensity Labs, home">
+            <span class="logo-tile"><img src="../logo/dimensity-mark.png" alt="" width="28" height="28"></span>
+            <span class="wordmark">DIMENSITY<span>LABS</span></span>
+          </a>
+          <p>Digital product and AI integration studio. Founders and engineers ship real products with honest timelines.</p>
+        </div>
+        <nav aria-label="Services">
+          <h2>Services</h2>
+          <ul>
+            <li><a href="services.html">Web &amp; Mobile</a></li>
+            <li><a href="services.html">AI Integration</a></li>
+            <li><a href="services.html">Design &amp; UX</a></li>
+            <li><a href="services.html">Digital Transformation</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="work.html">Work and case studies</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://blog.dimensitylabs.dev">Blog</a></li>
+            <li><a href="https://www.dimensitylabs.dev/careers">Careers</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="https://www.dimensitylabs.dev/privacy">Privacy policy</a></li>
+            <li><a href="https://www.dimensitylabs.dev/terms">Terms</a></li>
+            <li><a href="https://www.dimensitylabs.dev/security">Security</a></li>
+            <li><a href="https://www.dimensitylabs.dev/accessibility">Accessibility</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Social">
+          <h2>Social</h2>
+          <ul>
+            <li><a href="#" data-todo="add URL">Twitter</a></li>
+            <li><a href="#" data-todo="add URL">GitHub</a></li>
+            <li><a href="#" data-todo="add URL">LinkedIn</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom mono">
+        <span>© 2026 Dimensity Labs. All rights reserved.</span>
+        <span>Mumbai, India</span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+</body>
+</html>

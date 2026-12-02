@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dimensity Labs | Production web, mobile and AI</title>
+  <meta name="description" content="Founders and engineers ship real products with honest timelines and no middle layers. From industrial AI systems to polished digital products.">
+  <link rel="canonical" href="https://www.dimensitylabs.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dimensity Labs | Production web, mobile and AI">
+  <meta property="og:description" content="Production web, mobile, and AI, without agency theater.">
+  <meta property="og:image" content="/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    /* Runs before first paint: theme, JS flag, and first-visit loader. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('dimensity-appearance');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved;
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!sessionStorage.getItem('dimensity-loaded') && !reduced) root.classList.add('has-loader');
+      } catch (e) { /* storage may be blocked */ }
+      root.setAttribute('data-theme', mode);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-mark">
+      <img src="../logo/dimensity-mark.png" alt="" width="76" height="76">
+      <span class="loader-line"></span>
+    </div>
+  </div>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Dimensity Labs, home">
+        <span class="logo-tile"><img src="../logo/dimensity-mark.png" alt="" width="28" height="28"></span>
+        <span class="wordmark">DIMENSITY<span>LABS</span></span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-outline" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-solid" href="contact.html" data-magnetic>Start a Project</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Appearance: System">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+                aria-controls="site-nav" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="scale mono" aria-hidden="true">
+        <span>01</span>
+        <span class="scale-line"></span>
+        <span class="scale-ticks"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="scale-line"></span>
+        <span>04</span>
+      </div>
+
+      <div class="hero-copy">
+        <p class="hero-eyebrow mono">
+          <span><strong>Step 01</strong> / Digital product studio</span>
+          <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </p>
+        <div class="eyebrow-rule" aria-hidden="true"></div>
+
+        <h1 class="hero-title" id="hero-title" data-split>
+          <span class="light">Production Web, Mobile &amp; AI —</span>
+          <span class="bold">Without Agency Theater.</span>
+        </h1>
+
+        <p class="hero-lead" data-reveal style="--delay: 0.5s">
+          Founders and engineers ship real products with honest timelines and no middle layers.
+          From industrial AI systems to polished digital products.
+        </p>
+
+        <div class="cta-row" data-reveal style="--delay: 0.65s">
+          <a class="btn btn-solid" href="contact.html" data-magnetic>Start a Project <span aria-hidden="true">↗</span></a>
+          <a class="link-underline" href="work.html">View Our Work</a>
+        </div>
+      </div>
+
+      <div class="sculpture" id="sculpture" aria-hidden="true">
+        <div class="sc-float">
+          <div class="sc-stage">
+            <div class="glass glass-3"></div>
+            <div class="glass glass-2"></div>
+            <div class="glass glass-1"><span class="glow"></span></div>
+            <svg class="orbit" viewBox="0 0 600 600">
+              <g>
+                <ellipse cx="300" cy="300" rx="285" ry="110" transform="rotate(-18 300 300)"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <span class="plus plus-a">+</span>
+        <span class="plus plus-b">+</span>
+        <div class="coords mono">19.0760° N<br>72.8777° E</div>
+      </div>
+
+      <ul class="hero-tags mono" aria-hidden="true">
+        <li>Web</li><li>Mobile</li><li>AI</li><li>Product</li>
+      </ul>
+
+      <div class="metrics">
+        <div class="metrics-brand">
+          <span class="logo-tile"><img src="../logo/dimensity-mark.png" alt="" width="28" height="28"></span>
+          <span>DIMENSITY<br>LABS™</span>
+        </div>
+        <div class="metric"><strong data-count="10" data-suffix="+">10+</strong><span>Founding clients</span></div>
+        <div class="metric"><strong data-count="0">0</strong><span>Agency layers</span></div>
+        <div class="metric"><strong data-count="2025" data-from="2000">2025</strong><span>Founded</span></div>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section class="wrap section" id="capabilities" aria-labelledby="cap-title">
+      <div class="section-head">
+        <div>
+          <p class="kicker mono">Capabilities</p>
+          <h2 id="cap-title" data-split>What we build.</h2>
+        </div>
+        <p data-reveal>
+          Full-spectrum digital product work — from first wireframe to production. Founders and
+          leads on every project, no handoffs to a black box.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card" data-tilt data-reveal>
+          <span class="card-num mono">01</span>
+          <div class="card-art">
+            <svg viewBox="0 0 240 120" aria-hidden="true">
+              <rect class="art-stroke" x="20" y="18" width="140" height="88" rx="6"/>
+              <path class="art-stroke" d="M20 36h140"/>
+              <g class="a-front">
+                <rect class="art-stroke" x="124" y="30" width="50" height="84" rx="9" style="fill: var(--surface)"/>
+                <circle class="art-fill" cx="149" cy="104" r="3"/>
+              </g>
+            </svg>
+          </div>
+          <h3>Web &amp; Mobile Development</h3>
+          <p>Native iOS, Android, and responsive web apps, from local hospitality websites to complete product platforms with clean architecture.</p>
+          <a class="card-link" href="services.html">Explore →</a>
+        </article>
+
+        <article class="card" data-tilt data-reveal style="--delay: 0.08s">
+          <span class="card-num mono">02</span>
+          <div class="card-art">
+            <svg viewBox="0 0 240 120" aria-hidden="true">
+              <path class="art-stroke" d="M40 60L100 24M40 60L100 96M100 24L170 60M100 96L170 60M170 60L214 60"/>
+              <circle class="a-node art-fill" cx="40" cy="60" r="6"/>
+              <circle class="a-node art-fill" cx="100" cy="24" r="6"/>
+              <circle class="a-node art-fill" cx="100" cy="96" r="6"/>
+              <circle class="a-node art-fill" cx="170" cy="60" r="6"/>
+              <circle class="a-node art-fill" cx="214" cy="60" r="6"/>
+            </svg>
+          </div>
+          <h3>AI Integration &amp; Automation</h3>
+          <p>Production RAG systems, AI agents and intelligent automation with guardrails, citations, refusal behaviour and evaluations.</p>
+          <a class="card-link" href="services.html">Explore →</a>
+        </article>
+
+        <article class="card" data-tilt data-reveal style="--delay: 0.16s">
+          <span class="card-num mono">03</span>
+          <div class="card-art">
+            <svg viewBox="0 0 240 120" aria-hidden="true">
+              <path class="art-stroke" opacity=".3" d="M20 108h200M20 84h200M20 60h200M20 36h200"/>
+              <path class="art-stroke" d="M20 96C70 96 70 24 120 24S170 96 220 40"/>
+              <g class="a-handle"><circle class="art-fill" cx="120" cy="24" r="6"/></g>
+            </svg>
+          </div>
+          <h3>Design &amp; UX Strategy</h3>
+          <p>User research, prototypes and design systems connected to conversion, clarity and engineering.</p>
+          <a class="card-link" href="services.html">Explore →</a>
+        </article>
+
+        <article class="card" data-tilt data-reveal style="--delay: 0.24s">
+          <span class="card-num mono">04</span>
+          <div class="card-art">
+            <svg viewBox="0 0 240 120" aria-hidden="true">
+              <g class="a-layer a-layer-1"><path class="art-stroke" d="M120 10l86 26-86 26-86-26z"/></g>
+              <g class="a-layer a-layer-2"><path class="art-stroke" d="M34 56l86 26 86-26"/></g>
+              <g class="a-layer a-layer-3"><path class="art-stroke" d="M34 76l86 26 86-26"/></g>
+            </svg>
+          </div>
+          <h3>Digital Transformation</h3>
+          <p>Legacy modernisation, cloud migration, API architecture and platform modernisation.</p>
+          <a class="card-link" href="services.html">Explore →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Agency theater -->
+    <div class="wrap">
+      <section class="split" aria-labelledby="theater-title">
+        <div>
+          <p class="kicker mono">Why Dimensity Labs</p>
+          <h2 class="display" id="theater-title" data-split>
+            <span class="light">Tired of</span> agency theater?
+          </h2>
+        </div>
+        <div data-reveal>
+          <ul class="points">
+            <li data-n="01">Founders and engineering leads work directly on your project.</li>
+            <li data-n="02">No account-manager layers, no outsourcing, no junior-only delivery.</li>
+            <li data-n="03">Honest timelines and transparent communication, with quality over artificial speed.</li>
+          </ul>
+          <a class="link-underline split-link" href="about.html">Read how we work →</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- Featured work -->
+    <section class="wrap section" aria-labelledby="work-title" style="padding-top: 0">
+      <div class="section-head">
+        <div>
+          <p class="kicker mono">Selected work</p>
+          <h2 id="work-title" data-split>Built for real.</h2>
+        </div>
+        <p data-reveal>Live client projects and reference builds, labelled honestly.</p>
+      </div>
+      <div class="work-grid">
+        <a class="work-card" href="work.html" data-reveal>
+          <div class="work-media"><span class="mono">[Screenshot]</span></div>
+          <div class="work-meta">
+            <div>
+              <h3>MEND-X</h3>
+              <p>Industrial AI and RAG platform · 2026</p>
+            </div>
+            <span class="tier mono">Reference build</span>
+          </div>
+        </a>
+        <a class="work-card" href="work.html" data-reveal style="--delay: 0.1s">
+          <div class="work-media"><span class="mono">[Screenshot]</span></div>
+          <div class="work-meta">
+            <div>
+              <h3>Dhimahi Banquet Hall</h3>
+              <p>Hospitality booking platform · 2025</p>
+            </div>
+            <span class="tier mono">Live client</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <div class="wrap">
+      <section class="cta" aria-labelledby="cta-title">
+        <h2 class="display" id="cta-title" data-split>Ready to ship something real?</h2>
+        <p data-reveal>
+          Tell us the product, the constraint, and the deadline. We'll give you an honest fit check
+          — and a clear next step if we're the right studio.
+        </p>
+        <a class="btn btn-solid" href="contact.html" data-magnetic>Start a Project <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html" aria-label="Dimensity Labs, home">
+            <span class="logo-tile"><img src="../logo/dimensity-mark.png" alt="" width="28" height="28"></span>
+            <span class="wordmark">DIMENSITY<span>LABS</span></span>
+          </a>
+          <p>Digital product and AI integration studio. Founders and engineers ship real products with honest timelines.</p>
+        </div>
+        <nav aria-label="Services">
+          <h2>Services</h2>
+          <ul>
+            <li><a href="services.html">Web &amp; Mobile</a></li>
+            <li><a href="services.html">AI Integration</a></li>
+            <li><a href="services.html">Design &amp; UX</a></li>
+            <li><a href="services.html">Digital Transformation</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="work.html">Work and case studies</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://blog.dimensitylabs.dev">Blog</a></li>
+            <li><a href="https://www.dimensitylabs.dev/careers">Careers</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="https://www.dimensitylabs.dev/privacy">Privacy policy</a></li>
+            <li><a href="https://www.dimensitylabs.dev/terms">Terms</a></li>
+            <li><a href="https://www.dimensitylabs.dev/security">Security</a></li>
+            <li><a href="https://www.dimensitylabs.dev/accessibility">Accessibility</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Social">
+          <h2>Social</h2>
+          <ul>
+            <li><a href="#" data-todo="add URL">Twitter</a></li>
+            <li><a href="#" data-todo="add URL">GitHub</a></li>
+            <li><a href="#" data-todo="add URL">LinkedIn</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom mono">
+        <span>© 2026 Dimensity Labs. All rights reserved.</span>
+        <span>Mumbai, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/loader.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/sculpture.js" defer></script>
+</body>
+</html>
