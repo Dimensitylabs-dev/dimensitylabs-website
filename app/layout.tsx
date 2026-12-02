@@ -1,13 +1,21 @@
 import React from "react"
 import type { Metadata, Viewport } from 'next'
-import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
+import { Inter, Inter_Tight, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { CookieConsent } from '@/components/cookie-consent'
+import { ThemeProvider } from '@/components/theme-provider'
+import { SiteHeader } from '@/components/site/site-header'
+import { SiteFooter } from '@/components/site/site-footer'
 import './globals.css'
 
-const instrumentSans = Instrument_Sans({ 
+const inter = Inter({
   subsets: ["latin"],
-  variable: '--font-instrument'
+  variable: '--font-inter'
+});
+
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  variable: '--font-inter-tight'
 });
 
 const instrumentSerif = Instrument_Serif({ 
@@ -98,8 +106,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${inter.variable} ${interTight.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -144,7 +152,18 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        {children}
+        <ThemeProvider
+          attribute="data-theme"
+          defaultTheme="system"
+          enableSystem
+          themes={['light', 'dark']}
+          storageKey="dimensity-appearance"
+          disableTransitionOnChange
+        >
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </ThemeProvider>
         <CookieConsent />
         <Analytics />
       </body>
