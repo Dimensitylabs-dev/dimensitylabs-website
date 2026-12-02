@@ -6,6 +6,9 @@ import { CookieConsent } from '@/components/cookie-consent'
 import { ThemeProvider } from '@/components/theme-provider'
 import { SiteHeader } from '@/components/site/site-header'
 import { SiteFooter } from '@/components/site/site-footer'
+import { BootScript } from '@/components/site/boot-script'
+import { Loader } from '@/components/site/loader'
+import { Motion } from '@/components/site/motion'
 import './globals.css'
 
 const inter = Inter({
@@ -152,6 +155,9 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        <BootScript />
+        <Loader />
+        <Motion />
         <ThemeProvider
           attribute="data-theme"
           defaultTheme="system"

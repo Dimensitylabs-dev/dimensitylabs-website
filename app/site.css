@@ -420,3 +420,163 @@
     min-height: 44px;
   }
 }
+
+/* ---------- Loader (first visit per session) ---------- */
+.loader {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  place-items: center;
+  background: var(--bg);
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.has-loader .loader {
+  display: grid;
+}
+
+.loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-mark {
+  display: grid;
+  gap: 22px;
+  justify-items: center;
+}
+
+.loader-mark img {
+  width: 76px;
+  height: 76px;
+  padding: 10px;
+  background: #fff;
+  border-radius: 18px;
+  animation: loader-pop 0.9s var(--ease) both;
+}
+
+.loader-line {
+  width: 140px;
+  height: 1px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.loader-line::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--text);
+  transform: translateX(-100%);
+  animation: loader-fill 1s var(--ease) 0.1s forwards;
+}
+
+@keyframes loader-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes loader-fill {
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* ---------- Reveal on scroll (content stays visible without JS) ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.9s var(--ease);
+  transition-delay: var(--delay, 0s);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.js .word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.js .word > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 0.9s var(--ease);
+  transition-delay: calc(var(--i, 0) * 60ms + 120ms);
+}
+
+.js .is-in .word > span,
+.js .word.is-in > span {
+  transform: none;
+}
+
+/* ---------- Custom cursor (fine pointers only) ---------- */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 120;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--link);
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1px solid var(--link);
+  transition: opacity 0.3s ease, width 0.3s var(--ease), height 0.3s var(--ease),
+    margin 0.3s var(--ease), background-color 0.3s ease;
+}
+
+.has-cursor .cursor-dot,
+.has-cursor .cursor-ring {
+  opacity: 1;
+}
+
+.cursor-ring.is-hover {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  background: color-mix(in srgb, var(--violet) 18%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .js [data-reveal],
+  .js .word > span {
+    opacity: 1;
+    transform: none;
+  }
+}
