@@ -99,6 +99,11 @@
   transform: scale(1);
 }
 
+/* Menu-only links: shown inside the mobile menu, hidden on desktop. */
+.nav .nav-cta {
+  display: none;
+}
+
 .header-actions {
   display: flex;
   justify-content: flex-end;
@@ -210,6 +215,23 @@
     bottom: 50%;
     margin-bottom: -2.5px;
   }
+
+  .nav .nav-cta {
+    display: inline-flex;
+  }
+
+  .nav .nav-cta-solid {
+    justify-content: center;
+    margin-top: 20px;
+    background: var(--text);
+    border: 1px solid var(--text);
+    border-radius: 2px;
+    color: var(--bg);
+  }
+
+  .nav .nav-cta-solid::after {
+    display: none;
+  }
 }
 
 /* ---------- Service cards ---------- */
@@ -268,6 +290,9 @@
 }
 
 .card-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin-top: auto;
   color: var(--link);
   font-family: var(--font-mono);
@@ -460,4 +485,11 @@
   width: 36px;
   height: 1px;
   background: var(--text);
+}
+
+/* Comfortable tap targets for footer links on phones. */
+@media (max-width: 640px) {
+  .footer-grid a {
+    min-height: 44px;
+  }
 }

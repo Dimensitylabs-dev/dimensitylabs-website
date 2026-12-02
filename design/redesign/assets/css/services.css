@@ -187,6 +187,9 @@
 /* ---------- Process timeline ---------- */
 .timeline {
   --p: 0;
+  margin: 0;
+  padding-inline: 0;
+  list-style: none;
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

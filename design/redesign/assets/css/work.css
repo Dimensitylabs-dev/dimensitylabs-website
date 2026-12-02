@@ -365,3 +365,33 @@
     align-items: start;
   }
 }
+
+/* Phones: one swipeable row of filters, and the bar scrolls away instead of pinning. */
+@media (max-width: 640px) {
+  .filters {
+    position: static;
+  }
+
+  .filters-inner {
+    gap: 4px;
+    min-height: 0;
+    padding-block: 14px;
+  }
+
+  .filter-group {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter {
+    flex: none;
+  }
+}
