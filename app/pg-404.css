@@ -1,0 +1,69 @@
+/* 404 page, scoped under .dl.pg-404. */
+.dl.pg-404 .nf {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  padding-block: clamp(64px, 12vw, 160px) 48px;
+}
+
+.dl.pg-404 .nf h1 {
+  font-size: clamp(72px, 16vw, 220px);
+  font-weight: 800;
+  line-height: 0.9;
+}
+
+.dl.pg-404 .nf h1 .light {
+  font-weight: 300;
+}
+
+.dl.pg-404 .nf p {
+  max-width: 46ch;
+  color: var(--dl-muted);
+  font-size: 19px;
+}
+
+.dl.pg-404 .nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 8px;
+}
+
+.dl.pg-404 .nf-links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 32px 0 120px;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.dl.pg-404 .nf-links a {
+  display: grid;
+  gap: 4px;
+  min-height: 56px;
+  text-decoration: none;
+}
+
+.dl.pg-404 .nf-links strong {
+  font-family: var(--font-inter-tight), 'Inter Tight', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.dl.pg-404 .nf-links span {
+  color: var(--dl-muted);
+  font-size: 15px;
+}
+
+.dl.pg-404 .nf-links a:hover strong {
+  color: var(--link);
+}
+
+@media (max-width: 760px) {
+  .dl.pg-404 .nf-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

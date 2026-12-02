@@ -6,6 +6,7 @@
 @import './pg-work.css';
 @import './pg-about.css';
 @import './pg-contact.css';
+@import './pg-404.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
