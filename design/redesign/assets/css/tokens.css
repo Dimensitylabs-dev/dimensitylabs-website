@@ -10,6 +10,7 @@
   --violet: #9275ff;     /* glows, fills, large text */
   --blue: #a5b9ff;
   --link: #6a4fe0;       /* small violet text and links, 4.5:1 or better */
+  --danger: #b3261e;     /* form errors, 4.5:1 or better on the page and on white */
   --glass: rgba(255, 255, 255, 0.55);
   --glass-edge: rgba(255, 255, 255, 0.95);
   --shadow: rgba(40, 28, 110, 0.18);
@@ -35,6 +36,7 @@
   --violet: #a992ff;
   --blue: #8fa8ff;
   --link: #b9a8ff;
+  --danger: #ff8a80;
   --glass: rgba(255, 255, 255, 0.07);
   --glass-edge: rgba(255, 255, 255, 0.24);
   --shadow: rgba(0, 0, 0, 0.6);
@@ -52,6 +54,7 @@
     --violet: #a992ff;
     --blue: #8fa8ff;
     --link: #b9a8ff;
+    --danger: #ff8a80;
     --glass: rgba(255, 255, 255, 0.07);
     --glass-edge: rgba(255, 255, 255, 0.24);
     --shadow: rgba(0, 0, 0, 0.6);

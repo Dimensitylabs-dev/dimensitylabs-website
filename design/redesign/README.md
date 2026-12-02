@@ -21,7 +21,10 @@ The logo is loaded from `../logo/dimensity-mark.png`, so keep the folder layout.
   model with an interactive globe (one origin point, no office locations), and the team with
   placeholder portraits (`assets/css/about.css`, `assets/js/about.js`). Team bios are taken from the
   current site and should be confirmed.
-- `contact.html`: placeholder so the nav works.
+- `contact.html`: the enquiry form with inline validation (name, email, company, project type,
+  description), a success state, and the email and phone with copy buttons
+  (`assets/css/contact.css`, `assets/js/contact.js`). It is a demo: `submitForm()` in
+  `contact.js` sends nothing and must be wired to a real endpoint. Hours come from the current site.
   Their content is specified in `BRIEF.md` and is built next.
 
 ## Placeholders to replace
