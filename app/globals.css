@@ -3,6 +3,7 @@
 @import './site.css';
 @import './dl.css';
 @import './pg-services.css';
+@import './pg-work.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
