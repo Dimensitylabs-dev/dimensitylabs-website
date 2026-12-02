@@ -37,7 +37,7 @@ const services = [
     number: "03",
     title: "AI Integration",
     href: "/services/ai-integration",
-    description: "Production RAG, agents, and automation with guardrails—citations, refusal behavior, and evals for real workflows.",
+    description: "Production RAG, agents, and automation with guardrails: citations, refusal behavior, and evals for real workflows.",
     details: [
       "LLM Integration (OpenAI, Anthropic)",
       "Deterministic RAG pipelines",
@@ -51,7 +51,7 @@ const services = [
     number: "04",
     title: "Design & UX",
     href: undefined as string | undefined,
-    description: "Strategic design that drives business outcomes. User research, design systems, and interfaces tied to conversion—not decoration.",
+    description: "Strategic design that drives business outcomes. User research, design systems, and interfaces tied to conversion, not decoration.",
     details: [
       "User Research & Testing",
       "Wireframing & Prototyping",

@@ -8,6 +8,7 @@ import { FooterSection } from "@/components/landing/footer-section";
 import { CurrencySelector } from "./currency-selector";
 import { PackageCard } from "./package-card";
 import { PACKAGES, CurrencyCode, PROCESS_STEPS, CURRENCIES } from "./currency-constants";
+import { SectionLabel } from "@/components/section-label";
 
 export function PricingCatalogue() {
   const [currency, setCurrency] = React.useState<CurrencyCode>("INR");
@@ -29,15 +30,13 @@ export function PricingCatalogue() {
       <section className="pt-36 sm:pt-44 pb-12 sm:pb-16 relative overflow-hidden">
         <div className="max-w-5xl mx-auto px-6 lg:px-8 text-center">
           {/* Subtle mono badge */}
-          <div
-            className={`inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-8 transition-all duration-700 ${
+          <SectionLabel
+            className={`mb-8 transition-all duration-700 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
-            <span className="w-8 h-px bg-foreground/30" />
             Pricing
-            <span className="w-8 h-px bg-foreground/30" />
-          </div>
+          </SectionLabel>
 
           {/* Headline */}
           <h1
@@ -122,10 +121,7 @@ export function PricingCatalogue() {
       <section id="process" className="py-24 sm:py-32 border-t border-foreground/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="max-w-2xl mb-16">
-            <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-4">
-              <span className="w-8 h-px bg-foreground/30" />
-              Process
-            </span>
+            <SectionLabel className="mb-4">Process</SectionLabel>
             <h2 className="text-4xl sm:text-5xl font-display text-foreground leading-tight">
               01 Discover → 02 Design → 03 Develop → 04 Launch
             </h2>

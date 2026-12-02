@@ -3,24 +3,25 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { SectionLabel } from "@/components/section-label";
 
 const features = [
   {
     number: "01",
     title: "Web & Mobile Development",
-    description: "Native iOS, Android, and responsive web apps—from local hospitality sites to full product platforms with clean architecture.",
+    description: "Native iOS, Android, and responsive web apps, from local hospitality sites to full product platforms with clean architecture.",
     href: "/services/web-development",
   },
   {
     number: "02",
     title: "AI Integration & Automation",
-    description: "Production RAG, agents, and automation with guardrails—citations, refusal behavior, and evals instead of demo theater.",
+    description: "Production RAG, agents, and automation with guardrails: citations, refusal behavior, and evals instead of demo theater.",
     href: "/services/ai-integration",
   },
   {
     number: "03",
     title: "Design & UX Strategy",
-    description: "Research, prototypes, and design systems tied to conversion and clarity—not decoration layered on after engineering.",
+    description: "Research, prototypes, and design systems tied to conversion and clarity, not decoration layered on after engineering.",
     href: "/services",
   },
   {
@@ -158,10 +159,7 @@ export function FeaturesSection() {
         <div className="relative mb-24 lg:mb-32">
           <div className="grid lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
-                <span className="w-12 h-px bg-foreground/30" />
-                Capabilities
-              </span>
+              <SectionLabel className="mb-6">Capabilities</SectionLabel>
               <h2
                 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000 ${
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
@@ -176,7 +174,7 @@ export function FeaturesSection() {
               <p className={`text-xl text-muted-foreground leading-relaxed transition-all duration-1000 delay-200 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}>
-                Full-spectrum digital product work — from first wireframe to production. Founders and leads on every project, no handoffs to a black box.
+                Full-spectrum digital product work, from first wireframe to production. Founders and leads on every project, no handoffs to a black box.
               </p>
             </div>
           </div>

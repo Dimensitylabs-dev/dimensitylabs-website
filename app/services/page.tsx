@@ -7,12 +7,12 @@ import { ServiceProcess } from "@/components/pages/service-process";
 import { PageCtaBand } from "@/components/pages/page-cta-band";
 
 export const metadata: Metadata = {
-  title: "Services — Web, Mobile, AI & Design Solutions",
+  title: "Services: Web, Mobile, AI & Design Solutions",
   description:
     "Full-spectrum digital product services: web & mobile development, AI integration & automation, UX design strategy, and digital transformation for enterprises and startups.",
   alternates: { canonical: "/services" },
   openGraph: {
-    title: "Services — Web, Mobile, AI & Design Solutions | Dimensity Labs",
+    title: "Services: Web, Mobile, AI & Design Solutions | Dimensity Labs",
     description:
       "Full-spectrum digital product services: web development, mobile apps, AI integration, UX design, and digital transformation.",
     url: "/services",
@@ -28,7 +28,7 @@ export default function ServicesPage() {
       <ServiceProcess />
       <PageCtaBand
         headline="Ready to scope a build?"
-        description="Tell us the product, the constraint, and the timeline. We'll tell you if we're the right fit—and what a first sprint looks like."
+        description="Tell us the product, the constraint, and the timeline. We'll tell you if we're the right fit, and what a first sprint looks like."
         location="services"
       />
       <FooterSection />

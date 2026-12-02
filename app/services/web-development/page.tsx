@@ -4,7 +4,7 @@ import { ServiceDetailPage } from "@/components/pages/service-detail-page";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dimensitylabs.dev";
 
 export const metadata: Metadata = {
-  title: "Web Development — Production Web Apps & Platforms",
+  title: "Web Development: Production Web Apps & Platforms",
   description:
     "Custom web applications with Next.js and modern stacks. Pain-to-outcome delivery for product teams and founders who need production systems, not brochure sites.",
   alternates: { canonical: "/services/web-development" },
@@ -26,7 +26,7 @@ export default function WebDevelopmentPage() {
           "We design and build web products you can run: marketing systems with real SEO, booking and ordering flows, and full-stack platforms with clean architecture.",
         pain: "Most agencies hand over a pretty shell that breaks under real traffic, SEO, or integrations. Or they disappear after launch and leave you with debt.",
         outcome:
-          "A maintainable web product with clear ownership, measured performance, and a stack your team can extend—without agency layers between you and the builders.",
+          "A maintainable web product with clear ownership, measured performance, and a stack your team can extend, without agency layers between you and the builders.",
         deliverables: [
           "Product discovery & technical scope",
           "UI systems and responsive front ends",

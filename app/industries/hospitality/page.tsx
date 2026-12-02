@@ -4,7 +4,7 @@ import { IndustryDetailPage } from "@/components/pages/industry-detail-page";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dimensitylabs.dev";
 
 export const metadata: Metadata = {
-  title: "Hospitality Digital Products — Cafés, Venues & Local Brands",
+  title: "Hospitality Digital Products: Cafés, Venues & Local Brands",
   description:
     "Web products for cafés, banquet halls, and hospitality brands: ordering, booking inquiries, galleries, and local SEO that converts.",
   alternates: { canonical: "/industries/hospitality" },
@@ -31,7 +31,7 @@ export default function HospitalityPage() {
           "Design that doesn't match the in-person experience",
         ],
         approach:
-          "Lead with the guest journey and the conversion event—order, reserve, or tour. Ship fast, measure inquiries, and keep the stack simple enough for the business to operate.",
+          "Lead with the guest journey and the conversion event: order, reserve, or tour. Ship fast, measure inquiries, and keep the stack simple enough for the business to operate.",
         caseStudies: [
           {
             title: "Hugs and Mugs",
@@ -50,7 +50,7 @@ export default function HospitalityPage() {
           name: "Hospitality Digital Products",
           url: `${SITE_URL}/industries/hospitality`,
           description:
-            "Web products for cafés, venues, and hospitality brands—ordering, booking, and local SEO.",
+            "Web products for cafés, venues, and hospitality brands: ordering, booking, and local SEO.",
           isPartOf: { "@type": "WebSite", url: SITE_URL, name: "Dimensity Labs" },
         },
       }}

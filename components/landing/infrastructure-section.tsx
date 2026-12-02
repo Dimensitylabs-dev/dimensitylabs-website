@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
+import { SectionLabel } from "@/components/section-label";
 
 const coverage = [
   { name: "India HQ signal", detail: "Mumbai / remote-first base" },
@@ -38,14 +39,13 @@ export function InfrastructureSection() {
     <section id="infra" ref={sectionRef} className="relative py-32 lg:py-40 overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="mb-20">
-          <span
-            className={`inline-flex items-center gap-4 text-sm font-mono text-muted-foreground mb-8 transition-all duration-700 ${
+          <SectionLabel
+            className={`mb-8 transition-all duration-700 ${
               isVisible ? "opacity-100" : "opacity-0"
             }`}
           >
-            <span className="w-12 h-px bg-foreground/20" />
             Delivery model
-          </span>
+          </SectionLabel>
 
           <div className="grid lg:grid-cols-[auto_1fr] gap-8 lg:gap-16 items-stretch">
             <div
@@ -78,7 +78,7 @@ export function InfrastructureSection() {
                   isVisible ? "opacity-100" : "opacity-0"
                 }`}
               >
-                We ship from India with a remote-first team. Overlap is scheduled for your timezone—
+                We ship from India with a remote-first team. Overlap is scheduled for your timezone:
                 no fake global “node” count, just clear communication and owned delivery.
               </p>
             </div>

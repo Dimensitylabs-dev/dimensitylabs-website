@@ -60,7 +60,7 @@ export function TeamSection() {
               The people on your project
             </h2>
             <p className="text-xl text-muted-foreground mt-6">
-              No middle-layers. You work with founders and leads whose names you&apos;ll know—and whose work you can check.
+              No middle-layers. You work with founders and leads whose names you&apos;ll know, and whose work you can check.
             </p>
           </div>
 

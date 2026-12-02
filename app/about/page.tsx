@@ -8,12 +8,12 @@ import { TeamSection } from "@/components/pages/team-section";
 import { PageCtaBand } from "@/components/pages/page-cta-band";
 
 export const metadata: Metadata = {
-  title: "About Us — Our Story & Values",
+  title: "About Us: Our Story & Values",
   description:
     "Learn about Dimensity Labs. Founded in 2025, we combine world-class design and engineering to build digital products for the AI era.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About Dimensity Labs — Our Story & Values",
+    title: "About Dimensity Labs: Our Story & Values",
     description:
       "Learn about Dimensity Labs. Founded in 2025, we combine design and engineering to build digital products for the AI era.",
     url: "/about",
@@ -30,7 +30,7 @@ export default function AboutPage() {
       <TeamSection />
       <PageCtaBand
         headline="Prefer honesty over pitch decks?"
-        description="If you value clear timelines, founder access, and products that last—let's talk."
+        description="If you value clear timelines, founder access, and products that last, let's talk."
         location="about"
       />
       <FooterSection />

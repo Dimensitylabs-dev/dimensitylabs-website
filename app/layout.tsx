@@ -26,11 +26,11 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dimensitylabs.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Dimensity Labs™ — Digital Product & AI Integration Studio',
+    default: 'Dimensity Labs™ | Digital Product & AI Integration Studio',
     template: '%s | Dimensity Labs™',
   },
   description:
-    'Digital Product & AI Integration Studio. Founders and engineers ship production web, mobile, and AI products—with honest timelines and no agency layers. Founded 2025.',
+    'Digital Product & AI Integration Studio. Founders and engineers ship production web, mobile, and AI products with honest timelines and no agency layers. Founded 2025.',
   keywords: [
     'digital agency',
     'AI integration',
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: SITE_URL,
     siteName: 'Dimensity Labs',
-    title: 'Dimensity Labs™ — Digital Product & AI Integration Studio',
+    title: 'Dimensity Labs™ | Digital Product & AI Integration Studio',
     description:
       'Digital product studio building transformative web, mobile, and AI-powered solutions for enterprise clients and ambitious startups.',
     images: [
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: 'Dimensity Labs — Digital Product & AI Integration Studio',
+        alt: 'Dimensity Labs | Digital Product & AI Integration Studio',
         type: 'image/png',
       },
     ],
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@dimensitylabs',
     creator: '@dimensitylabs',
-    title: 'Dimensity Labs™ — Digital Product & AI Integration Studio',
+    title: 'Dimensity Labs™ | Digital Product & AI Integration Studio',
     description:
       'Digital agency building transformative web, mobile, and AI-powered solutions.',
     images: [`${SITE_URL}/og-image.png`],

@@ -9,11 +9,11 @@ const values = [
   },
   {
     title: "Hands-on delivery",
-    description: "Experienced people do the work—not shadow it. No outsourcing theater, no black-box handoffs. You get the people who own the outcome."
+    description: "Experienced people do the work, not shadow it. No outsourcing theater, no black-box handoffs. You get the people who own the outcome."
   },
   {
     title: "Quality first",
-    description: "We'd rather skip a project than take one we can't do right. Technical debt isn't a feature—it's a problem we solve from day one."
+    description: "We'd rather skip a project than take one we can't do right. Technical debt isn't a feature. It's a problem we solve from day one."
   },
   {
     title: "Direct access",

@@ -26,7 +26,7 @@ export function StorySection() {
 
           <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
             <p>
-              We started Dimensity Labs because we were tired of agencies promising everything and delivering mediocrity. We&apos;d worked with dozens of studios—large and small—and saw the same pattern: sales promises that engineering can&apos;t keep, budgets that multiply, timelines that slip, and layers of account managers between you and the people building your product.
+              We started Dimensity Labs because we were tired of agencies promising everything and delivering mediocrity. We&apos;d worked with dozens of studios, large and small, and saw the same pattern: sales promises that engineering can&apos;t keep, budgets that multiply, timelines that slip, and layers of account managers between you and the people building your product.
             </p>
 
             <p>

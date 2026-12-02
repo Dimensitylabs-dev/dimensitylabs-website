@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { SectionLabel } from "@/components/section-label";
 
 interface LegalSection {
   title: string;
@@ -27,14 +28,13 @@ export function LegalPage({ eyebrow, title, subtitle, lastUpdated, sections }: L
       <div className="max-w-3xl mx-auto px-6 lg:px-12">
         {/* Header */}
         <div className="mb-16">
-          <span
-            className={`inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6 transition-all duration-700 ${
+          <SectionLabel
+            className={`mb-6 transition-all duration-700 ${
               isVisible ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            <span className="w-8 h-px bg-foreground/30" />
             {eyebrow}
-          </span>
+          </SectionLabel>
 
           <h1
             className={`text-5xl md:text-6xl lg:text-7xl font-display tracking-tight leading-[0.9] mb-6 transition-all duration-1000 ${

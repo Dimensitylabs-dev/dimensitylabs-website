@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Navigation } from '@/components/landing/navigation';
 import { FooterSection } from '@/components/landing/footer-section';
 import { Button } from '@/components/ui/button';
+import { SectionLabel } from "@/components/section-label";
 
 export function NotFoundClient() {
   const [isVisible, setIsVisible] = useState(false);
@@ -74,10 +75,9 @@ export function NotFoundClient() {
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
               }`}
             >
-              <span className="inline-flex items-center gap-3 text-sm font-mono text-white/60">
-                <span className="w-8 h-px bg-white/30" />
-                404 &mdash; Page not found
-              </span>
+              <SectionLabel variant="plain" tone="light">
+                404 · Page not found
+              </SectionLabel>
             </div>
 
             {/* Headline matching the home hero typographic style */}

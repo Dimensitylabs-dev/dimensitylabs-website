@@ -4,14 +4,14 @@ import { IndustryDetailPage } from "@/components/pages/industry-detail-page";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dimensitylabs.dev";
 
 export const metadata: Metadata = {
-  title: "Industrial AI — RAG for Manufacturing & Procurement",
+  title: "Industrial AI: RAG for Manufacturing & Procurement",
   description:
     "Industrial AI systems for plant diagnostics, procurement agents, and materials traceability. Deterministic guardrails for manufacturing and ops teams.",
   alternates: { canonical: "/industries/industrial-ai" },
   openGraph: {
     title: "Industrial AI | Dimensity Labs",
     description:
-      "RAG for manufacturing, procurement agents, and ESG traceability—built for real ops constraints.",
+      "RAG for manufacturing, procurement agents, and ESG traceability, built for real ops constraints.",
     url: "/industries/industrial-ai",
   },
 };
@@ -23,7 +23,7 @@ export default function IndustrialAiPage() {
         eyebrow: "Industries · Industrial",
         title: "Industrial AI that refuses to invent answers",
         summary:
-          "Manufacturing and procurement teams need retrieval with citations, latency budgets, and compliance—not another chatbot. We build systems around those constraints.",
+          "Manufacturing and procurement teams need retrieval with citations, latency budgets, and compliance, not another chatbot. We build systems around those constraints.",
         challenges: [
           "Technicians lose hours in OEM manuals during downtime events",
           "Procurement cycles drown in email, spreadsheets, and policy checks",

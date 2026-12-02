@@ -123,7 +123,7 @@ export async function POST(request: Request) {
       from: `"${safeName}" <${process.env.SMTP_USER}>`,
       to: process.env.CONTACT_TO_EMAIL,
       replyTo: email,
-      subject: `New Contact Form Submission — ${safeProjectType}`,
+      subject: `New Contact Form Submission: ${safeProjectType}`,
       html: `
         <h2>New Contact Form Submission</h2>
         <p><strong>Name:</strong> ${safeName}</p>
@@ -146,7 +146,7 @@ export async function POST(request: Request) {
     const autoReplyOptions = {
       from: `"Dimensity Labs" <${process.env.SMTP_USER}>`,
       to: email,
-      subject: 'We received your message — Dimensity Labs',
+      subject: 'We received your message | Dimensity Labs',
       html: `
         <h2>Thanks for reaching out, ${safeName}!</h2>
         <p>We've received your message and will get back to you within 1–2 business days.</p>

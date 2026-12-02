@@ -146,7 +146,7 @@ export async function POST(request: Request) {
           from: `"Dimensity Labs Careers" <${user}>`,
           to: toEmail,
           replyTo: email,
-          subject: `[Internship Application] ${escapeHtml(position)} — ${escapeHtml(name)}`,
+          subject: `[Internship Application] ${escapeHtml(position)}: ${escapeHtml(name)}`,
           html: `
             <h2>New Internship Application</h2>
             <p><strong>Position:</strong> ${escapeHtml(position)}</p>
@@ -177,7 +177,7 @@ export async function POST(request: Request) {
       }
     } else {
       console.warn(
-        `[Careers Apply] SMTP not configured. Application accepted but not emailed: ${name} (${position}) — ${resume.name}. Set SMTP_HOST, SMTP_USER, SMTP_PASS, and CONTACT_TO_EMAIL (or CAREERS_EMAIL) to enable delivery.`
+        `[Careers Apply] SMTP not configured. Application accepted but not emailed: ${name} (${position}): ${resume.name}. Set SMTP_HOST, SMTP_USER, SMTP_PASS, and CONTACT_TO_EMAIL (or CAREERS_EMAIL) to enable delivery.`
       );
     }
 

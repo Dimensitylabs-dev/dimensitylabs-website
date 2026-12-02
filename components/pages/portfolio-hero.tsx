@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { SectionLabel } from "@/components/section-label";
 
 export function PortfolioHero() {
   const [isVisible, setIsVisible] = useState(false);
@@ -15,13 +16,13 @@ export function PortfolioHero() {
       
       <div className="max-w-6xl mx-auto px-6 lg:px-12 relative z-10 w-full">
         <div className="space-y-8 text-center">
-          <span className={`inline-flex items-center justify-center gap-3 text-sm font-mono text-muted-foreground transition-all duration-700 ${
-            isVisible ? "opacity-100" : "opacity-0"
-          }`}>
-            <span className="w-8 h-px bg-foreground/30" />
+          <SectionLabel
+            className={`transition-all duration-700 ${
+              isVisible ? "opacity-100" : "opacity-0"
+            }`}
+          >
             Our work
-            <span className="w-8 h-px bg-foreground/30" />
-          </span>
+          </SectionLabel>
 
           <h1 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"

@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
 import { Shield, Lock, Eye, FileCheck } from "lucide-react";
+import { SectionLabel } from "@/components/section-label";
 
 const securityFeatures = [
   {
@@ -64,12 +65,13 @@ export function SecuritySection() {
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         {/* Header */}
         <div className="mb-20">
-          <span className={`inline-flex items-center gap-4 text-sm font-mono text-muted-foreground mb-8 transition-all duration-700 ${
-            isVisible ? "opacity-100" : "opacity-0"
-          }`}>
-            <span className="w-12 h-px bg-foreground/20" />
+          <SectionLabel
+            className={`mb-8 transition-all duration-700 ${
+              isVisible ? "opacity-100" : "opacity-0"
+            }`}
+          >
             Security
-          </span>
+          </SectionLabel>
           
           {/* Title — full width */}
           <h2 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] mb-12 transition-all duration-1000 ${

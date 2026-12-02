@@ -11,7 +11,7 @@ interface PageCtaBandProps {
 
 export function PageCtaBand({
   headline = "Have a project in mind?",
-  description = "Talk directly with the people who will build it. Honest fit check, clear next steps—no sales theater.",
+  description = "Talk directly with the people who will build it. Honest fit check, clear next steps, no sales theater.",
   primaryHref = "/contact",
   primaryLabel = "Start a project",
   location = "page-cta",

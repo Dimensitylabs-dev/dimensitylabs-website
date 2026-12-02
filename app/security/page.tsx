@@ -80,7 +80,7 @@ export default function SecurityPage() {
       <LegalPage
         eyebrow="Security"
         title="Security Practices"
-        subtitle="How we protect your data, code, and digital assets. Security is not an afterthought — it is built into our process from day one."
+        subtitle="How we protect your data, code, and digital assets. Security is not an afterthought. It is built into our process from day one."
         lastUpdated="May 2025"
         sections={sections}
       />

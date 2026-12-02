@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import { SectionLabel } from "@/components/section-label";
 
 const features = [
   { 
@@ -69,10 +70,7 @@ export function DevelopersSection() {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
-            <span className="w-8 h-px bg-foreground/30" />
-            About our team
-          </span>
+          <SectionLabel className="mb-6">About our team</SectionLabel>
           <h2 className="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9]">
             Built by makers.
             <br />
@@ -87,7 +85,7 @@ export function DevelopersSection() {
           }`}
         >
           <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-md">
-            A small team obsessed with craft. Every project gets our founders and leads — direct access, no account-manager theater.
+            A small team obsessed with craft. Every project gets our founders and leads: direct access, no account-manager theater.
           </p>
           <div className="grid grid-cols-2 gap-6">
             {features.map((feature, index) => (

@@ -301,7 +301,7 @@ export function ProjectsList({ initialProjects }: ProjectsListProps) {
             <span className="text-muted-foreground">&amp; reference builds</span>
           </h1>
           <p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
-            Live client projects, reference builds, and internal R&amp;D—labeled honestly so you can see what is shipped for a client versus what demonstrates capability.
+            Live client projects, reference builds, and internal R&amp;D, labeled honestly so you can see what is shipped for a client versus what demonstrates capability.
           </p>
         </div>
 

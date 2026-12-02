@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${project.title} — Case Study`,
+    title: `${project.title} | Case Study`,
     description: project.description,
     alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
@@ -93,7 +93,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {/* Project Title & Breadcrumb */}
           <div className="mb-16">
             <span className="text-xs font-mono text-muted-foreground block mb-4">
-              Case Study — {ENGAGEMENT_TIER_LABELS[project.engagement]} · {project.type}
+              Case Study: {ENGAGEMENT_TIER_LABELS[project.engagement]} · {project.type}
             </span>
             <h1 className="text-5xl md:text-7xl font-display mb-8 tracking-tight">
               {project.title}

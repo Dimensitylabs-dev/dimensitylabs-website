@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
+import { SectionLabel } from "@/components/section-label";
 
 const logos: Record<string, React.ReactNode> = {
   OpenAI: (
@@ -104,13 +105,13 @@ export function IntegrationsSection() {
 
       {/* Header — centré verticalement sur l'image */}
       <div className="relative z-10 pt-32 lg:pt-40 text-center">
-        <span className={`inline-flex items-center gap-4 text-sm font-mono text-muted-foreground mb-8 transition-all duration-700 justify-center ${
-          isVisible ? "opacity-100" : "opacity-0"
-        }`}>
-          <span className="w-12 h-px bg-foreground/20" />
+        <SectionLabel
+          className={`mb-8 transition-all duration-700 ${
+            isVisible ? "opacity-100" : "opacity-0"
+          }`}
+        >
           Integrations
-          <span className="w-12 h-px bg-foreground/20" />
-        </span>
+        </SectionLabel>
 
         <h2 className={`text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9] transition-all duration-1000 ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"

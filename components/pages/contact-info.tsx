@@ -70,7 +70,7 @@ export function ContactInfo() {
             </h5>
             <p className="text-sm text-muted-foreground">
               Founders and teams who want honest timelines, founder access, and production-ready
-              web, mobile, or AI systems—not agency theater or endless discovery decks.
+              web, mobile, or AI systems, not agency theater or endless discovery decks.
             </p>
           </div>
 
@@ -81,7 +81,7 @@ export function ContactInfo() {
             <p className="text-sm text-muted-foreground">
               Pure staff augmentation volume, local marketing-only brochure work when you need a
               product studio, or buyers who want inflated promises and fake metrics. If we&apos;re
-              not the right fit, we&apos;ll say so—and refer you when we can.
+              not the right fit, we&apos;ll say so, and refer you when we can.
             </p>
           </div>
 

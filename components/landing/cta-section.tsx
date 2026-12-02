@@ -60,7 +60,7 @@ export function CtaSection() {
 
                 <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-xl">
                   Tell us the product, the constraint, and the deadline. We&apos;ll give you an honest
-                  fit check—and a clear next step if we&apos;re the right studio.
+                  fit check, and a clear next step if we&apos;re the right studio.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-start gap-4">

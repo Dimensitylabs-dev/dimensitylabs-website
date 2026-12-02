@@ -4,9 +4,9 @@ import { ServiceDetailPage } from "@/components/pages/service-detail-page";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dimensitylabs.dev";
 
 export const metadata: Metadata = {
-  title: "AI Integration — Production RAG, Agents & Guardrails",
+  title: "AI Integration: Production RAG, Agents & Guardrails",
   description:
-    "Ship AI into real workflows: deterministic RAG, procurement agents, and traceability systems with evaluation, refusal behavior, and source citations—not demo theater.",
+    "Ship AI into real workflows: deterministic RAG, procurement agents, and traceability systems with evaluation, refusal behavior, and source citations, not demo theater.",
   alternates: { canonical: "/services/ai-integration" },
   openGraph: {
     title: "AI Integration | Dimensity Labs",
@@ -23,10 +23,10 @@ export default function AiIntegrationPage() {
         eyebrow: "Services · AI",
         title: "AI integration with deterministic guardrails",
         summary:
-          "We embed LLMs and retrieval into products that must be trustworthy: industrial diagnostics, procurement automation, and compliance-grade traceability—with evals and refusal when evidence is weak.",
+          "We embed LLMs and retrieval into products that must be trustworthy: industrial diagnostics, procurement automation, and compliance-grade traceability, with evals and refusal when evidence is weak.",
         pain: "Most “AI features” are chat demos that hallucinate, lack citations, and fail under ops constraints. Buyers need systems that refuse bad answers and leave an audit trail.",
         outcome:
-          "Production AI that cites sources, gates low-confidence answers, and fits your workflow—edge latency, ERP approvals, or ESG reporting—without pretending magic.",
+          "Production AI that cites sources, gates low-confidence answers, and fits your workflow (edge latency, ERP approvals, or ESG reporting) without pretending magic.",
         deliverables: [
           "Use-case scoping & risk framing",
           "RAG pipelines with similarity gates",

@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { CtaLink } from "@/components/cta-link";
+import { SectionLabel } from "@/components/section-label";
 
 export function HeroSection() {
   return (
@@ -52,16 +53,15 @@ export function HeroSection() {
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-32 lg:py-40">
         <div className="lg:max-w-[60%]">
           <div className="mb-8">
-            <span className="inline-flex items-center gap-3 text-sm font-mono text-white/60">
-              <span className="w-8 h-px bg-white/30" />
+            <SectionLabel variant="plain" tone="light">
               Digital Product &amp; AI Integration Studio
-            </span>
+            </SectionLabel>
           </div>
 
           <div className="mb-6">
             <h1 className="text-left text-[clamp(2rem,5vw,5.5rem)] font-display leading-[0.95] tracking-tight text-white">
               <span className="block">Production web, mobile,</span>
-              <span className="block">and AI—without</span>
+              <span className="block">and AI without</span>
               <span className="block text-white/70">agency theater.</span>
             </h1>
           </div>

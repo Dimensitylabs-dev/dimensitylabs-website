@@ -7,14 +7,14 @@ import { ContactForm } from "@/components/pages/contact-form";
 import { ContactInfo } from "@/components/pages/contact-info";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Start a Project or Request a Call",
+  title: "Contact Us: Start a Project or Request a Call",
   description:
     "Start a project with Dimensity Labs. Share budget, timeline, and goals for an honest fit check on web, mobile, or AI work.",
   alternates: { canonical: "/contact" },
   openGraph: {
-    title: "Contact Dimensity Labs — Start a Project",
+    title: "Contact Dimensity Labs: Start a Project",
     description:
-      "Share budget, timeline, and goals. We respond with an honest fit check—no sales theater.",
+      "Share budget, timeline, and goals. We respond with an honest fit check, no sales theater.",
     url: "/contact",
   },
 };
@@ -44,7 +44,7 @@ const faqJsonLd = {
       name: "Who is this not for?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Pure staff augmentation volume, buyers who want inflated promises and fake metrics, or engagements that need a different kind of firm—we'll say so and refer when we can.",
+        text: "Pure staff augmentation volume, buyers who want inflated promises and fake metrics, or engagements that need a different kind of firm. We'll say so and refer when we can.",
       },
     },
   ],
