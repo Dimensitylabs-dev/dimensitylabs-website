@@ -1,0 +1,312 @@
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Pricing and estimator | Dimensity
+    </title>
+    <meta name="description" content="Compare engagement models and create an indicative example estimate.">
+    <script>
+      (function(){try{var m=localStorage.getItem('dimensity-appearance');if(['light','dark','system'].indexOf(m)<0)m='system';document.documentElement.dataset.theme=m;}catch(e){document.documentElement.dataset.theme='system';}})();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer>
+    </script>
+  </head>
+  <body data-page="pricing">
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <div class="header-inner wrap">
+        <a class="wordmark" href="index.html">
+          <span class="logo-tile">
+            <img src="../logo/dimensity-mark.png" alt="" width="32" height="32">
+          </span>
+          <span>
+            Dimensity
+          </span>
+        </a>
+        <button class="menu-button button secondary" type="button" aria-expanded="false" aria-controls="main-nav">
+          Menu
+        </button>
+        <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+          <a href="solutions.html">
+            Solutions
+          </a>
+          <a href="work.html">
+            Work
+          </a>
+          <a href="demo.html">
+            Demo
+          </a>
+          <a href="trust.html">
+            Trust
+          </a>
+          <a href="pricing.html" aria-current="page">
+            Pricing
+          </a>
+          <a href="company.html">
+            Company
+          </a>
+        </nav>
+        <div class="header-actions">
+          <button class="button secondary theme-button" id="theme-toggle" type="button">
+            Appearance: System
+          </button>
+          <a class="button primary header-cta" href="contact.html">
+            Book an architecture call
+          </a>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="page-main wrap">
+      <section class="hero">
+        <p class="eyebrow">
+          Pricing
+        </p>
+        <h1>
+          A clear starting range for a scoped conversation.
+        </h1>
+        <p class="lead">
+          Compare engagement models and use the estimator to make an indicative example. Every rate below is illustrative.
+        </p>
+      </section>
+      <p class="notice">
+        Example rates, replace before publishing.
+      </p>
+      <section class="section table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>
+                Engagement
+              </th>
+              <th>
+                Best for
+              </th>
+              <th>
+                Working shape
+              </th>
+              <th>
+                Price basis
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>
+                Discovery sprint
+              </th>
+              <td>
+                Architecture and plan
+              </td>
+              <td>
+                Short, focused assessment
+              </td>
+              <td>
+                Fixed price
+              </td>
+            </tr>
+            <tr>
+              <th>
+                Fixed-scope build
+              </th>
+              <td>
+                Defined product or workflow
+              </td>
+              <td>
+                Milestone delivery, demo every 2 weeks
+              </td>
+              <td>
+                Scoped estimate
+              </td>
+            </tr>
+            <tr>
+              <th>
+                Embedded pod
+              </th>
+              <td>
+                Ongoing product delivery
+              </td>
+              <td>
+                Team works with your team
+              </td>
+              <td>
+                Monthly
+              </td>
+            </tr>
+            <tr>
+              <th>
+                Support and scale
+              </th>
+              <td>
+                Operate and extend a system
+              </td>
+              <td>
+                Agreed support plan
+              </td>
+              <td>
+                Scoped estimate
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="section estimator" id="estimate">
+        <div>
+          <p class="eyebrow">
+            Example estimator
+          </p>
+          <h2>
+            Shape an indicative range
+          </h2>
+          <label for="need">
+            What do you need?
+          </label>
+          <select id="need">
+            <option value="software">
+              Enterprise software
+            </option>
+            <option value="ai">
+              Applied AI
+            </option>
+            <option value="workflow">
+              Workflow automation
+            </option>
+            <option value="data">
+              Data and integrations
+            </option>
+          </select>
+          <label for="modules">
+            Workflows or modules (1 to 8)
+          </label>
+          <div class="stepper">
+            <button id="module-down" type="button" aria-label="Fewer modules">
+              −
+            </button>
+            <output id="module-count">
+              2
+            </output>
+            <button id="module-up" type="button" aria-label="More modules">
+              +
+            </button>
+          </div>
+          <fieldset>
+            <legend>
+              Extras
+            </legend>
+            <label>
+              <input type="checkbox" name="extra" value="integration">
+              Additional integrations
+            </label>
+            <label>
+              <input type="checkbox" name="extra" value="security">
+              Security review support
+            </label>
+            <label>
+              <input type="checkbox" name="extra" value="evaluation">
+              Evaluation and monitoring
+            </label>
+          </fieldset>
+        </div>
+        <aside class="card estimate-result" aria-live="polite">
+          <h3 id="estimate-title">
+            Enterprise software
+          </h3>
+          <p>
+            Indicative range in lakh
+          </p>
+          <strong id="estimate-range">
+            ₹8–12 lakh
+          </strong>
+          <p>
+            Timeline:
+            <span id="estimate-time">
+              8–12 weeks
+            </span>
+          </p>
+          <small>
+            Example only, not a quote. Discovery confirms scope, rates and timeline.
+          </small>
+        </aside>
+      </section>
+      <section class="section">
+        <h2>
+          Pricing FAQ
+        </h2>
+        <details class="faq">
+          <summary>
+            Are these rates final?
+          </summary>
+          <p>
+            No. Example rates are placeholders and must be replaced before publishing.
+          </p>
+        </details>
+        <details class="faq">
+          <summary>
+            When is the scope fixed?
+          </summary>
+          <p>
+            A discovery sprint defines scope, milestones, assumptions and a delivery plan.
+          </p>
+        </details>
+        <details class="faq">
+          <summary>
+            Who owns the code?
+          </summary>
+          <p>
+            100% code and IP are handed over on final payment.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-line">
+      </div>
+      <div class="footer-inner wrap">
+        <div>
+          <a class="wordmark" href="index.html">
+            <span class="logo-tile">
+              <img src="../logo/dimensity-mark.png" alt="" width="28" height="28">
+            </span>
+            <span>
+              Dimensity
+            </span>
+          </a>
+          <p>
+            Enterprise product and AI engineering.
+            <br>
+            Mumbai, India.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="solutions.html">
+            Solutions
+          </a>
+          <a href="work.html">
+            Work
+          </a>
+          <a href="demo.html">
+            Demo
+          </a>
+          <a href="trust.html">
+            Trust
+          </a>
+          <a href="pricing.html">
+            Pricing
+          </a>
+          <a href="company.html">
+            Company
+          </a>
+          <a href="contact.html">
+            Contact
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
