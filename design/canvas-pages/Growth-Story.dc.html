@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dimensity Home — Growth story</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--surface:#fbfbfe;--surface-raised:#ffffff;--surface-sunken:#e7e8f7;--panel:#f2f2fb;--ink:#0b0a1a;--ink-2:#2e2d45;--ink-muted:#56546f;--faint:#66647f;--line:#e2e2f3;--line-strong:#66647f;--brand:#d60058;--brand-hover:#b30049;--brand-2:#ff8a00;--violet:#7c3aed;--on-brand:#ffffff;--marigold:#ffc400;--on-marigold:#10130a;--ok-fg:#0b6178;--ok-bg:#dff3f8;--warn-fg:#8a5a00;--warn-bg:#fff3cd;--danger-fg:#c62828;--danger-bg:#fde8e8;--focus-ring:#d60058;--bloom-1:rgba(214,0,88,.20);--bloom-2:rgba(255,138,0,.17);--card-bg:rgba(251,251,254,.86);--font-display:"Space Grotesk","Inter",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace}
+
+body{margin:0;background:#fbfbfe}
+a{color:var(--ink)}a:hover{color:var(--brand)}
+.mono{font-family:'JetBrains Mono',monospace}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none}
+.btn-solid{background:var(--ink);color:var(--surface)}.btn-solid:hover{background:var(--brand);color:var(--surface)}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--ink)}.btn-ghost:hover{border-color:var(--brand);color:var(--ink)}
+.art{position:relative;overflow:hidden;border-radius:24px;background:radial-gradient(55% 50% at 50% 45%,var(--bloom-1),transparent 70%),radial-gradient(45% 30% at 50% 88%,var(--bloom-2),transparent 70%),var(--surface-sunken)}
+.art-label{position:absolute;left:16px;bottom:14px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-2);background:var(--card-bg);padding:6px 10px;border-radius:6px}
+.stage{max-width:1280px;margin:0 auto;padding:96px 24px;display:flex;flex-wrap:wrap;gap:64px;align-items:center}
+.stage-num{font-size:120px;line-height:1;font-weight:500;color:var(--line);letter-spacing:-.04em}
+.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:var(--ink-2)}
+.list li{display:flex;gap:12px}
+.list li::before{content:"—";color:var(--brand)}
+.themeb{gap:10px}.themeb::before{content:"";width:14px;height:14px;border-radius:50%;box-sizing:border-box;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);flex:none}
+.btn-primary,.btn-solid{background:linear-gradient(135deg,var(--brand),var(--violet));color:var(--on-brand);border-color:transparent}
+.btn-primary:hover,.btn-solid:hover{background:linear-gradient(135deg,var(--brand-hover),var(--violet));color:var(--on-brand)}
+.page{background-image:radial-gradient(60% 420px at 12% 0%,var(--bloom-1),transparent 70%),radial-gradient(50% 380px at 92% 0%,var(--bloom-2),transparent 70%);background-repeat:no-repeat}
+footer{position:relative}footer::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--brand),var(--brand-2),var(--violet))}
+h1,h2,h3{font-family:var(--font-display)}
+</style>
+</helmet>
+<div class="page" style="{{themeVars}} font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background-color: var(--surface); min-height: 100vh">
+
+  <header style="max-width: 1280px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <a href="#top" aria-label="Dimensity Labs, home" style="text-decoration: none; display: flex; align-items: center; gap: 12px; font-size: 20px; letter-spacing: .02em"><span style="display: inline-flex; background: #ffffff; border-radius: 8px; padding: 4px"><img src="/_blob/926d922346a3b052a71523862d935465" alt="" width="32" height="32" style="display: block; width: 32px; height: 32px"></span><span>DIMENSITY <span class="mono" style="font-size: 10px; color: var(--ink-muted)">LABS™</span></span></a>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px">
+      <a href="#seed" style="text-decoration: none; color: var(--ink-2)">How we grow products</a>
+      <a href="#top" style="text-decoration: none; color: var(--ink-2)">Work</a>
+      <a href="#top" style="text-decoration: none; color: var(--ink-2)">Team</a>
+    </nav>
+    <a class="btn btn-solid" href="#plant" style="min-height: 44px; font-size: 14px">Start a project</a>
+  <button type="button" class="btn btn-ghost themeb" onClick="{{ toggleTheme }}" style="min-height: 44px; font-size: 14px">{{ themeLabel }}</button>
+  </header>
+
+  <!-- Hero: centred, image-led -->
+  <section id="top" style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
+    <span class="mono" style="font-size: 12px; color: var(--ink-muted); letter-spacing: .08em">Digital Product &amp; AI Integration Studio</span>
+    <h1 style="margin: 0; font-weight: 500; font-size: clamp(48px, 8vw, 120px); line-height: .95; letter-spacing: -.035em">Products that<br><span style="color: var(--faint)">grow roots.</span></h1>
+    <p style="margin: 0; max-width: 560px; font-size: 19px; line-height: 1.55; color: var(--ink-muted)">We don't ship demos that wilt after launch. We plant, grow and hand over software your team can own for years.</p>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center"><a class="btn btn-solid" href="#plant">Plant your idea →</a><a class="btn btn-ghost" href="#seed">See how it grows ↓</a></div>
+  </section>
+  <section style="max-width: 1280px; margin: 0 auto; padding: 24px 24px 0">
+    <div class="art" style="height: 520px"><span class="art-label">Existing asset · glowing tree, slow scroll-linked bloom</span></div>
+  </section>
+
+  <!-- Growth timeline indicator -->
+  <nav aria-label="Stages" style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+    <a href="#seed" style="text-decoration: none; border-top: 2px solid var(--brand); padding-top: 14px; display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: var(--brand)">01 · Seed</span><span style="color: var(--ink-2)">Discover</span></a>
+    <a href="#sapling" style="text-decoration: none; border-top: 2px solid var(--line-strong); padding-top: 14px; display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: var(--ink-muted)">02 · Sapling</span><span style="color: var(--ink-2)">Design</span></a>
+    <a href="#tree" style="text-decoration: none; border-top: 2px solid var(--line-strong); padding-top: 14px; display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: var(--ink-muted)">03 · Tree</span><span style="color: var(--ink-2)">Deliver</span></a>
+    <a href="#forest" style="text-decoration: none; border-top: 2px solid var(--line-strong); padding-top: 14px; display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 12px; color: var(--ink-muted)">04 · Forest</span><span style="color: var(--ink-2)">Support &amp; scale</span></a>
+  </nav>
+
+  <!-- Stage 1 -->
+  <section id="seed" class="stage">
+    <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <span class="stage-num">01</span>
+      <span class="mono" style="font-size: 12px; color: var(--brand)">Seed · Discover · Week 1–2</span>
+      <h2 style="margin: 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; letter-spacing: -.02em">Every good product starts small and honest.</h2>
+      <ul class="list"><li>Workshops with a founder, not a salesperson</li><li>User, market and technical research</li><li>A fixed plan, timeline and price—or a referral if we're not the fit</li></ul>
+    </div>
+    <div class="art" style="flex: 1 1 460px; min-width: 0; height: 440px"><span class="art-label">New render · glowing seed in moss</span></div>
+  </section>
+
+  <!-- Stage 2 -->
+  <section id="sapling" class="stage" style="flex-direction: row-reverse">
+    <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <span class="stage-num">02</span>
+      <span class="mono" style="font-size: 12px; color: var(--brand)">Sapling · Design · Sprint demos every 2 weeks</span>
+      <h2 style="margin: 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; letter-spacing: -.02em">You watch it grow, every two weeks.</h2>
+      <ul class="list"><li>Clickable prototypes before a line of production code</li><li>Architecture designed alongside the UI</li><li>Written updates by default, calls when useful</li></ul>
+    </div>
+    <div class="art" style="flex: 1 1 460px; min-width: 0; height: 440px"><span class="art-label">New render · young sapling, first blossoms</span></div>
+  </section>
+
+  <!-- Stage 3 -->
+  <section id="tree" class="stage">
+    <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <span class="stage-num">03</span>
+      <span class="mono" style="font-size: 12px; color: var(--brand)">Tree · Deliver · Launch</span>
+      <h2 style="margin: 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; letter-spacing: -.02em">Rooted in your accounts, not ours.</h2>
+      <ul class="list"><li>Testing, code review and QA on every release</li><li>Code, IP and infrastructure transfer on final payment</li><li>No vendor lock-in—your cloud, your repos</li></ul>
+      <a href="#top" class="mono" style="font-size: 13px">Example: MEND-X, shipped 2026 →</a>
+    </div>
+    <div class="art" style="flex: 1 1 460px; min-width: 0; height: 440px"><span class="art-label">Existing asset · full tree render</span></div>
+  </section>
+
+  <!-- Stage 4 -->
+  <section id="forest" class="stage" style="flex-direction: row-reverse">
+    <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+      <span class="stage-num">04</span>
+      <span class="mono" style="font-size: 12px; color: var(--brand)">Forest · Support &amp; scale · Ongoing</span>
+      <h2 style="margin: 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; letter-spacing: -.02em">Then it keeps growing—with or without us.</h2>
+      <ul class="list"><li>Support and enhancement plans when the product needs them</li><li>Documentation your next hire can actually read</li><li>We'll tell you when you no longer need us</li></ul>
+    </div>
+    <div class="art" style="flex: 1 1 460px; min-width: 0; height: 440px"><span class="art-label">Existing asset · flower meadow (footer render)</span></div>
+  </section>
+
+  <!-- Gardeners -->
+  <section style="background: var(--surface-sunken); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+      <h2 style="margin: 0; font-weight: 500; font-size: clamp(34px, 4vw, 56px); line-height: 1.05; letter-spacing: -.02em">The gardeners. <span style="color: var(--faint)">Five people, all hands-on.</span></h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 10px"><div class="art" style="height: 220px; border-radius: 16px"><span class="art-label">[Photo]</span></div><span>Suraj Phirke</span><span style="color: var(--ink-muted); font-size: 14px">Founder</span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px"><div class="art" style="height: 220px; border-radius: 16px"><span class="art-label">[Photo]</span></div><span>James Lewis</span><span style="color: var(--ink-muted); font-size: 14px">Co-founder &amp; CEO</span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px"><div class="art" style="height: 220px; border-radius: 16px"><span class="art-label">[Photo]</span></div><span>Bhavesh Varma</span><span style="color: var(--ink-muted); font-size: 14px">Co-founder &amp; CTO</span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px"><div class="art" style="height: 220px; border-radius: 16px"><span class="art-label">[Photo]</span></div><span>Soham Sawant</span><span style="color: var(--ink-muted); font-size: 14px">Developer</span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px"><div class="art" style="height: 220px; border-radius: 16px"><span class="art-label">[Photo]</span></div><span>Jhanvi Chitre</span><span style="color: var(--ink-muted); font-size: 14px">Project Manager</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plant" style="max-width: 1280px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
+    <span class="mono" style="font-size: 12px; color: var(--brand)">Stage 00</span>
+    <h2 style="margin: 0; font-weight: 500; font-size: clamp(40px, 6vw, 88px); line-height: .98; letter-spacing: -.03em">Plant your idea.</h2>
+    <p style="margin: 0; color: var(--ink-muted); font-size: 18px; max-width: 520px; line-height: 1.55">Tell us the product, the constraint and the deadline. A founder replies within 1 business day.</p>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center"><a class="btn btn-solid" href="#plant">Book a call →</a><a class="btn btn-ghost" href="#plant">Send a brief</a></div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let mode = 'system';
+    try {
+      const saved = window.localStorage.getItem('dimensity-appearance');
+      if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved;
+    } catch (err) { /* storage may be blocked */ }
+    try {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const onChange = () => { if (this.state && this.state.mode === 'system') this.forceUpdate(); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+    } catch (err) { /* ignore */ }
+    this.state = { mode };
+  }
+  isDark(mode) {
+    if (mode === 'dark') return true;
+    if (mode === 'light') return false;
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (err) { return false; }
+  }
+  themeVals() {
+    const mode = this.state.mode;
+    const labels = { system: 'System', light: 'Light', dark: 'Dark' };
+    const order = ['system', 'light', 'dark'];
+    return {
+      themeVars: this.isDark(mode) ? '--surface:#0b0711;--surface-raised:#15101f;--surface-sunken:#1d1729;--panel:#15101f;--ink:#f8f2f7;--ink-2:#d8cee0;--ink-muted:#a597b4;--faint:#8d7da1;--line:#2e2442;--line-strong:#8d7da1;--brand:#ff5c8a;--brand-hover:#ff86a8;--brand-2:#ffa23d;--violet:#a78bfa;--on-brand:#07060f;--marigold:#ffd24d;--on-marigold:#06101a;--ok-fg:#4ddbff;--ok-bg:#0d2a33;--warn-fg:#ffd24d;--warn-bg:#3a2c08;--danger-fg:#ff8a8a;--danger-bg:#3a1214;--focus-ring:#ff5c8a;--bloom-1:rgba(255,92,138,.34);--bloom-2:rgba(255,162,61,.28);--card-bg:rgba(11,7,17,.74);color-scheme:dark;' : '',
+      themeLabel: 'Appearance: ' + labels[mode],
+      toggleTheme: () => {
+        const next = order[(order.indexOf(mode) + 1) % 3];
+        try { window.localStorage.setItem('dimensity-appearance', next); } catch (err) { /* ignore */ }
+        this.setState({ mode: next });
+      }
+    };
+  }
+  renderVals() {
+    return { ...this.themeVals() };
+  }
+}
+</script>
+</body>
+</html>

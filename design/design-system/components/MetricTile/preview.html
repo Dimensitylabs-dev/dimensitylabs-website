@@ -1,0 +1,16 @@
+<!-- @dsCard group="Trust" height=240 subtitle="A figure that names its source" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>MetricTile</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0;padding:var(--space-5);background:var(--surface);color:var(--ink)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-5)}</style></head>
+<body><div id="root"></div>
+<script>
+var D = window.Dimensity, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { className: 'grid' },
+    h(D.MetricTile, { value: '48 h', label: 'Client notice after a confirmed incident', source: 'client agreement' }),
+    h(D.MetricTile, { value: '24 h', label: 'Acknowledgement of a vulnerability report', source: 'disclosure policy' }),
+    h(D.MetricTile, { value: '[Metric]', label: 'Median answer latency, MEND-X', source: '[add measurement and date]' })
+  )
+);
+</script></body></html>

@@ -1,0 +1,24 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-12-02T10:00:00Z"},
+  "title": "Dimensity Home Concepts",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 5600, "title": "A — Refined baseline", "expand": "fill"},
+    "Proof-First.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 4200, "title": "B — Proof first", "expand": "fill"},
+    "Growth-Story.dc.html": {"x": 3040, "y": 0, "w": 1440, "h": 4600, "title": "C — Growth story", "expand": "fill"},
+    "Fit-Check.dc.html": {"x": 4560, "y": 0, "w": 1440, "h": 2900, "title": "D — Fit check (interactive)", "expand": "fill", "is_interactive": true},
+    "Enterprise-Home.dc.html": {"x": 6080, "y": 0, "w": 1440, "h": 6600, "title": "E — Enterprise home (A + D)", "expand": "fill", "is_interactive": true},
+    "Trust-Centre.dc.html": {"x": 7600, "y": 0, "w": 1440, "h": 5800, "title": "F — Trust centre", "expand": "fill", "is_interactive": true},
+    "Home-Indigo.dc.html": {"x": 0, "y": 6840, "w": 1440, "h": 6400, "title": "G — Enterprise home on the new system", "expand": "fill", "is_interactive": true},
+    "Pricing.dc.html": {"x": 1520, "y": 6840, "w": 1440, "h": 5200, "title": "H — Pricing and estimator", "expand": "fill", "is_interactive": true},
+    "Live-Demo.dc.html": {"x": 3040, "y": 6840, "w": 1440, "h": 3300, "title": "I — Live architecture demo", "expand": "fill", "is_interactive": true}
+  },
+  "order": ["Main.dc.html", "Proof-First.dc.html", "Growth-Story.dc.html", "Fit-Check.dc.html", "Enterprise-Home.dc.html", "Trust-Centre.dc.html", "Home-Indigo.dc.html", "Pricing.dc.html", "Live-Demo.dc.html"],
+  "notes": {
+    "row-title": {"x": 0, "y": -300, "text": "Home page directions on the current Dimensity theme, the enterprise combination, and the Trust centre", "kind": "title1", "maxW": 9040},
+    "row2-title": {"x": 0, "y": 6560, "text": "New system: Indigo and Marigold", "kind": "title1", "maxW": 1440}
+  },
+  "designSystems": []
+}

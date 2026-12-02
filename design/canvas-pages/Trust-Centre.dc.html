@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dimensity — Trust centre</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--surface:#fbfbfe;--surface-raised:#ffffff;--surface-sunken:#e7e8f7;--panel:#f2f2fb;--ink:#0b0a1a;--ink-2:#2e2d45;--ink-muted:#56546f;--faint:#66647f;--line:#e2e2f3;--line-strong:#66647f;--brand:#d60058;--brand-hover:#b30049;--brand-2:#ff8a00;--violet:#7c3aed;--on-brand:#ffffff;--marigold:#ffc400;--on-marigold:#10130a;--ok-fg:#0b6178;--ok-bg:#dff3f8;--warn-fg:#8a5a00;--warn-bg:#fff3cd;--danger-fg:#c62828;--danger-bg:#fde8e8;--focus-ring:#d60058;--bloom-1:rgba(214,0,88,.20);--bloom-2:rgba(255,138,0,.17);--card-bg:rgba(251,251,254,.86);--font-display:"Space Grotesk","Inter",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace}
+
+body{margin:0;background:#fbfbfe}
+a{color:var(--ink)}a:hover{color:var(--brand)}
+.mono{font-family:'JetBrains Mono',monospace}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--ink-muted);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:40px;height:1px;background:var(--line-strong)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;border:0;font-family:inherit;cursor:pointer}
+.btn-solid{background:var(--ink);color:var(--surface)}.btn-solid:hover{background:var(--brand);color:var(--surface)}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--ink);background:transparent}.btn-ghost:hover{border-color:var(--brand);color:var(--ink)}
+.card{background:var(--surface-raised);border:1px solid var(--line);border-radius:16px}
+.pill{font-family:'JetBrains Mono',monospace;font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink-2);white-space:nowrap}
+.pill-ok{border-color:var(--ok-fg);color:var(--ok-fg)}
+.pill-req{border-color:var(--warn-fg);color:var(--warn-fg)}
+.pill-plan{border-color:var(--line-strong);color:var(--ink-muted)}
+.pill-no{border-color:var(--danger-fg);color:var(--danger-fg)}
+.sect{max-width:1280px;margin:0 auto;padding:88px 24px 0;display:flex;flex-direction:column;gap:28px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:18px 0;border-top:1px solid var(--line)}
+.toc a{text-decoration:none;color:var(--ink-2);font-size:14px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;display:inline-block}
+.toc a:hover{border-color:var(--brand)}
+.doc{display:flex;gap:16px;align-items:flex-start;text-align:left;width:100%;padding:18px;border-radius:14px;border:1px solid var(--line);background:var(--surface-raised);color:var(--ink);font:inherit;cursor:pointer}
+.doc:hover{border-color:var(--line-strong)}
+.doc-on{border-color:var(--brand);background:var(--surface-sunken)}
+.box{width:20px;height:20px;border-radius:6px;border:1px solid var(--line-strong);flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--surface);margin-top:2px}
+.box-on{background:var(--brand);border-color:var(--brand)}
+.faq{width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;font-size:18px;padding:22px 0;cursor:pointer;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+.faq:hover{color:var(--brand)}
+.themeb{gap:10px}.themeb::before{content:"";width:14px;height:14px;border-radius:50%;box-sizing:border-box;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);flex:none}
+.btn-primary,.btn-solid{background:linear-gradient(135deg,var(--brand),var(--violet));color:var(--on-brand);border-color:transparent}
+.btn-primary:hover,.btn-solid:hover{background:linear-gradient(135deg,var(--brand-hover),var(--violet));color:var(--on-brand)}
+.page{background-image:radial-gradient(60% 420px at 12% 0%,var(--bloom-1),transparent 70%),radial-gradient(50% 380px at 92% 0%,var(--bloom-2),transparent 70%);background-repeat:no-repeat}
+footer{position:relative}footer::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--brand),var(--brand-2),var(--violet))}
+h1,h2,h3{font-family:var(--font-display)}
+</style>
+</helmet>
+<div class="page" style="{{themeVars}} font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background-color: var(--surface); min-height: 100vh">
+
+  <header style="max-width: 1280px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <a href="#top" aria-label="Dimensity Labs, home" style="text-decoration: none; display: flex; align-items: center; gap: 12px; font-size: 20px; letter-spacing: .02em"><span style="display: inline-flex; background: #ffffff; border-radius: 8px; padding: 4px"><img src="/_blob/926d922346a3b052a71523862d935465" alt="" width="32" height="32" style="display: block; width: 32px; height: 32px"></span><span>DIMENSITY <span class="mono" style="font-size: 10px; color: var(--ink-muted)">LABS™</span></span></a>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px">
+      <a href="#top" style="text-decoration: none; color: var(--ink-2)">Solutions</a>
+      <a href="#top" style="text-decoration: none; color: var(--ink-2)">Industries</a>
+      <a href="#top" style="text-decoration: none; color: var(--ink-2)">Work</a>
+      <a href="#top" aria-current="page" style="text-decoration: none; color: var(--brand)">Trust centre</a>
+      <a href="#top" style="text-decoration: none; color: var(--ink-2)">Leadership</a>
+    </nav>
+    <a class="btn btn-solid" href="#request" style="min-height: 44px; font-size: 14px">Request the security pack</a>
+  <button type="button" class="btn btn-ghost themeb" onClick="{{ toggleTheme }}" style="min-height: 44px; font-size: 14px">{{ themeLabel }}</button>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between">
+    <div style="flex: 1 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+      <div class="eyebrow">Trust centre</div>
+      <h1 style="margin: 0; font-weight: 500; font-size: clamp(42px, 6vw, 88px); line-height: 1; letter-spacing: -.03em">What we do. <span style="color: var(--faint)">What we don't hold. Said plainly.</span></h1>
+      <p style="margin: 0; font-size: 18px; line-height: 1.55; color: var(--ink-muted); max-width: 620px">Security, privacy and contract terms for enterprise buyers and their procurement, legal and risk teams. Every item carries a status, so you never have to guess what's in place.</p>
+    </div>
+    <div class="card" style="flex: 0 1 340px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+      <div class="mono" style="font-size: 12px; color: var(--ink-muted)">Status key</div>
+      <div style="display: flex; align-items: center; gap: 10px"><span class="pill pill-ok">In place</span><span style="font-size: 14px; color: var(--ink-2)">Running today</span></div>
+      <div style="display: flex; align-items: center; gap: 10px"><span class="pill pill-req">On request</span><span style="font-size: 14px; color: var(--ink-2)">Provided under NDA</span></div>
+      <div style="display: flex; align-items: center; gap: 10px"><span class="pill pill-plan">Planned</span><span style="font-size: 14px; color: var(--ink-2)">Not yet; target stated</span></div>
+      <div style="display: flex; align-items: center; gap: 10px"><span class="pill pill-no">Not held</span><span style="font-size: 14px; color: var(--ink-2)">We don't claim it</span></div>
+      <div class="mono" style="font-size: 11px; color: var(--ink-muted); border-top: 1px solid var(--line); padding-top: 12px">Last reviewed [DATE] · Owner: security@dimensitylabs.dev</div>
+    </div>
+  </section>
+
+  <!-- In-page nav -->
+  <nav class="toc" aria-label="On this page" style="max-width: 1280px; margin: 0 auto; padding: 32px 24px 0; display: flex; flex-wrap: wrap; gap: 8px">
+    <a href="#posture">Posture</a><a href="#controls">Engineering controls</a><a href="#data">Data &amp; privacy</a><a href="#ai">AI governance</a><a href="#contract">Contract &amp; IP</a><a href="#incident">Incidents &amp; disclosure</a><a href="#subs">Sub-processors</a><a href="#request">Request documents</a><a href="#faq">Questionnaire FAQ</a>
+  </nav>
+
+  <!-- Posture -->
+  <section id="posture" class="sect">
+    <div class="eyebrow">Posture at a glance</div>
+    <h2 style="margin: 0; font-weight: 500; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; letter-spacing: -.02em">Controls we run, <span style="color: var(--faint)">and assurance we don't have yet.</span></h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+      <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 14px">
+        <span class="pill pill-ok" style="align-self: flex-start">In place</span>
+        <div style="font-size: 20px">Engineering practice</div>
+        <p style="margin: 0; color: var(--ink-muted); line-height: 1.55">TLS 1.2+, multi-factor authentication, mandatory code review and OWASP-aligned development on every project.</p>
+      </div>
+      <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 14px">
+        <span class="pill pill-req" style="align-self: flex-start">On request</span>
+        <div style="font-size: 20px">Contract documents</div>
+        <p style="margin: 0; color: var(--ink-muted); line-height: 1.55">NDA, IP assignment terms, data-processing terms and security-questionnaire answers, shared before discovery.</p>
+      </div>
+      <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 14px">
+        <span class="pill pill-no" style="align-self: flex-start">Not held</span>
+        <div style="font-size: 20px">Own certifications</div>
+        <p style="margin: 0; color: var(--ink-muted); line-height: 1.55">We do not currently hold SOC 2 or ISO 27001 ourselves. Our cloud providers do, and we can show which. [Update target date here]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Controls -->
+  <section id="controls" class="sect">
+    <div class="eyebrow">Engineering controls</div>
+    <div>
+      <div class="row" style="border-top: 0"><div style="flex: 1 1 320px"><div style="font-size: 18px">Encryption in transit</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">TLS 1.2 or higher on all client-facing services.</div></div><span class="pill pill-ok">In place</span></div>
+      <div class="row"><div style="flex: 1 1 320px"><div style="font-size: 18px">Multi-factor authentication</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Required on source control, cloud consoles and project tooling.</div></div><span class="pill pill-ok">In place</span></div>
+      <div class="row"><div style="flex: 1 1 320px"><div style="font-size: 18px">Mandatory code review</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">No change reaches production without a second engineer's review.</div></div><span class="pill pill-ok">In place</span></div>
+      <div class="row"><div style="flex: 1 1 320px"><div style="font-size: 18px">Secure development</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">OWASP-aligned practices; dependency and secrets hygiene.</div></div><span class="pill pill-ok">In place</span></div>
+      <div class="row"><div style="flex: 1 1 320px"><div style="font-size: 18px">Independent penetration test</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">[State plainly: none to date / scheduled for DATE / summary available]</div></div><span class="pill pill-plan">Planned</span></div>
+      <div class="row"><div style="flex: 1 1 320px"><div style="font-size: 18px">SOC 2 / ISO 27001</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Inherited from cloud providers; not held by Dimensity.</div></div><span class="pill pill-no">Not held</span></div>
+    </div>
+  </section>
+
+  <!-- Data -->
+  <section id="data" class="sect">
+    <div class="eyebrow">Data protection &amp; privacy</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+      <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 18px">Your project data</div><p style="margin: 0; color: var(--ink-muted); line-height: 1.55">Stays in your accounts and cloud wherever possible. NDA is signed before we see your data or roadmap.</p></div>
+      <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 18px">Website &amp; enquiry data</div><p style="margin: 0; color: var(--ink-muted); line-height: 1.55">Enquiries retained for 24 months. Analytics via Vercel Analytics; non-essential cookies are opt-in.</p></div>
+      <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 18px">Your rights</div><p style="margin: 0; color: var(--ink-muted); line-height: 1.55">GDPR and CCPA rights honoured. Requests answered within [N days] via legal@dimensitylabs.dev.</p></div>
+    </div>
+    <div class="row" style="border-top: 1px solid var(--line)"><div style="flex: 1 1 320px"><div style="font-size: 18px">Data-processing agreement</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Available for engagements involving personal data.</div></div><span class="pill pill-req">On request</span></div>
+    <div class="row"><div style="flex: 1 1 320px"><div style="font-size: 18px">Data residency options</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">[State regions supported / decided per engagement]</div></div><span class="pill pill-req">On request</span></div>
+  </section>
+
+  <!-- AI -->
+  <section id="ai" class="sect">
+    <div class="eyebrow">AI governance</div>
+    <h2 style="margin: 0; font-weight: 500; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; letter-spacing: -.02em">AI you can put in front <span style="color: var(--faint)">of a risk committee.</span></h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 12px; color: var(--brand)">01</span><div style="font-size: 17px">Citations required</div><div style="color: var(--ink-muted); font-size: 14px; line-height: 1.5">Answers trace to a source page.</div></div>
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 12px; color: var(--brand)">02</span><div style="font-size: 17px">Defined refusals</div><div style="color: var(--ink-muted); font-size: 14px; line-height: 1.5">The system says “I don't know” by design.</div></div>
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 12px; color: var(--brand)">03</span><div style="font-size: 17px">Evals before release</div><div style="color: var(--ink-muted); font-size: 14px; line-height: 1.5">Quality measured on every change.</div></div>
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="font-size: 12px; color: var(--brand)">04</span><div style="font-size: 17px">Model transparency</div><div style="color: var(--ink-muted); font-size: 14px; line-height: 1.5">[Which model providers, and whether your data is used for training]</div></div>
+    </div>
+  </section>
+
+  <!-- Contract -->
+  <section id="contract" class="sect">
+    <div class="eyebrow">Contract &amp; IP</div>
+    <div>
+      <div class="row" style="border-top: 0"><div style="flex: 1 1 320px"><div style="font-size: 18px">Mutual NDA</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Signed before discovery. Your template or ours.</div></div><span class="pill pill-ok">In place</span></div>
+      <div class="row"><div style="flex: 1 1 320px"><div style="font-size: 18px">IP &amp; code assignment</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Full transfer of code, IP and infrastructure on final payment. No vendor lock-in.</div></div><span class="pill pill-ok">In place</span></div>
+      <div class="row"><div style="flex: 1 1 320px"><div style="font-size: 18px">Deposit &amp; milestone payments</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Payment tied to demonstrated delivery.</div></div><span class="pill pill-ok">In place</span></div>
+      <div class="row"><div style="flex: 1 1 320px"><div style="font-size: 18px">Master services agreement</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">[Contracting entity · registration no. · governing law · venue]</div></div><span class="pill pill-req">On request</span></div>
+      <div class="row"><div style="flex: 1 1 320px"><div style="font-size: 18px">Service levels &amp; support terms</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">[Response targets for post-launch support plans]</div></div><span class="pill pill-plan">Planned</span></div>
+    </div>
+  </section>
+
+  <!-- Incident -->
+  <section id="incident" class="sect">
+    <div class="eyebrow">Incidents &amp; vulnerability disclosure</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+      <div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 44px; font-weight: 500">48 h</div><div style="color: var(--ink-2)">Client notification after we confirm an incident affecting your data.</div></div>
+      <div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 44px; font-weight: 500">24 h</div><div style="color: var(--ink-2)">Acknowledgement of a vulnerability report from a researcher.</div></div>
+      <div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 20px; font-weight: 500">Safe harbour</div><div style="color: var(--ink-2)">No legal action against good-faith reporters. Report to security@dimensitylabs.dev.</div></div>
+    </div>
+  </section>
+
+  <!-- Subprocessors -->
+  <section id="subs" class="sect">
+    <div class="eyebrow">Sub-processors &amp; providers</div>
+    <div style="overflow-x: auto">
+      <div style="min-width: 640px">
+        <div class="row" style="border-top: 0; padding-top: 0"><span class="mono" style="flex: 1 1 200px; font-size: 12px; color: var(--ink-muted)">Provider</span><span class="mono" style="flex: 1 1 240px; font-size: 12px; color: var(--ink-muted)">Purpose</span><span class="mono" style="flex: 1 1 160px; font-size: 12px; color: var(--ink-muted)">Data touched</span></div>
+        <div class="row"><span style="flex: 1 1 200px">Vercel Analytics</span><span style="flex: 1 1 240px; color: var(--ink-muted)">Website analytics</span><span style="flex: 1 1 160px; color: var(--ink-muted)">Site usage data</span></div>
+        <div class="row"><span style="flex: 1 1 200px">[Email / form provider]</span><span style="flex: 1 1 240px; color: var(--ink-muted)">Enquiry handling</span><span style="flex: 1 1 160px; color: var(--ink-muted)">Contact details</span></div>
+        <div class="row"><span style="flex: 1 1 200px">[Cloud provider per engagement]</span><span style="flex: 1 1 240px; color: var(--ink-muted)">Hosting client systems</span><span style="flex: 1 1 160px; color: var(--ink-muted)">In client's account</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Request documents: interactive -->
+  <section id="request" class="sect">
+    <div style="display: flex; flex-wrap: wrap; gap: 48px">
+      <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <div class="eyebrow">Request documents</div>
+        <h2 style="margin: 0; font-weight: 500; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; letter-spacing: -.02em">Pick what procurement needs. <span style="color: var(--faint)">We reply in a business day.</span></h2>
+        <p style="margin: 0; color: var(--ink-muted); line-height: 1.6">Select documents and we'll send them, or an NDA first if the material requires one.</p>
+      </div>
+      <div style="flex: 1.5 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <sc-for list="{{ docs }}" as="d" hint-placeholder-count="5">
+          <button type="button" class="{{ d.cls }}" aria-pressed="{{ d.pressed }}" onClick="{{ d.toggle }}">
+            <span class="{{ d.boxCls }}">{{ d.tick }}</span>
+            <span style="display: flex; flex-direction: column; gap: 4px; flex: 1">
+              <span style="font-size: 17px">{{ d.title }}</span>
+              <span style="color: var(--ink-muted); font-size: 13px">{{ d.sub }}</span>
+            </span>
+            <span class="pill {{ d.pillCls }}">{{ d.status }}</span>
+          </button>
+        </sc-for>
+        <div aria-live="polite" style="margin-top: 12px; padding: 20px; border: 1px dashed var(--brand); border-radius: 14px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+          <span class="mono" style="font-size: 12px; color: var(--ink-2); flex: 1 1 260px; line-height: 1.6">{{ summary }}</span>
+          <a class="btn btn-solid" href="#request">{{ cta }}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ: interactive -->
+  <section id="faq" class="sect" style="padding-bottom: 96px">
+    <div class="eyebrow">Questionnaire FAQ</div>
+    <h2 style="margin: 0; font-weight: 500; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; letter-spacing: -.02em">The questions <span style="color: var(--faint)">we're always asked.</span></h2>
+    <div style="border-bottom: 1px solid var(--line)">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="5">
+        <div>
+          <button type="button" class="faq" aria-expanded="{{ f.expanded }}" onClick="{{ f.toggle }}"><span style="text-align: left">{{ f.q }}</span><span class="mono" style="color: var(--brand)">{{ f.sign }}</span></button>
+          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0 0 24px; color: var(--ink-muted); line-height: 1.65; max-width: 760px">{{ f.a }}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section style="background: var(--surface-sunken); border-top: 1px solid var(--line)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
+      <div><div class="mono" style="font-size: 12px; color: var(--ink-muted)">Security &amp; vulnerability reports</div><a href="#top" style="font-size: 20px; text-decoration: none">security@dimensitylabs.dev</a></div>
+      <div><div class="mono" style="font-size: 12px; color: var(--ink-muted)">Legal, privacy &amp; contracts</div><a href="#top" style="font-size: 20px; text-decoration: none">legal@dimensitylabs.dev</a></div>
+      <div><div class="mono" style="font-size: 12px; color: var(--ink-muted)">Engagements</div><a href="#top" style="font-size: 20px; text-decoration: none">business@dimensitylabs.dev</a></div>
+      <div><div class="mono" style="font-size: 12px; color: var(--ink-muted)">Legal entity</div><div style="font-size: 16px; color: var(--ink-2); line-height: 1.5">[Registered name · reg. no.]<br>Mumbai, India</div></div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let mode = 'system';
+    try {
+      const saved = window.localStorage.getItem('dimensity-appearance');
+      if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved;
+    } catch (err) { /* storage may be blocked */ }
+    try {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const onChange = () => { if (this.state && this.state.mode === 'system') this.forceUpdate(); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+    } catch (err) { /* ignore */ }
+    this.state = { mode, picked: {}, open: -1 };
+  }
+  isDark(mode) {
+    if (mode === 'dark') return true;
+    if (mode === 'light') return false;
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (err) { return false; }
+  }
+  themeVals() {
+    const mode = this.state.mode;
+    const labels = { system: 'System', light: 'Light', dark: 'Dark' };
+    const order = ['system', 'light', 'dark'];
+    return {
+      themeVars: this.isDark(mode) ? '--surface:#0b0711;--surface-raised:#15101f;--surface-sunken:#1d1729;--panel:#15101f;--ink:#f8f2f7;--ink-2:#d8cee0;--ink-muted:#a597b4;--faint:#8d7da1;--line:#2e2442;--line-strong:#8d7da1;--brand:#ff5c8a;--brand-hover:#ff86a8;--brand-2:#ffa23d;--violet:#a78bfa;--on-brand:#07060f;--marigold:#ffd24d;--on-marigold:#06101a;--ok-fg:#4ddbff;--ok-bg:#0d2a33;--warn-fg:#ffd24d;--warn-bg:#3a2c08;--danger-fg:#ff8a8a;--danger-bg:#3a1214;--focus-ring:#ff5c8a;--bloom-1:rgba(255,92,138,.34);--bloom-2:rgba(255,162,61,.28);--card-bg:rgba(11,7,17,.74);color-scheme:dark;' : '',
+      themeLabel: 'Appearance: ' + labels[mode],
+      toggleTheme: () => {
+        const next = order[(order.indexOf(mode) + 1) % 3];
+        try { window.localStorage.setItem('dimensity-appearance', next); } catch (err) { /* ignore */ }
+        this.setState({ mode: next });
+      }
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const docDefs = [
+      { id: 'overview', title: 'Security overview', sub: 'Controls, practices and architecture in one PDF', status: 'On request', pill: 'pill-req' },
+      { id: 'nda', title: 'Mutual NDA', sub: 'Our template, or we sign yours', status: 'In place', pill: 'pill-ok' },
+      { id: 'dpa', title: 'Data-processing terms', sub: 'For engagements involving personal data', status: 'On request', pill: 'pill-req' },
+      { id: 'msa', title: 'MSA & IP assignment terms', sub: 'Contracting entity, governing law, IP transfer', status: 'On request', pill: 'pill-req' },
+      { id: 'sig', title: 'Security questionnaire answers', sub: 'Pre-filled for standard vendor questionnaires', status: 'On request', pill: 'pill-req' },
+      { id: 'pen', title: 'Penetration-test summary', sub: '[Describe status honestly]', status: 'Planned', pill: 'pill-plan' }
+    ];
+    const count = Object.keys(s.picked).filter((k) => s.picked[k]).length;
+    const docs = docDefs.map((d) => {
+      const on = !!s.picked[d.id];
+      return {
+        title: d.title, sub: d.sub, status: d.status, pillCls: d.pill,
+        cls: on ? 'doc doc-on' : 'doc',
+        boxCls: on ? 'box box-on' : 'box',
+        tick: on ? '✓' : '',
+        pressed: on ? 'true' : 'false',
+        toggle: () => this.setState({ picked: Object.assign({}, s.picked, { [d.id]: !on }) })
+      };
+    });
+    const faqDefs = [
+      ['Do you hold SOC 2 or ISO 27001?', 'Not today. Our cloud providers hold these and we can show which, but we don’t claim them as our own. We’d rather tell you now than have it surface in your questionnaire. [Add target date if one exists.]'],
+      ['Who owns the code and IP?', 'You do. Code, IP and infrastructure transfer to you on final payment, and we build in your accounts so there is no vendor lock-in.'],
+      ['How fast will you tell us about an incident?', 'Within 48 hours of confirming an incident that affects your data. Researchers get an acknowledgement within 24 hours.'],
+      ['Will our data be used to train AI models?', '[State your policy here. If you never use client data for training, say so explicitly and name the model providers and their terms.]'],
+      ['Who will actually work on our project?', 'A founder leads every engagement. You’ll know the engineers by name, and there are no account-manager layers between you and them.']
+    ];
+    const faqs = faqDefs.map(([q, a], i) => {
+      const open = s.open === i;
+      return {
+        q, a, open,
+        expanded: open ? 'true' : 'false',
+        sign: open ? '−' : '+',
+        toggle: () => this.setState({ open: open ? -1 : i })
+      };
+    });
+    return {
+      ...this.themeVals(),
+      docs,
+      faqs,
+      summary: count === 0 ? 'Nothing selected yet.' : 'Requesting ' + count + ' document' + (count === 1 ? '' : 's') + ': ' + docDefs.filter((d) => s.picked[d.id]).map((d) => d.title).join(' · '),
+      cta: count === 0 ? 'Request the security pack' : 'Send my request'
+    };
+  }
+}
+</script>
+</body>
+</html>

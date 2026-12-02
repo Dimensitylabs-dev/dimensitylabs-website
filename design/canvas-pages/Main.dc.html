@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dimensity Home — Refined baseline</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--surface:#fbfbfe;--surface-raised:#ffffff;--surface-sunken:#e7e8f7;--panel:#f2f2fb;--ink:#0b0a1a;--ink-2:#2e2d45;--ink-muted:#56546f;--faint:#66647f;--line:#e2e2f3;--line-strong:#66647f;--brand:#d60058;--brand-hover:#b30049;--brand-2:#ff8a00;--violet:#7c3aed;--on-brand:#ffffff;--marigold:#ffc400;--on-marigold:#10130a;--ok-fg:#0b6178;--ok-bg:#dff3f8;--warn-fg:#8a5a00;--warn-bg:#fff3cd;--danger-fg:#c62828;--danger-bg:#fde8e8;--focus-ring:#d60058;--bloom-1:rgba(214,0,88,.20);--bloom-2:rgba(255,138,0,.17);--card-bg:rgba(251,251,254,.86);--font-display:"Space Grotesk","Inter",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace}
+
+body{margin:0;background:#fbfbfe}
+a{color:var(--ink)}a:hover{color:var(--brand)}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--ink-muted);display:flex;align-items:center;gap:12px;text-transform:none}
+.eyebrow::before{content:"";width:40px;height:1px;background:var(--line-strong)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none}
+.btn-solid{background:var(--ink);color:var(--surface)}.btn-solid:hover{background:var(--brand);color:var(--surface)}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--ink)}.btn-ghost:hover{border-color:var(--brand);color:var(--ink)}
+.art{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(60% 55% at 55% 40%,var(--bloom-1),transparent 70%),radial-gradient(40% 30% at 45% 85%,var(--bloom-2),transparent 70%),var(--surface-sunken)}
+.art-label{position:absolute;left:16px;bottom:14px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-2);background:var(--card-bg);padding:6px 10px;border-radius:6px}
+.card{background:var(--surface-raised);border:1px solid var(--line);border-radius:16px}
+.themeb{gap:10px}.themeb::before{content:"";width:14px;height:14px;border-radius:50%;box-sizing:border-box;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);flex:none}
+.btn-primary,.btn-solid{background:linear-gradient(135deg,var(--brand),var(--violet));color:var(--on-brand);border-color:transparent}
+.btn-primary:hover,.btn-solid:hover{background:linear-gradient(135deg,var(--brand-hover),var(--violet));color:var(--on-brand)}
+.page{background-image:radial-gradient(60% 420px at 12% 0%,var(--bloom-1),transparent 70%),radial-gradient(50% 380px at 92% 0%,var(--bloom-2),transparent 70%);background-repeat:no-repeat}
+footer{position:relative}footer::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--brand),var(--brand-2),var(--violet))}
+h1,h2,h3{font-family:var(--font-display)}
+</style>
+</helmet>
+<div class="page" style="{{themeVars}} font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background-color: var(--surface); min-height: 100vh">
+
+  <!-- Nav -->
+  <header style="max-width: 1280px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <a href="#top" aria-label="Dimensity Labs, home" style="text-decoration: none; display: flex; align-items: center; gap: 12px; font-size: 20px; letter-spacing: .02em"><span style="display: inline-flex; background: #ffffff; border-radius: 8px; padding: 4px"><img src="/_blob/926d922346a3b052a71523862d935465" alt="" width="32" height="32" style="display: block; width: 32px; height: 32px"></span><span>DIMENSITY <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-muted)">LABS™</span></span></a>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px">
+      <a href="#work" style="text-decoration: none; color: var(--ink-2)">Work</a>
+      <a href="#services" style="text-decoration: none; color: var(--ink-2)">Services</a>
+      <a href="#team" style="text-decoration: none; color: var(--ink-2)">Team</a>
+      <a href="#contact" style="text-decoration: none; color: var(--ink-2)">Contact</a>
+    </nav>
+    <div style="display: flex; gap: 12px; align-items: center">
+      <a class="btn btn-ghost" href="#book" style="min-height: 44px; font-size: 14px">Book a 20-min call</a>
+      <a class="btn btn-solid" href="#contact" style="min-height: 44px; font-size: 14px">Start a project</a>
+    </div>
+  <button type="button" class="btn btn-ghost themeb" onClick="{{ toggleTheme }}" style="min-height: 44px; font-size: 14px">{{ themeLabel }}</button>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" style="max-width: 1280px; margin: 0 auto; padding: 72px 24px 48px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+    <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+      <div class="eyebrow">Digital Product &amp; AI Integration Studio · India, remote-first</div>
+      <h1 style="margin: 0; font-weight: 500; font-size: clamp(44px, 6vw, 84px); line-height: 1.02; letter-spacing: -.025em">Production web, mobile, and AI—<span style="color: var(--faint)">without agency theater.</span></h1>
+      <p style="margin: 0; font-size: 19px; line-height: 1.55; color: var(--ink-muted); max-width: 520px">Founders and engineers ship real products with honest timelines and no middle layers—from industrial AI systems to polished digital products.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <a class="btn btn-solid" href="#contact">Start a project →</a>
+        <a class="btn btn-ghost" href="#work">See shipped work</a>
+      </div>
+      <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-muted)">We reply within 1 business day · Mon–Fri 9am–7pm IST</p>
+    </div>
+    <div class="art" style="flex: 1 1 480px; min-width: 0; height: 560px">
+      <span class="art-label">Existing asset · glowing 3D tree render</span>
+    </div>
+  </section>
+
+  <!-- Stats row: own row so it never collides with buttons on mobile -->
+  <section style="max-width: 1280px; margin: 0 auto; padding: 0 24px 72px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden">
+      <div style="background: var(--surface); padding: 28px"><div style="font-size: 44px; font-weight: 500">10+</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 6px">founding clients</div></div>
+      <div style="background: var(--surface); padding: 28px"><div style="font-size: 44px; font-weight: 500">0</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 6px">account-manager layers</div></div>
+      <div style="background: var(--surface); padding: 28px"><div style="font-size: 44px; font-weight: 500">2–6 mo</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 6px">typical product build</div></div>
+      <div style="background: var(--surface); padding: 28px"><div style="font-size: 44px; font-weight: 500">2025</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 6px">founded, Mumbai</div></div>
+    </div>
+  </section>
+
+  <!-- Client proof strip -->
+  <section aria-label="Clients" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px; justify-content: space-between">
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-muted)">Shipped for</span>
+      <span style="font-size: 18px; color: var(--ink-2)">Hugs &amp; Mugs Café</span>
+      <span style="font-size: 18px; color: var(--ink-2)">Dhimahi Banquet Hall</span>
+      <span style="font-size: 18px; color: var(--faint)">[Client logo — with permission]</span>
+      <span style="font-size: 18px; color: var(--faint)">[Client logo — with permission]</span>
+      <span style="font-size: 18px; color: var(--faint)">[Client logo — with permission]</span>
+    </div>
+  </section>
+
+  <!-- Featured case study -->
+  <section id="work" style="max-width: 1280px; margin: 0 auto; padding: 120px 24px 48px; display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 20px">
+        <div class="eyebrow">Featured work</div>
+        <h2 style="margin: 0; font-weight: 500; font-size: clamp(36px, 4.5vw, 64px); line-height: 1.04; letter-spacing: -.02em">Proof you can<br><span style="color: var(--faint)">click and check.</span></h2>
+      </div>
+      <a href="#work" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink-2)">All 6 projects →</a>
+    </div>
+    <article class="card" style="display: flex; flex-wrap: wrap; overflow: hidden">
+      <div class="art" style="flex: 1 1 560px; min-width: 0; min-height: 420px; border-radius: 0">
+        <span class="art-label">Product screenshot · MEND-X diagnostics console</span>
+      </div>
+      <div style="flex: 1 1 380px; min-width: 0; padding: 40px; display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink-2)">Reference build</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink-2)">Industrial AI &amp; RAG</span>
+        </div>
+        <h3 style="margin: 0; font-size: 32px; font-weight: 500; letter-spacing: -.01em">MEND-X — answers a technician can trust</h3>
+        <p style="margin: 0; color: var(--ink-muted); font-size: 16px; line-height: 1.6">Deterministic RAG that cites the exact OEM manual page behind every fault-triage answer, with lockout/tagout guardrails built in.</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-top: 8px">
+          <div><div style="font-size: 28px">[Metric]</div><div style="color: var(--ink-muted); font-size: 13px">e.g. median answer latency</div></div>
+          <div><div style="font-size: 28px">[Metric]</div><div style="color: var(--ink-muted); font-size: 13px">e.g. answers with citation</div></div>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto">
+          <a class="btn btn-solid" href="#work">Read the case study</a>
+          <a class="btn btn-ghost" href="#work">Live demo ↗</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Capabilities -->
+  <section id="services" style="max-width: 1280px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px">
+    <div class="eyebrow">What we build</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+      <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-muted)">01</span><h3 style="margin: 0; font-size: 22px; font-weight: 500">Web &amp; Mobile</h3><p style="margin: 0; color: var(--ink-muted); line-height: 1.55">Native iOS, Android and web apps—from local hospitality sites to full platforms.</p><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--brand); margin-top: auto">From [YOUR PRICE] · 3–8 wks</span></div>
+      <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-muted)">02</span><h3 style="margin: 0; font-size: 22px; font-weight: 500">AI Integration</h3><p style="margin: 0; color: var(--ink-muted); line-height: 1.55">Production RAG, agents and automation with citations, refusal behaviour and evals.</p><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--brand); margin-top: auto">From [YOUR PRICE] · 2–6 mo</span></div>
+      <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-muted)">03</span><h3 style="margin: 0; font-size: 22px; font-weight: 500">Design &amp; UX</h3><p style="margin: 0; color: var(--ink-muted); line-height: 1.55">Research, prototypes and design systems tied to conversion and clarity.</p><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--brand); margin-top: auto">From [YOUR PRICE] · 2–4 wks</span></div>
+      <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-muted)">04</span><h3 style="margin: 0; font-size: 22px; font-weight: 500">Digital Transformation</h3><p style="margin: 0; color: var(--ink-muted); line-height: 1.55">Modernise legacy workflows with APIs, cloud migration and architecture you own.</p><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--brand); margin-top: auto">Scoped after discovery</span></div>
+    </div>
+  </section>
+
+  <!-- Team: faces on the home page -->
+  <section id="team" style="background: var(--surface-sunken); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; gap: 56px">
+      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+        <div class="eyebrow">The people on your project</div>
+        <h2 style="margin: 0; font-weight: 500; font-size: clamp(36px, 4.5vw, 60px); line-height: 1.04; letter-spacing: -.02em">Built by makers.<br><span style="color: var(--faint)">You'll know their names.</span></h2>
+        <p style="margin: 0; color: var(--ink-muted); font-size: 17px; line-height: 1.6; max-width: 420px">Every project is led by a founder. No account managers—you talk to the people writing your product.</p>
+        <a href="#team" style="font-family: 'JetBrains Mono', monospace; font-size: 13px">Meet the whole team →</a>
+      </div>
+      <div style="flex: 2 1 600px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+        <div class="card" style="overflow: hidden"><div class="art" style="height: 240px; border-radius: 0"><span class="art-label">[Founder photo]</span></div><div style="padding: 20px"><div style="font-size: 18px">Suraj Phirke</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Founder · Product &amp; strategy</div><a href="#team" style="display: inline-block; margin-top: 12px; font-size: 13px; color: var(--ink-2)">LinkedIn ↗</a></div></div>
+        <div class="card" style="overflow: hidden"><div class="art" style="height: 240px; border-radius: 0"><span class="art-label">[Founder photo]</span></div><div style="padding: 20px"><div style="font-size: 18px">James Lewis</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Co-founder &amp; CEO · Clients</div><a href="#team" style="display: inline-block; margin-top: 12px; font-size: 13px; color: var(--ink-2)">LinkedIn ↗</a></div></div>
+        <div class="card" style="overflow: hidden"><div class="art" style="height: 240px; border-radius: 0"><span class="art-label">[Founder photo]</span></div><div style="padding: 20px"><div style="font-size: 18px">Bhavesh Varma</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Co-founder &amp; CTO · Engineering</div><a href="#team" style="display: inline-block; margin-top: 12px; font-size: 13px; color: var(--ink-2)">LinkedIn ↗</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process: one naming everywhere -->
+  <section style="max-width: 1280px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; gap: 40px">
+    <div class="eyebrow">How it works</div>
+    <h2 style="margin: 0; font-weight: 500; font-size: clamp(40px, 5vw, 72px); line-height: 1; letter-spacing: -.025em">Discover. <span style="color: var(--faint)">Design. Deliver.</span></h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+      <div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 32px; color: var(--faint)">01</span><h3 style="margin: 0; font-size: 24px; font-weight: 500">Discover</h3><p style="margin: 0; color: var(--ink-muted); line-height: 1.55">Workshops, user and market research, technical scoping. You leave with a fixed plan and price.</p><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-2)">Week 1–2</span></div>
+      <div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 12px; border-color: var(--brand)"><span style="font-size: 32px; color: var(--brand)">02</span><h3 style="margin: 0; font-size: 24px; font-weight: 500">Design</h3><p style="margin: 0; color: var(--ink-muted); line-height: 1.55">Prototypes and architecture in parallel, with a demo you can click every sprint.</p><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-2)">Sprint demos every 2 weeks</span></div>
+      <div class="card" style="padding: 32px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 32px; color: var(--faint)">03</span><h3 style="margin: 0; font-size: 24px; font-weight: 500">Deliver</h3><p style="margin: 0; color: var(--ink-muted); line-height: 1.55">Testing, launch and handover. The code, IP and infrastructure are yours on final payment.</p><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-2)">Support plans after launch</span></div>
+    </div>
+  </section>
+
+  <!-- Security, honest wording -->
+  <section style="max-width: 1280px; margin: 0 auto; padding: 48px 24px 112px">
+    <div class="card" style="padding: 48px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+        <div class="eyebrow">Security</div>
+        <h2 style="margin: 0; font-weight: 500; font-size: 40px; letter-spacing: -.015em">Your IP stays yours.</h2>
+        <p style="margin: 0; color: var(--ink-muted); line-height: 1.6">NDA before the first call, TLS 1.2+ and MFA everywhere, mandatory code review, and a 48-hour client notice if anything goes wrong. Built to GDPR and CCPA principles.</p>
+        <a href="#security" style="font-family: 'JetBrains Mono', monospace; font-size: 13px">Read our security practices →</a>
+      </div>
+      <div style="flex: 1 1 320px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <div style="border: 1px solid var(--line); border-radius: 12px; padding: 18px"><div style="font-size: 15px">NDA-first</div><div style="color: var(--ink-muted); font-size: 13px; margin-top: 4px">Before discovery</div></div>
+        <div style="border: 1px solid var(--line); border-radius: 12px; padding: 18px"><div style="font-size: 15px">IP transfer</div><div style="color: var(--ink-muted); font-size: 13px; margin-top: 4px">On final payment</div></div>
+        <div style="border: 1px solid var(--line); border-radius: 12px; padding: 18px"><div style="font-size: 15px">No lock-in</div><div style="color: var(--ink-muted); font-size: 13px; margin-top: 4px">Your accounts, your cloud</div></div>
+        <div style="border: 1px solid var(--line); border-radius: 12px; padding: 18px"><div style="font-size: 15px">Disclosure</div><div style="color: var(--ink-muted); font-size: 13px; margin-top: 4px">security@ · 24h ack</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section id="contact" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 96px">
+    <div style="border: 1px solid var(--line-strong); border-radius: 24px; display: flex; flex-wrap: wrap; overflow: hidden">
+      <div style="flex: 1 1 480px; min-width: 0; padding: 56px; display: flex; flex-direction: column; gap: 22px">
+        <h2 style="margin: 0; font-weight: 500; font-size: clamp(36px, 4.5vw, 60px); line-height: 1.04; letter-spacing: -.02em">Ready to ship<br>something real?</h2>
+        <p style="margin: 0; color: var(--ink-muted); font-size: 17px; line-height: 1.6; max-width: 440px">Tell us the product, the constraint and the deadline. Here's what happens next:</p>
+        <ol style="margin: 0; padding-left: 20px; color: var(--ink-2); line-height: 1.9">
+          <li>Reply within 1 business day</li>
+          <li>20-minute fit call with a founder</li>
+          <li>Written proposal within a week</li>
+        </ol>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap">
+          <a id="book" class="btn btn-solid" href="#book">Book a call →</a>
+          <a class="btn btn-ghost" href="#contact">Send a brief instead</a>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: var(--ink-muted)">or business@dimensitylabs.dev · +91 91371 17451</p>
+      </div>
+      <div class="art" style="flex: 1 1 380px; min-width: 0; min-height: 380px; border-radius: 0"><span class="art-label">Existing asset · twin trees bridge render</span></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="border-top: 1px solid var(--line)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 40px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between">
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 12px; font-size: 20px"><span style="display: inline-flex; background: #ffffff; border-radius: 8px; padding: 4px"><img src="/_blob/926d922346a3b052a71523862d935465" alt="" width="32" height="32" style="display: block; width: 32px; height: 32px"></span><span>DIMENSITY <span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-muted)">LABS™</span></span></div>
+        <p style="margin: 0; color: var(--ink-muted); font-size: 14px">Honest. Senior-led. No shortcuts.</p>
+        <p style="margin: 0; color: var(--ink-muted); font-size: 13px; line-height: 1.6">[Registered company name] · [Reg. no.]<br>Mumbai, India</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 56px; font-size: 14px">
+        <div style="display: flex; flex-direction: column; gap: 10px"><span style="color: var(--ink-muted); font-family: 'JetBrains Mono', monospace; font-size: 12px">Services</span><a href="#services" style="text-decoration: none; color: var(--ink-2)">Web &amp; Mobile</a><a href="#services" style="text-decoration: none; color: var(--ink-2)">AI Integration</a><a href="#services" style="text-decoration: none; color: var(--ink-2)">Design &amp; UX</a><a href="#services" style="text-decoration: none; color: var(--ink-2)">Digital Transformation</a></div>
+        <div style="display: flex; flex-direction: column; gap: 10px"><span style="color: var(--ink-muted); font-family: 'JetBrains Mono', monospace; font-size: 12px">Company</span><a href="#team" style="text-decoration: none; color: var(--ink-2)">About</a><a href="#work" style="text-decoration: none; color: var(--ink-2)">Work</a><a href="#top" style="text-decoration: none; color: var(--ink-2)">Careers</a><a href="#top" style="text-decoration: none; color: var(--ink-2)">Blog</a></div>
+        <div style="display: flex; flex-direction: column; gap: 10px"><span style="color: var(--ink-muted); font-family: 'JetBrains Mono', monospace; font-size: 12px">Legal</span><a href="#top" style="text-decoration: none; color: var(--ink-2)">Privacy</a><a href="#top" style="text-decoration: none; color: var(--ink-2)">Terms</a><a href="#security" style="text-decoration: none; color: var(--ink-2)">Security</a><a href="#top" style="text-decoration: none; color: var(--ink-2)">Accessibility</a></div>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let mode = 'system';
+    try {
+      const saved = window.localStorage.getItem('dimensity-appearance');
+      if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved;
+    } catch (err) { /* storage may be blocked */ }
+    try {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const onChange = () => { if (this.state && this.state.mode === 'system') this.forceUpdate(); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+    } catch (err) { /* ignore */ }
+    this.state = { mode };
+  }
+  isDark(mode) {
+    if (mode === 'dark') return true;
+    if (mode === 'light') return false;
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (err) { return false; }
+  }
+  themeVals() {
+    const mode = this.state.mode;
+    const labels = { system: 'System', light: 'Light', dark: 'Dark' };
+    const order = ['system', 'light', 'dark'];
+    return {
+      themeVars: this.isDark(mode) ? '--surface:#0b0711;--surface-raised:#15101f;--surface-sunken:#1d1729;--panel:#15101f;--ink:#f8f2f7;--ink-2:#d8cee0;--ink-muted:#a597b4;--faint:#8d7da1;--line:#2e2442;--line-strong:#8d7da1;--brand:#ff5c8a;--brand-hover:#ff86a8;--brand-2:#ffa23d;--violet:#a78bfa;--on-brand:#07060f;--marigold:#ffd24d;--on-marigold:#06101a;--ok-fg:#4ddbff;--ok-bg:#0d2a33;--warn-fg:#ffd24d;--warn-bg:#3a2c08;--danger-fg:#ff8a8a;--danger-bg:#3a1214;--focus-ring:#ff5c8a;--bloom-1:rgba(255,92,138,.34);--bloom-2:rgba(255,162,61,.28);--card-bg:rgba(11,7,17,.74);color-scheme:dark;' : '',
+      themeLabel: 'Appearance: ' + labels[mode],
+      toggleTheme: () => {
+        const next = order[(order.indexOf(mode) + 1) % 3];
+        try { window.localStorage.setItem('dimensity-appearance', next); } catch (err) { /* ignore */ }
+        this.setState({ mode: next });
+      }
+    };
+  }
+  renderVals() {
+    return { ...this.themeVals() };
+  }
+}
+</script>
+</body>
+</html>

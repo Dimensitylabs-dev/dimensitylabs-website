@@ -1,0 +1,39 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Cover</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+html,body{margin:0;background:var(--surface)}
+svg{display:block;width:960px;height:300px}
+.brand{fill:var(--brand)}
+.gold{fill:var(--marigold)}
+.ink{fill:var(--ink)}
+.ok{fill:var(--ok-fg)}
+.tint{fill:var(--line)}
+.plus{fill:none;stroke:var(--line);stroke-width:1.5}
+.name{font-family:var(--font-display);font-weight:600;font-size:80px;letter-spacing:-0.03em;fill:var(--ink)}
+.tag{font-family:var(--font-body);font-size:14px;fill:var(--ink-muted)}
+</style></head>
+<body>
+<svg viewBox="0 0 960 300" role="img" aria-label="Dimensity: palette blocks over a plus grid">
+<!--
+ blocks: brand 216x252 slab, marigold 192x120, ink 96x108, ok-fg 72x48, line 72x48 (all spacing multiples of 24)
+ arrangement: tall indigo slab with three satellites stacked right, flush on a 24px gap
+ pattern: plus grid at 36px pitch over the slab; precise, technical, 4px-grid system led by mono labels
+ scales: radius-lg 14px on every block; steps space-5 (24) for gaps
+-->
+<defs>
+<pattern id="plus" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="translate(0 24)">
+<path class="plus" d="M18 14v8M14 18h8"/>
+</pattern>
+</defs>
+<rect class="brand" x="504" y="24" width="216" height="252" rx="14"/>
+<rect x="504" y="24" width="216" height="252" rx="14" fill="url(#plus)"/>
+<rect class="gold" x="744" y="24" width="192" height="120" rx="14"/>
+<rect class="ink" x="744" y="168" width="96" height="108" rx="14"/>
+<rect class="ok" x="864" y="168" width="72" height="48" rx="14"/>
+<rect class="tint" x="864" y="228" width="72" height="48" rx="14"/>
+<text class="name" x="40" y="226">Dimensity</text>
+<text class="tag" x="40" y="260">Interfaces that show their working.</text>
+</svg>
+</body></html>

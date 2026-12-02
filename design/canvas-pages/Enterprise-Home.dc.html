@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dimensity Home — Enterprise</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--surface:#fbfbfe;--surface-raised:#ffffff;--surface-sunken:#e7e8f7;--panel:#f2f2fb;--ink:#0b0a1a;--ink-2:#2e2d45;--ink-muted:#56546f;--faint:#66647f;--line:#e2e2f3;--line-strong:#66647f;--brand:#d60058;--brand-hover:#b30049;--brand-2:#ff8a00;--violet:#7c3aed;--on-brand:#ffffff;--marigold:#ffc400;--on-marigold:#10130a;--ok-fg:#0b6178;--ok-bg:#dff3f8;--warn-fg:#8a5a00;--warn-bg:#fff3cd;--danger-fg:#c62828;--danger-bg:#fde8e8;--focus-ring:#d60058;--bloom-1:rgba(214,0,88,.20);--bloom-2:rgba(255,138,0,.17);--card-bg:rgba(251,251,254,.86);--font-display:"Space Grotesk","Inter",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace}
+
+body{margin:0;background:#fbfbfe}
+a{color:var(--ink)}a:hover{color:var(--brand)}
+.mono{font-family:'JetBrains Mono',monospace}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--ink-muted);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:40px;height:1px;background:var(--line-strong)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none}
+.btn-solid{background:var(--ink);color:var(--surface)}.btn-solid:hover{background:var(--brand);color:var(--surface)}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--ink)}.btn-ghost:hover{border-color:var(--brand);color:var(--ink)}
+.art{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(60% 55% at 55% 40%,var(--bloom-1),transparent 70%),radial-gradient(40% 30% at 45% 85%,var(--bloom-2),transparent 70%),var(--surface-sunken)}
+.art-label{position:absolute;left:16px;bottom:14px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-2);background:var(--card-bg);padding:6px 10px;border-radius:6px}
+.card{background:var(--surface-raised);border:1px solid var(--line);border-radius:16px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:11px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink-2)}
+.opt{min-height:44px;padding:0 18px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--line-strong);background:transparent;color:var(--ink-2)}
+.opt:hover{border-color:var(--brand)}
+.opt-on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.opt-on:hover{border-color:var(--ink)}
+.svc{background:var(--surface-raised);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.svc-on{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.row{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
+.themeb{gap:10px}.themeb::before{content:"";width:14px;height:14px;border-radius:50%;box-sizing:border-box;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);flex:none}
+.btn-primary,.btn-solid{background:linear-gradient(135deg,var(--brand),var(--violet));color:var(--on-brand);border-color:transparent}
+.btn-primary:hover,.btn-solid:hover{background:linear-gradient(135deg,var(--brand-hover),var(--violet));color:var(--on-brand)}
+.page{background-image:radial-gradient(60% 420px at 12% 0%,var(--bloom-1),transparent 70%),radial-gradient(50% 380px at 92% 0%,var(--bloom-2),transparent 70%);background-repeat:no-repeat}
+footer{position:relative}footer::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--brand),var(--brand-2),var(--violet))}
+h1,h2,h3{font-family:var(--font-display)}
+</style>
+</helmet>
+<div class="page" style="{{themeVars}} font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background-color: var(--surface); min-height: 100vh">
+
+  <!-- Nav -->
+  <header style="max-width: 1280px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <a href="#top" aria-label="Dimensity Labs, home" style="text-decoration: none; display: flex; align-items: center; gap: 12px; font-size: 20px; letter-spacing: .02em"><span style="display: inline-flex; background: #ffffff; border-radius: 8px; padding: 4px"><img src="/_blob/926d922346a3b052a71523862d935465" alt="" width="32" height="32" style="display: block; width: 32px; height: 32px"></span><span>DIMENSITY <span class="mono" style="font-size: 10px; color: var(--ink-muted)">LABS™</span></span></a>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px">
+      <a href="#solutions" style="text-decoration: none; color: var(--ink-2)">Solutions</a>
+      <a href="#industries" style="text-decoration: none; color: var(--ink-2)">Industries</a>
+      <a href="#work" style="text-decoration: none; color: var(--ink-2)">Work</a>
+      <a href="#trust" style="text-decoration: none; color: var(--ink-2)">Trust centre</a>
+      <a href="#team" style="text-decoration: none; color: var(--ink-2)">Leadership</a>
+    </nav>
+    <div style="display: flex; gap: 12px; align-items: center">
+      <a class="btn btn-ghost" href="#trust" style="min-height: 44px; font-size: 14px">Security overview</a>
+      <a class="btn btn-solid" href="#contact" style="min-height: 44px; font-size: 14px">Request a proposal</a>
+    </div>
+  <button type="button" class="btn btn-ghost themeb" onClick="{{ toggleTheme }}" style="min-height: 44px; font-size: 14px">{{ themeLabel }}</button>
+  </header>
+
+  <!-- Hero: enterprise promise + scoping tool -->
+  <section id="top" style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 40px; display: flex; flex-wrap: wrap; gap: 48px; align-items: stretch">
+    <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 26px; justify-content: center">
+      <div class="eyebrow">Enterprise product &amp; AI engineering</div>
+      <h1 style="margin: 0; font-weight: 500; font-size: clamp(42px, 5.6vw, 80px); line-height: 1.02; letter-spacing: -.03em">Enterprise software, <span style="color: var(--faint)">built by the people who'll be accountable for it.</span></h1>
+      <p style="margin: 0; font-size: 18px; line-height: 1.55; color: var(--ink-muted); max-width: 500px">Production AI, platforms and legacy modernisation, delivered by founders and senior engineers with documented governance, security and handover from day one.</p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap">
+        <a class="btn btn-ghost" href="#work">See production work</a>
+        <a class="btn btn-ghost" href="#engage">How we engage</a>
+      </div>
+      <p class="mono" style="margin: 0; font-size: 12px; color: var(--ink-muted)">Founder reply within 1 business day · India-based, async-first, overlap by agreement</p>
+    </div>
+
+    <!-- Scoping card -->
+    <div style="flex: 1 1 560px; min-width: 0; background: var(--surface-raised); border: 1px solid var(--line); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 26px; position: relative; overflow: hidden">
+      <div style="position: absolute; right: -80px; top: -80px; width: 280px; height: 280px; background: radial-gradient(circle, var(--bloom-1), transparent 70%); pointer-events: none"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; position: relative">
+        <span class="mono" style="font-size: 12px; color: var(--brand)">Scope your engagement · 30 seconds</span>
+        <button type="button" onClick="{{ reset }}" class="mono" style="min-height: 44px; padding: 0 14px; border-radius: 999px; background: transparent; border: 1px solid var(--line-strong); color: var(--ink-muted); font-size: 12px; cursor: pointer">Reset</button>
+      </div>
+      <sc-for list="{{ questions }}" as="q" hint-placeholder-count="3">
+        <fieldset style="margin: 0; padding: 0; border: 0; position: relative">
+          <legend style="padding: 0; margin-bottom: 12px; font-size: 18px">{{ q.label }}</legend>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ q.options }}" as="o" hint-placeholder-count="3">
+              <button type="button" class="{{ o.cls }}" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button>
+            </sc-for>
+          </div>
+        </fieldset>
+      </sc-for>
+      <div aria-live="polite" style="border-top: 1px solid var(--line); padding-top: 22px; display: flex; flex-direction: column; gap: 16px; position: relative">
+        <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px">
+            <div><div class="mono" style="font-size: 11px; color: var(--ink-muted)">Engagement model</div><div style="font-size: 18px; margin-top: 6px; line-height: 1.3">{{ model }}</div></div>
+            <div><div class="mono" style="font-size: 11px; color: var(--ink-muted)">Indicative timeline</div><div style="font-size: 18px; margin-top: 6px; line-height: 1.3">{{ timeline }}</div></div>
+            <div><div class="mono" style="font-size: 11px; color: var(--ink-muted)">Before kickoff</div><div style="font-size: 18px; margin-top: 6px; line-height: 1.3">{{ firstStep }}</div></div>
+          </div>
+          <sc-if value="{{ hasNote }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0; padding: 14px 16px; border: 1px solid var(--brand); border-radius: 12px; color: var(--ink-2); font-size: 14px; line-height: 1.5">{{ note }}</p>
+          </sc-if>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap">
+            <a class="btn btn-solid" href="#contact">Book an architecture call →</a>
+            <a class="btn btn-ghost" href="#contact">Send me this scope</a>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notReady }}" hint-placeholder-val="{{ true }}">
+          <p style="margin: 0; color: var(--ink-muted); font-size: 15px">{{ remaining }}</p>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <!-- Operating facts -->
+  <section style="max-width: 1280px; margin: 0 auto; padding: 24px 24px 72px">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden">
+      <div style="background: var(--surface); padding: 28px"><div style="font-size: 40px; font-weight: 500">0</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 6px">account-manager layers</div></div>
+      <div style="background: var(--surface); padding: 28px"><div style="font-size: 40px; font-weight: 500">2 wks</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 6px">sprint demo cadence</div></div>
+      <div style="background: var(--surface); padding: 28px"><div style="font-size: 40px; font-weight: 500">48 h</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 6px">client notice on any incident</div></div>
+      <div style="background: var(--surface); padding: 28px"><div style="font-size: 40px; font-weight: 500">100%</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 6px">IP &amp; code handed over</div></div>
+    </div>
+  </section>
+
+  <!-- Solutions (lit by scoping answers) -->
+  <section id="solutions" style="max-width: 1280px; margin: 0 auto; padding: 24px 24px 96px; display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
+      <div class="eyebrow">Solutions</div>
+      <span class="mono" style="font-size: 12px; color: var(--brand)" aria-live="polite">{{ svcHint }}</span>
+    </div>
+    <h2 style="margin: 0; font-weight: 500; font-size: clamp(36px, 4.5vw, 64px); line-height: 1.04; letter-spacing: -.02em">Four capabilities. <span style="color: var(--faint)">One accountable team.</span></h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+      <sc-for list="{{ services }}" as="v" hint-placeholder-count="4">
+        <div class="{{ v.cls }}">
+          <span class="mono" style="font-size: 12px; color: var(--ink-muted)">{{ v.n }}</span>
+          <h3 style="margin: 0; font-size: 22px; font-weight: 500">{{ v.title }}</h3>
+          <p style="margin: 0; color: var(--ink-muted); line-height: 1.55">{{ v.body }}</p>
+          <span class="mono" style="font-size: 12px; color: var(--brand); margin-top: auto">{{ v.meta }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- Reference architecture -->
+  <section style="background: var(--surface-sunken); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 56px">
+      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+        <div class="eyebrow">How we build AI</div>
+        <h2 style="margin: 0; font-weight: 500; font-size: clamp(34px, 4vw, 54px); line-height: 1.05; letter-spacing: -.02em">A reference architecture, <span style="color: var(--faint)">not a demo.</span></h2>
+        <p style="margin: 0; color: var(--ink-muted); font-size: 17px; line-height: 1.6; max-width: 440px">Every AI system we ship has the same five layers, so your risk, security and platform teams know exactly what they're approving.</p>
+        <a href="#work" class="mono" style="font-size: 13px">See it in MEND-X →</a>
+      </div>
+      <div style="flex: 1.4 1 560px; min-width: 0; display: flex; flex-direction: column">
+        <div class="row" style="border-top: 0; padding-top: 0"><span class="mono" style="font-size: 12px; color: var(--brand); width: 28px">01</span><div style="flex: 1"><div style="font-size: 18px">Sources &amp; access control</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Your documents and systems, permissioned and auditable.</div></div></div>
+        <div class="row"><span class="mono" style="font-size: 12px; color: var(--brand); width: 28px">02</span><div style="flex: 1"><div style="font-size: 18px">Retrieval &amp; citations</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Every answer traces to the source page it came from.</div></div></div>
+        <div class="row"><span class="mono" style="font-size: 12px; color: var(--brand); width: 28px">03</span><div style="flex: 1"><div style="font-size: 18px">Guardrails &amp; refusal behaviour</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Defined limits, including when the system must say “I don't know”.</div></div></div>
+        <div class="row"><span class="mono" style="font-size: 12px; color: var(--brand); width: 28px">04</span><div style="flex: 1"><div style="font-size: 18px">Evals &amp; regression tests</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Measured quality before and after every release.</div></div></div>
+        <div class="row"><span class="mono" style="font-size: 12px; color: var(--brand); width: 28px">05</span><div style="flex: 1"><div style="font-size: 18px">Observability &amp; handover</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Logs, dashboards and runbooks your team operates after we leave.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section id="industries" style="max-width: 1280px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 40px">
+    <div class="eyebrow">Industries</div>
+    <h2 style="margin: 0; font-weight: 500; font-size: clamp(36px, 4.5vw, 64px); line-height: 1.04; letter-spacing: -.02em">Where our systems <span style="color: var(--faint)">already run.</span></h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+      <a class="card" href="#work" style="text-decoration: none; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 12px; color: var(--ink-muted)">Industrial &amp; manufacturing</span><span style="font-size: 20px">Fault triage and maintenance intelligence</span><span class="mono" style="font-size: 12px; color: var(--brand)">MEND-X →</span></a>
+      <a class="card" href="#work" style="text-decoration: none; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 12px; color: var(--ink-muted)">Supply chain &amp; ESG</span><span style="font-size: 20px">Materials traceability and audit-grade lineage</span><span class="mono" style="font-size: 12px; color: var(--brand)">Aperio →</span></a>
+      <a class="card" href="#work" style="text-decoration: none; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 12px; color: var(--ink-muted)">Procurement &amp; operations</span><span style="font-size: 20px">Multi-agent vendor research and PO workflows</span><span class="mono" style="font-size: 12px; color: var(--brand)">ProcureAI →</span></a>
+      <a class="card" href="#work" style="text-decoration: none; padding: 28px; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 12px; color: var(--ink-muted)">Hospitality</span><span style="font-size: 20px">Booking and ordering platforms in live use</span><span class="mono" style="font-size: 12px; color: var(--brand)">Hugs &amp; Mugs, Dhimahi →</span></a>
+    </div>
+  </section>
+
+  <!-- Featured case study -->
+  <section id="work" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 104px; display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px">
+      <div class="eyebrow">Featured work</div>
+      <a href="#work" class="mono" style="font-size: 13px; color: var(--ink-2)">All 6 projects, labelled live / reference / R&amp;D →</a>
+    </div>
+    <article class="card" style="display: flex; flex-wrap: wrap; overflow: hidden">
+      <div class="art" style="flex: 1 1 560px; min-width: 0; min-height: 440px; border-radius: 0"><span class="art-label">Product screenshot · MEND-X diagnostics console</span></div>
+      <div style="flex: 1 1 380px; min-width: 0; padding: 40px; display: flex; flex-direction: column; gap: 20px">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="tag">Reference build</span><span class="tag">Industrial AI &amp; RAG</span><span class="tag">2026</span></div>
+        <h3 style="margin: 0; font-size: 32px; font-weight: 500; letter-spacing: -.01em">MEND-X — maintenance answers that cite the manual</h3>
+        <p style="margin: 0; color: var(--ink-muted); font-size: 16px; line-height: 1.6">Edge-to-cloud diagnostics with deterministic retrieval over OEM manuals, sub-second fault triage and lockout/tagout guardrails.</p>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-top: 8px">
+          <div><div style="font-size: 26px">[Metric]</div><div style="color: var(--ink-muted); font-size: 12px">latency</div></div>
+          <div><div style="font-size: 26px">[Metric]</div><div style="color: var(--ink-muted); font-size: 12px">cited answers</div></div>
+          <div><div style="font-size: 26px">[Metric]</div><div style="color: var(--ink-muted); font-size: 12px">eval pass rate</div></div>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto">
+          <a class="btn btn-solid" href="#work">Read the case study</a>
+          <a class="btn btn-ghost" href="#work">Architecture note ↗</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Engagement models -->
+  <section id="engage" style="background: var(--surface-sunken); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 104px 24px; display: flex; flex-direction: column; gap: 40px">
+      <div class="eyebrow">How we engage</div>
+      <h2 style="margin: 0; font-weight: 500; font-size: clamp(36px, 4.5vw, 64px); line-height: 1.04; letter-spacing: -.02em">Four ways to start. <span style="color: var(--faint)">Every one has an exit.</span></h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+        <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 12px; color: var(--brand)">01 · Discovery sprint</span><p style="margin: 0; color: var(--ink-2); line-height: 1.55">Workshops, architecture and a fixed plan, scope and price. You can take the plan to any vendor.</p><span class="mono" style="font-size: 12px; color: var(--ink-muted); margin-top: auto">Week 1–2</span></div>
+        <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 12px; color: var(--brand)">02 · Fixed-scope build</span><p style="margin: 0; color: var(--ink-2); line-height: 1.55">Deposit plus milestones, a demo every two weeks, IP transferred on final payment.</p><span class="mono" style="font-size: 12px; color: var(--ink-muted); margin-top: auto">2–6 months</span></div>
+        <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 12px; color: var(--brand)">03 · Embedded pod</span><p style="margin: 0; color: var(--ink-2); line-height: 1.55">A founder-led squad working inside your delivery rhythm for ongoing roadmap work.</p><span class="mono" style="font-size: 12px; color: var(--ink-muted); margin-top: auto">[Confirm terms]</span></div>
+        <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 12px"><span class="mono" style="font-size: 12px; color: var(--brand)">04 · Support &amp; scale</span><p style="margin: 0; color: var(--ink-2); line-height: 1.55">Maintenance and enhancement plans after launch, with runbooks so you're never dependent on us.</p><span class="mono" style="font-size: 12px; color: var(--ink-muted); margin-top: auto">Ongoing</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust centre -->
+  <section id="trust" style="max-width: 1280px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 56px">
+    <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+      <div class="eyebrow">Trust centre</div>
+      <h2 style="margin: 0; font-weight: 500; font-size: clamp(34px, 4vw, 54px); line-height: 1.05; letter-spacing: -.02em">Everything procurement asks for, <span style="color: var(--faint)">before they ask.</span></h2>
+      <p style="margin: 0; color: var(--ink-muted); font-size: 17px; line-height: 1.6; max-width: 440px">We state what we do and what we don't hold. No badges we can't back up.</p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap"><a class="btn btn-solid" href="#contact">Request the security pack</a></div>
+    </div>
+    <div style="flex: 1.4 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+      <div style="border: 1px solid var(--line); border-radius: 12px; padding: 20px"><div style="font-size: 16px">NDA before discovery</div><div style="color: var(--ink-muted); font-size: 13px; margin-top: 6px; line-height: 1.5">Signed before we see your data or roadmap.</div></div>
+      <div style="border: 1px solid var(--line); border-radius: 12px; padding: 20px"><div style="font-size: 16px">IP assignment</div><div style="color: var(--ink-muted); font-size: 13px; margin-top: 6px; line-height: 1.5">Code, IP and infrastructure transfer on final payment.</div></div>
+      <div style="border: 1px solid var(--line); border-radius: 12px; padding: 20px"><div style="font-size: 16px">Engineering controls</div><div style="color: var(--ink-muted); font-size: 13px; margin-top: 6px; line-height: 1.5">TLS 1.2+, MFA, mandatory code review, OWASP practices.</div></div>
+      <div style="border: 1px solid var(--line); border-radius: 12px; padding: 20px"><div style="font-size: 16px">Incident notice</div><div style="color: var(--ink-muted); font-size: 13px; margin-top: 6px; line-height: 1.5">48-hour client notification. 24-hour researcher acknowledgement.</div></div>
+      <div style="border: 1px solid var(--line); border-radius: 12px; padding: 20px"><div style="font-size: 16px">Data protection</div><div style="color: var(--ink-muted); font-size: 13px; margin-top: 6px; line-height: 1.5">GDPR / CCPA-aligned practices. [DPA available on request]</div></div>
+      <div style="border: 1px solid var(--line); border-radius: 12px; padding: 20px"><div style="font-size: 16px">Independent assurance</div><div style="color: var(--ink-muted); font-size: 13px; margin-top: 6px; line-height: 1.5">[Pen-test summary / audit status — state plainly, even if “planned”]</div></div>
+      <div style="border: 1px solid var(--line); border-radius: 12px; padding: 20px"><div style="font-size: 16px">Legal entity</div><div style="color: var(--ink-muted); font-size: 13px; margin-top: 6px; line-height: 1.5">[Registered name · reg. no. · jurisdiction · MSA template]</div></div>
+      <div style="border: 1px solid var(--line); border-radius: 12px; padding: 20px"><div style="font-size: 16px">Accessibility</div><div style="color: var(--ink-muted); font-size: 13px; margin-top: 6px; line-height: 1.5">WCAG 2.1 AA target. [Dated self-assessment]</div></div>
+    </div>
+  </section>
+
+  <!-- Leadership -->
+  <section id="team" style="background: var(--surface-sunken); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 104px 24px; display: flex; flex-wrap: wrap; gap: 56px">
+      <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+        <div class="eyebrow">Leadership</div>
+        <h2 style="margin: 0; font-weight: 500; font-size: clamp(34px, 4vw, 54px); line-height: 1.05; letter-spacing: -.02em">The people who sign off <span style="color: var(--faint)">on your work.</span></h2>
+        <p style="margin: 0; color: var(--ink-muted); font-size: 17px; line-height: 1.6; max-width: 420px">Named, reachable and on every engagement. Reference calls available on request.</p>
+      </div>
+      <div style="flex: 2 1 600px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+        <div class="card" style="overflow: hidden"><div class="art" style="height: 240px; border-radius: 0"><span class="art-label">[Photo]</span></div><div style="padding: 20px"><div style="font-size: 18px">Suraj Phirke</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Founder · Product &amp; strategy</div><a href="#team" style="display: inline-block; margin-top: 12px; font-size: 13px; color: var(--ink-2)">LinkedIn ↗</a></div></div>
+        <div class="card" style="overflow: hidden"><div class="art" style="height: 240px; border-radius: 0"><span class="art-label">[Photo]</span></div><div style="padding: 20px"><div style="font-size: 18px">James Lewis</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Co-founder &amp; CEO · Client partnerships</div><a href="#team" style="display: inline-block; margin-top: 12px; font-size: 13px; color: var(--ink-2)">LinkedIn ↗</a></div></div>
+        <div class="card" style="overflow: hidden"><div class="art" style="height: 240px; border-radius: 0"><span class="art-label">[Photo]</span></div><div style="padding: 20px"><div style="font-size: 18px">Bhavesh Varma</div><div style="color: var(--ink-muted); font-size: 14px; margin-top: 4px">Co-founder &amp; CTO · Architecture</div><a href="#team" style="display: inline-block; margin-top: 12px; font-size: 13px; color: var(--ink-2)">LinkedIn ↗</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing: carries scoping answers -->
+  <section id="contact" style="max-width: 1280px; margin: 0 auto; padding: 104px 24px 96px">
+    <div style="border: 1px solid var(--line-strong); border-radius: 24px; display: flex; flex-wrap: wrap; overflow: hidden">
+      <div style="flex: 1 1 480px; min-width: 0; padding: 56px; display: flex; flex-direction: column; gap: 22px">
+        <h2 style="margin: 0; font-weight: 500; font-size: clamp(36px, 4.5vw, 60px); line-height: 1.04; letter-spacing: -.02em">Start with an <br>architecture call.</h2>
+        <sc-if value="{{ ready }}" hint-placeholder-val="{{ false }}">
+          <p class="mono" style="margin: 0; padding: 12px 14px; border: 1px dashed var(--brand); border-radius: 12px; font-size: 12px; color: var(--ink-2); line-height: 1.6">Your scope: {{ summary }}</p>
+        </sc-if>
+        <ol style="margin: 0; padding-left: 20px; color: var(--ink-2); line-height: 1.9">
+          <li>Founder reply within 1 business day</li>
+          <li>45-minute architecture call, NDA first if you wish</li>
+          <li>Written proposal within a week, valid without us</li>
+        </ol>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap">
+          <a class="btn btn-solid" href="#contact">Book the call →</a>
+          <a class="btn btn-ghost" href="#trust">Request the security pack</a>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: var(--ink-muted)">business@dimensitylabs.dev · +91 91371 17451 · Mon–Fri 9am–7pm IST</p>
+      </div>
+      <div class="art" style="flex: 1 1 380px; min-width: 0; min-height: 380px; border-radius: 0"><span class="art-label">Existing asset · twin trees bridge render</span></div>
+    </div>
+  </section>
+
+  <footer style="border-top: 1px solid var(--line)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 56px 24px 40px; display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between">
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; gap: 12px; font-size: 20px"><span style="display: inline-flex; background: #ffffff; border-radius: 8px; padding: 4px"><img src="/_blob/926d922346a3b052a71523862d935465" alt="" width="32" height="32" style="display: block; width: 32px; height: 32px"></span><span>DIMENSITY <span class="mono" style="font-size: 10px; color: var(--ink-muted)">LABS™</span></span></div>
+        <p style="margin: 0; color: var(--ink-muted); font-size: 14px">Enterprise product &amp; AI engineering.</p>
+        <p style="margin: 0; color: var(--ink-muted); font-size: 13px; line-height: 1.6">[Registered company name] · [Reg. no.]<br>Mumbai, India</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 56px; font-size: 14px">
+        <div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="color: var(--ink-muted); font-size: 12px">Solutions</span><a href="#solutions" style="text-decoration: none; color: var(--ink-2)">AI &amp; Automation</a><a href="#solutions" style="text-decoration: none; color: var(--ink-2)">Platform Engineering</a><a href="#solutions" style="text-decoration: none; color: var(--ink-2)">Legacy Modernisation</a><a href="#solutions" style="text-decoration: none; color: var(--ink-2)">Product Design</a></div>
+        <div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="color: var(--ink-muted); font-size: 12px">Company</span><a href="#team" style="text-decoration: none; color: var(--ink-2)">Leadership</a><a href="#work" style="text-decoration: none; color: var(--ink-2)">Work</a><a href="#top" style="text-decoration: none; color: var(--ink-2)">Careers</a><a href="#top" style="text-decoration: none; color: var(--ink-2)">Engineering notes</a></div>
+        <div style="display: flex; flex-direction: column; gap: 10px"><span class="mono" style="color: var(--ink-muted); font-size: 12px">Trust</span><a href="#trust" style="text-decoration: none; color: var(--ink-2)">Security</a><a href="#trust" style="text-decoration: none; color: var(--ink-2)">Privacy</a><a href="#trust" style="text-decoration: none; color: var(--ink-2)">Terms</a><a href="#trust" style="text-decoration: none; color: var(--ink-2)">Accessibility</a></div>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let mode = 'system';
+    try {
+      const saved = window.localStorage.getItem('dimensity-appearance');
+      if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved;
+    } catch (err) { /* storage may be blocked */ }
+    try {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const onChange = () => { if (this.state && this.state.mode === 'system') this.forceUpdate(); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+    } catch (err) { /* ignore */ }
+    this.state = { mode, need: null, scale: null, constraint: null };
+  }
+  isDark(mode) {
+    if (mode === 'dark') return true;
+    if (mode === 'light') return false;
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (err) { return false; }
+  }
+  themeVals() {
+    const mode = this.state.mode;
+    const labels = { system: 'System', light: 'Light', dark: 'Dark' };
+    const order = ['system', 'light', 'dark'];
+    return {
+      themeVars: this.isDark(mode) ? '--surface:#0b0711;--surface-raised:#15101f;--surface-sunken:#1d1729;--panel:#15101f;--ink:#f8f2f7;--ink-2:#d8cee0;--ink-muted:#a597b4;--faint:#8d7da1;--line:#2e2442;--line-strong:#8d7da1;--brand:#ff5c8a;--brand-hover:#ff86a8;--brand-2:#ffa23d;--violet:#a78bfa;--on-brand:#07060f;--marigold:#ffd24d;--on-marigold:#06101a;--ok-fg:#4ddbff;--ok-bg:#0d2a33;--warn-fg:#ffd24d;--warn-bg:#3a2c08;--danger-fg:#ff8a8a;--danger-bg:#3a1214;--focus-ring:#ff5c8a;--bloom-1:rgba(255,92,138,.34);--bloom-2:rgba(255,162,61,.28);--card-bg:rgba(11,7,17,.74);color-scheme:dark;' : '',
+      themeLabel: 'Appearance: ' + labels[mode],
+      toggleTheme: () => {
+        const next = order[(order.indexOf(mode) + 1) % 3];
+        try { window.localStorage.setItem('dimensity-appearance', next); } catch (err) { /* ignore */ }
+        this.setState({ mode: next });
+      }
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const defs = [
+      { key: 'need', label: 'What do you need?', options: [
+        ['ai', 'AI & automation'], ['plat', 'Platform / product'], ['legacy', 'Legacy modernisation'], ['design', 'Design & UX']] },
+      { key: 'scale', label: 'At what scale?', options: [
+        ['pilot', 'Pilot / proof of concept'], ['dept', 'One department'], ['ent', 'Enterprise-wide']] },
+      { key: 'constraint', label: 'Biggest constraint?', options: [
+        ['reg', 'Regulated data'], ['integ', 'Must fit our stack'], ['green', 'Greenfield']] }
+    ];
+    const labels = {};
+    defs.forEach((d) => d.options.forEach(([id, l]) => { labels[d.key + ':' + id] = l; }));
+    const questions = defs.map((d) => ({
+      label: d.label,
+      options: d.options.map(([id, label]) => {
+        const on = s[d.key] === id;
+        return {
+          label,
+          cls: on ? 'opt opt-on' : 'opt',
+          pressed: on ? 'true' : 'false',
+          pick: () => this.setState({ [d.key]: id })
+        };
+      })
+    }));
+    const answered = ['need', 'scale', 'constraint'].filter((k) => s[k]).length;
+    const ready = answered === 3;
+    const models = { pilot: 'Discovery sprint + pilot build', dept: 'Fixed-scope build, milestone-paid', ent: 'Phased programme, one phase at a time' };
+    const timelines = { pilot: 'Weeks', dept: '2–4 months', ent: '4–6+ months' };
+    const steps = { reg: 'Security review & data-processing terms', integ: 'Integration & architecture audit', green: 'Architecture workshop' };
+    let note = '';
+    if (s.scale === 'ent' && s.constraint === 'reg') {
+      note = 'Regulated, enterprise-wide work: we scope security and compliance requirements in discovery before committing to a timeline or price.';
+    } else if (s.need === 'ai' && s.scale === 'pilot') {
+      note = 'For AI pilots we agree the eval criteria up front, so you know what “working” means before we build.';
+    }
+    const svcDefs = [
+      { id: 'ai', n: '01', title: 'AI & Automation', body: 'Production RAG, agents and workflows with citations, refusal behaviour and evals.', meta: 'Reference architecture · 5 layers' },
+      { id: 'plat', n: '02', title: 'Platform Engineering', body: 'Web, mobile and API platforms built on boring, maintainable architecture.', meta: 'Milestone-based delivery' },
+      { id: 'legacy', n: '03', title: 'Legacy Modernisation', body: 'APIs, cloud migration and incremental replacement of systems that can’t be switched off.', meta: 'Scoped after discovery' },
+      { id: 'design', n: '04', title: 'Product Design & UX', body: 'Research, prototypes and design systems tied to adoption and clarity.', meta: 'Prototype before production code' }
+    ];
+    const services = svcDefs.map((v) => ({
+      n: v.n, title: v.title, body: v.body, meta: v.meta,
+      cls: s.need === v.id ? 'svc svc-on' : 'svc'
+    }));
+    const picked = s.need ? svcDefs.find((v) => v.id === s.need) : null;
+    return {
+      ...this.themeVals(),
+      questions,
+      ready,
+      notReady: !ready,
+      remaining: answered === 0 ? 'Pick one answer per question to see an indicative scope.' : (3 - answered) + ' more to go…',
+      model: models[s.scale] || '',
+      timeline: timelines[s.scale] || '',
+      firstStep: steps[s.constraint] || '',
+      note,
+      hasNote: note !== '',
+      services,
+      svcHint: picked ? 'Matches your scope → ' + picked.title : '',
+      summary: ready ? [labels['need:' + s.need], labels['scale:' + s.scale], labels['constraint:' + s.constraint]].join(' · ') : '',
+      reset: () => this.setState({ need: null, scale: null, constraint: null })
+    };
+  }
+}
+</script>
+</body>
+</html>
