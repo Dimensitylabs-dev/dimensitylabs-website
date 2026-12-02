@@ -11,7 +11,10 @@ The logo is loaded from `../logo/dimensity-mark.png`, so keep the folder layout.
   (header, nav, cards, footer, placeholder pages), `home.css`.
 - `assets/js/`: `loader.js`, `theme.js`, `main.js` (mobile menu), `motion.js` (word reveal,
   counters, magnetic buttons, card tilt, custom cursor), `sculpture.js` (pointer parallax).
-- `services.html`, `work.html`, `about.html`, `contact.html`: placeholders so the nav works.
+- `services.html`: the four services as an animated accordion, the Discover / Design / Deliver
+  timeline with a scroll-driven progress line, the tech stack grid with pointer illumination,
+  and the integrity grid (`assets/css/services.css`, `assets/js/services.js`).
+- `work.html`, `about.html`, `contact.html`: placeholders so the nav works.
   Their content is specified in `BRIEF.md` and is built next.
 
 ## Placeholders to replace
