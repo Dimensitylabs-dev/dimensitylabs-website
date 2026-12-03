@@ -1,0 +1,17 @@
+<!-- @dsCard group="Trust" height=120 subtitle="Word plus shape, never colour alone" -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>StatusPill</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0;padding:var(--space-5);background:var(--surface);color:var(--ink)}.row{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}</style></head>
+<body><div id="root"></div>
+<script>
+var D = window.Dimensity, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(
+  h('div', { className: 'row' },
+    h(D.StatusPill, { status: 'inplace' }),
+    h(D.StatusPill, { status: 'onrequest' }),
+    h(D.StatusPill, { status: 'planned' }),
+    h(D.StatusPill, { status: 'notheld' })
+  )
+);
+</script></body></html>

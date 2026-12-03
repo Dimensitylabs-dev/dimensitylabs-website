@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dimensity Labs | About</title>
+  <meta name="description" content="Founders and engineers build your product directly. India-based, remote-first, with honest timelines and no middle layers.">
+  <link rel="canonical" href="https://www.dimensitylabs.dev/about">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dimensity Labs | About">
+  <meta property="og:description" content="Production web, mobile, and AI, without agency theater.">
+  <meta property="og:image" content="/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    /* Runs before first paint: theme, JS flag, and first-visit loader. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('dimensity-appearance');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved;
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!sessionStorage.getItem('dimensity-loaded') && !reduced) root.classList.add('has-loader');
+      } catch (e) { /* storage may be blocked */ }
+      root.setAttribute('data-theme', mode);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/about.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-mark">
+      <img src="../logo/dimensity-mark.png" alt="" width="76" height="76">
+      <span class="loader-line"></span>
+    </div>
+  </div>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Dimensity Labs, home">
+        <span class="logo-tile"><img src="../logo/dimensity-mark.png" alt="" width="28" height="28"></span>
+        <span class="wordmark">DIMENSITY<span>LABS</span></span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a class="nav-cta" href="contact.html">Contact</a>
+        <a class="nav-cta nav-cta-solid" href="contact.html">Start a Project</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-outline" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-solid" href="contact.html" data-magnetic>Start a Project</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Appearance: System">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+                aria-controls="site-nav" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap page-head" aria-labelledby="page-title">
+      <p class="kicker mono">About</p>
+      <h1 id="page-title" data-split><span class="light">Tired of</span> agency theater?</h1>
+      <p data-reveal>
+        We started Dimensity Labs because sales promises kept outrunning engineering. So founders and
+        engineering leads do the work, and you talk to the people building your product.
+      </p>
+    </section>
+
+    <section class="wrap block" aria-labelledby="philosophy-title">
+      <div class="philosophy">
+        <div>
+          <p class="kicker mono">How we work</p>
+          <h2 class="block-title" id="philosophy-title" data-split><span class="light">Founders</span> on the work.</h2>
+        </div>
+        <ul class="rules">
+            <li data-reveal style="--delay: 0.00s">Founders and engineering leads work directly on projects.</li>
+            <li data-reveal style="--delay: 0.08s">No unnecessary account-manager layers.</li>
+            <li data-reveal style="--delay: 0.16s">No outsourcing or junior-only delivery.</li>
+            <li data-reveal style="--delay: 0.24s">Honest timelines and transparent communication.</li>
+            <li data-reveal style="--delay: 0.32s">Production-focused AI and product engineering.</li>
+            <li data-reveal style="--delay: 0.40s">Quality over artificial speed.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap block" aria-labelledby="delivery-title">
+      <div class="delivery">
+        <div>
+          <p class="kicker mono">Delivery model</p>
+          <h2 class="block-title" id="delivery-title" data-split>India-based. <span class="light">Remote-first.</span></h2>
+          <ul class="facts" data-reveal>
+          <li>India-based engineering studio.</li>
+          <li>Remote-first delivery.</li>
+          <li>Direct founder and lead access.</li>
+          <li>Asynchronous written updates.</li>
+          <li>Client timezone overlap by agreement.</li>
+          <li>Product and AI engagements across international markets.</li>
+          </ul>
+        </div>
+        <figure class="globe-fig" id="globe-fig" data-reveal>
+          <svg class="globe" viewBox="0 0 520 520" role="img"
+               aria-label="Illustration: one origin point in India with lines to client time zones. Overlap is agreed with each client.">
+            <defs>
+              <pattern id="globe-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1.1" class="dots"/>
+              </pattern>
+              <radialGradient id="globe-glow" cx="62%" cy="48%" r="55%">
+                <stop offset="0" stop-color="var(--violet)" stop-opacity=".55"/>
+                <stop offset="0.6" stop-color="var(--blue)" stop-opacity=".18"/>
+                <stop offset="1" stop-color="var(--blue)" stop-opacity="0"/>
+              </radialGradient>
+              <clipPath id="globe-clip"><circle cx="260" cy="260" r="220"/></clipPath>
+            </defs>
+            <circle class="sphere" cx="260" cy="260" r="220"/>
+            <g clip-path="url(#globe-clip)">
+              <rect class="glow" x="40" y="40" width="440" height="440"/>
+              <rect x="40" y="40" width="440" height="440" fill="url(#globe-dots)"/>
+              <g class="graticule">
+                <ellipse cx="260" cy="260" rx="70" ry="220"/>
+                <ellipse cx="260" cy="260" rx="140" ry="220"/>
+                <ellipse cx="260" cy="260" rx="200" ry="220"/>
+                <line x1="260" y1="40" x2="260" y2="480"/>
+                <ellipse cx="260" cy="260" rx="220" ry="40"/>
+                <ellipse cx="260" cy="160" rx="198" ry="30"/>
+                <ellipse cx="260" cy="360" rx="198" ry="30"/>
+                <ellipse cx="260" cy="95" rx="150" ry="20"/>
+                <ellipse cx="260" cy="425" rx="150" ry="20"/>
+              </g>
+            </g>
+            <circle cx="260" cy="260" r="220" fill="none" stroke="var(--text)" stroke-opacity=".5"/>
+            <g class="arcs" id="globe-arcs" tabindex="0" aria-label="Connection lines. Overlap by agreement.">
+          <path class="arc" d="M318 246 Q234 150 150 190"/>
+          <path class="arc" d="M318 246 Q259 228 200 330"/>
+          <path class="arc" d="M318 246 Q219 190 120 270"/>
+          <path class="arc" d="M318 246 Q349 130 380 150"/>
+          <path class="arc" d="M318 246 Q359 235 400 340"/>
+          <path class="arc" d="M318 246 Q294 110 270 110"/>
+          <circle class="target" cx="150" cy="190" r="4"/>
+          <circle class="target" cx="200" cy="330" r="4"/>
+          <circle class="target" cx="120" cy="270" r="4"/>
+          <circle class="target" cx="380" cy="150" r="4"/>
+          <circle class="target" cx="400" cy="340" r="4"/>
+          <circle class="target" cx="270" cy="110" r="4"/>
+            </g>
+            <circle class="pulse" cx="318" cy="246" r="7"/>
+            <circle class="pulse pulse-2" cx="318" cy="246" r="7"/>
+            <circle class="origin" cx="318" cy="246" r="6"/>
+            <path d="M324 241 L356 205 H404" fill="none" stroke="var(--text)" stroke-width="1"/>
+            <text class="globe-label" x="408" y="209">India</text>
+          </svg>
+          <div class="globe-tip mono" id="globe-tip" role="status">Overlap by agreement</div>
+          <figcaption class="mono">One studio, many time zones. Hover, tap or focus the lines.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap block" aria-labelledby="team-title">
+      <div class="team-intro">
+        <div>
+          <p class="kicker mono">Team</p>
+          <h2 class="block-title" id="team-title" data-split>Built by makers. <span class="light">For makers.</span></h2>
+        </div>
+        <ul class="rules">
+            <li data-reveal style="--delay: 0.00s">Small engineering-focused team.</li>
+            <li data-reveal style="--delay: 0.08s">Direct involvement of founders and leads.</li>
+            <li data-reveal style="--delay: 0.16s">Product engineering expertise.</li>
+            <li data-reveal style="--delay: 0.24s">Modern technology stack.</li>
+            <li data-reveal style="--delay: 0.32s">AI integration capabilities.</li>
+            <li data-reveal style="--delay: 0.40s">Transparent and iterative development.</li>
+        </ul>
+      </div>
+      <ul class="people" aria-label="Team">
+          <li class="person" data-reveal style="--delay: 0.00s">
+            <div class="person-photo" role="img" aria-label="Photo of Suraj Phirke to be added"><span class="mono">[Team photo]</span></div>
+            <div>
+              <h3>Suraj Phirke</h3>
+              <p class="role mono">Founder</p>
+            </div>
+            <p>Experienced in product strategy, architecture decisions, and what actually matters to users.</p>
+          </li>
+          <li class="person" data-reveal style="--delay: 0.07s">
+            <div class="person-photo" role="img" aria-label="Photo of James Lewis to be added"><span class="mono">[Team photo]</span></div>
+            <div>
+              <h3>James Lewis</h3>
+              <p class="role mono">Co-founder &amp; CEO</p>
+            </div>
+            <p>Drives business growth and client relationships. Ensures every engagement delivers real value and long-term partnership.</p>
+          </li>
+          <li class="person" data-reveal style="--delay: 0.14s">
+            <div class="person-photo" role="img" aria-label="Photo of Bhavesh Varma to be added"><span class="mono">[Team photo]</span></div>
+            <div>
+              <h3>Bhavesh Varma</h3>
+              <p class="role mono">Co-founder &amp; CTO</p>
+            </div>
+            <p>Full-stack engineer. Deep expertise in scalable architecture, database design, and shipping products that don't break.</p>
+          </li>
+          <li class="person" data-reveal style="--delay: 0.21s">
+            <div class="person-photo" role="img" aria-label="Photo of Soham Sawant to be added"><span class="mono">[Team photo]</span></div>
+            <div>
+              <h3>Soham Sawant</h3>
+              <p class="role mono">Developer</p>
+            </div>
+            <p>Works across frontend, backend, and infrastructure, with a no-nonsense approach to code quality and performance.</p>
+          </li>
+          <li class="person" data-reveal style="--delay: 0.28s">
+            <div class="person-photo" role="img" aria-label="Photo of Jhanvi Chitre to be added"><span class="mono">[Team photo]</span></div>
+            <div>
+              <h3>Jhanvi Chitre</h3>
+              <p class="role mono">Project Manager</p>
+            </div>
+            <p>Handles projects and clients, and makes sure everything runs smoothly.</p>
+          </li>
+      </ul>
+    </section>
+
+    <div class="wrap">
+      <section class="cta-block" aria-labelledby="cta-title">
+        <h2 id="cta-title" data-split>Ready to ship something real?</h2>
+        <a class="btn btn-solid" href="contact.html" data-magnetic>Start a Project <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html" aria-label="Dimensity Labs, home">
+            <span class="logo-tile"><img src="../logo/dimensity-mark.png" alt="" width="28" height="28"></span>
+            <span class="wordmark">DIMENSITY<span>LABS</span></span>
+          </a>
+          <p>Digital product and AI integration studio. Founders and engineers ship real products with honest timelines.</p>
+        </div>
+        <nav aria-label="Services">
+          <h2>Services</h2>
+          <ul>
+            <li><a href="services.html">Web &amp; Mobile</a></li>
+            <li><a href="services.html">AI Integration</a></li>
+            <li><a href="services.html">Design &amp; UX</a></li>
+            <li><a href="services.html">Digital Transformation</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="work.html">Work and case studies</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://blog.dimensitylabs.dev">Blog</a></li>
+            <li><a href="https://www.dimensitylabs.dev/careers">Careers</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="https://www.dimensitylabs.dev/privacy">Privacy policy</a></li>
+            <li><a href="https://www.dimensitylabs.dev/terms">Terms</a></li>
+            <li><a href="https://www.dimensitylabs.dev/security">Security</a></li>
+            <li><a href="https://www.dimensitylabs.dev/accessibility">Accessibility</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Social">
+          <h2>Social</h2>
+          <ul>
+            <li><a href="#" data-todo="add URL">Twitter</a></li>
+            <li><a href="#" data-todo="add URL">GitHub</a></li>
+            <li><a href="#" data-todo="add URL">LinkedIn</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom mono">
+        <span>© 2026 Dimensity Labs. All rights reserved.</span>
+        <span>Mumbai, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/loader.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/about.js" defer></script>
+</body>
+</html>

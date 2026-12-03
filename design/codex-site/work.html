@@ -1,0 +1,255 @@
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Selected work | Dimensity
+    </title>
+    <meta name="description" content="Case studies and reference builds, clearly labelled by project status.">
+    <script>
+      (function(){try{var m=localStorage.getItem('dimensity-appearance');if(['light','dark','system'].indexOf(m)<0)m='system';document.documentElement.dataset.theme=m;}catch(e){document.documentElement.dataset.theme='system';}})();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer>
+    </script>
+  </head>
+  <body data-page="work">
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <div class="header-inner wrap">
+        <a class="wordmark" href="index.html">
+          <span class="logo-tile">
+            <img src="../logo/dimensity-mark.png" alt="" width="32" height="32">
+          </span>
+          <span>
+            Dimensity
+          </span>
+        </a>
+        <button class="menu-button button secondary" type="button" aria-expanded="false" aria-controls="main-nav">
+          Menu
+        </button>
+        <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+          <a href="solutions.html">
+            Solutions
+          </a>
+          <a href="work.html" aria-current="page">
+            Work
+          </a>
+          <a href="demo.html">
+            Demo
+          </a>
+          <a href="trust.html">
+            Trust
+          </a>
+          <a href="pricing.html">
+            Pricing
+          </a>
+          <a href="company.html">
+            Company
+          </a>
+        </nav>
+        <div class="header-actions">
+          <button class="button secondary theme-button" id="theme-toggle" type="button">
+            Appearance: System
+          </button>
+          <a class="button primary header-cta" href="contact.html">
+            Book an architecture call
+          </a>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="page-main wrap">
+      <section class="hero">
+        <p class="eyebrow">
+          Work
+        </p>
+        <h1>
+          Examples with their status attached.
+        </h1>
+        <p class="lead">
+          See selected client work, reference builds and internal research. Metrics remain placeholders until verified.
+        </p>
+      </section>
+      <section class="section">
+        <article class="feature-card">
+          <div>
+            <p class="eyebrow">
+              Featured · Reference build
+            </p>
+            <h2>
+              MEND-X: maintenance answers with citations
+            </h2>
+            <p>
+              Industrial diagnostics with manual retrieval, role-aware access and lockout/tagout guardrails.
+            </p>
+            <div class="metric-grid">
+              <div>
+                <b>
+                  [Metric]
+                </b>
+                <small>
+                  Answer latency · [source, date]
+                </small>
+              </div>
+              <div>
+                <b>
+                  [Metric]
+                </b>
+                <small>
+                  Cited answers · [source, date]
+                </small>
+              </div>
+              <div>
+                <b>
+                  [Metric]
+                </b>
+                <small>
+                  Evaluation pass rate · [source, date]
+                </small>
+              </div>
+            </div>
+          </div>
+          <a class="button secondary" href="demo.html">
+            Explore the live demo
+          </a>
+        </article>
+      </section>
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">
+            Project library
+          </p>
+          <h2>
+            Filter projects by status
+          </h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="button secondary active" data-filter="all" aria-pressed="true">
+            All
+          </button>
+          <button class="button secondary" data-filter="live" aria-pressed="false">
+            Live client
+          </button>
+          <button class="button secondary" data-filter="reference" aria-pressed="false">
+            Reference build
+          </button>
+          <button class="button secondary" data-filter="research" aria-pressed="false">
+            Internal R
+            &amp;
+            D
+          </button>
+        </div>
+        <div class="grid three project-grid">
+          <article class="card project-card" data-status="live">
+            <p class="eyebrow">
+              Live client
+            </p>
+            <h3>
+              Hugs and Mugs Cafe
+            </h3>
+            <p>
+              Cafe operations and customer experience.
+            </p>
+          </article>
+          <article class="card project-card" data-status="live">
+            <p class="eyebrow">
+              Live client
+            </p>
+            <h3>
+              Dhimahi Banquet Hall
+            </h3>
+            <p>
+              Digital workflows for venue operations.
+            </p>
+          </article>
+          <article class="card project-card" data-status="reference">
+            <p class="eyebrow">
+              Reference build
+            </p>
+            <h3>
+              ProcureAI
+            </h3>
+            <p>
+              Procurement support with structured information.
+            </p>
+          </article>
+          <article class="card project-card" data-status="reference">
+            <p class="eyebrow">
+              Reference build
+            </p>
+            <h3>
+              Aperio
+            </h3>
+            <p>
+              Product experience and workflow concept.
+            </p>
+          </article>
+          <article class="card project-card" data-status="research">
+            <p class="eyebrow">
+              Internal R
+              &D;
+            </p>
+            <h3>
+              Chronos Workflow
+            </h3>
+            <p>
+              Workflow orchestration and operational visibility.
+            </p>
+          </article>
+        </div>
+        <p id="filter-result" aria-live="polite">
+          Showing all projects.
+        </p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-line">
+      </div>
+      <div class="footer-inner wrap">
+        <div>
+          <a class="wordmark" href="index.html">
+            <span class="logo-tile">
+              <img src="../logo/dimensity-mark.png" alt="" width="28" height="28">
+            </span>
+            <span>
+              Dimensity
+            </span>
+          </a>
+          <p>
+            Enterprise product and AI engineering.
+            <br>
+            Mumbai, India.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="solutions.html">
+            Solutions
+          </a>
+          <a href="work.html">
+            Work
+          </a>
+          <a href="demo.html">
+            Demo
+          </a>
+          <a href="trust.html">
+            Trust
+          </a>
+          <a href="pricing.html">
+            Pricing
+          </a>
+          <a href="company.html">
+            Company
+          </a>
+          <a href="contact.html">
+            Contact
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

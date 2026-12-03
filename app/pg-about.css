@@ -1,0 +1,367 @@
+/* about page styles, scoped under .dl.pg-about. Generated from design/redesign/assets/css/about.css. */
+
+.dl.pg-about .page-head{
+  padding-block: clamp(56px, 9vw, 120px) 56px;
+}
+
+.dl.pg-about .page-head h1{
+  max-width: 14ch;
+  font-size: clamp(52px, 9vw, 140px);
+  font-weight: 800;
+  line-height: 0.98;
+}
+
+.dl.pg-about .page-head h1 .light{
+  display: block;
+  font-weight: 300;
+}
+
+.dl.pg-about .page-head p{
+  max-width: 52ch;
+  margin-top: 32px;
+  color: var(--dl-muted);
+  font-size: 19px;
+}
+
+.dl.pg-about .block{
+  padding-block: 96px;
+  border-top: 1px solid var(--border);
+}
+
+.dl.pg-about .block-title{
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 800;
+}
+
+.dl.pg-about .block-title .light{
+  font-weight: 300;
+}
+
+.dl.pg-about .philosophy{
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.dl.pg-about .rules{
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+}
+
+.dl.pg-about .rules li{
+  position: relative;
+  padding: 26px 0 26px 64px;
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  counter-increment: rule;
+}
+
+.dl.pg-about .rules li::before{
+  content: counter(rule, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 32px;
+  font-family: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--link);
+}
+
+.dl.pg-about .rules li::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--text);
+  transform-origin: left;
+  transition: transform 1.2s var(--ease) var(--delay, 0s);
+}
+
+.js .dl.pg-about .rules li::after{
+  transform: scaleX(0);
+}
+
+.js .dl.pg-about .rules li.is-in::after{
+  transform: scaleX(1);
+}
+
+.dl.pg-about .rules li:last-child{
+  border-bottom: 1px solid var(--border);
+}
+
+.dl.pg-about .delivery{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.dl.pg-about .facts{
+  display: grid;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dl.pg-about .facts li{
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  font-size: 17px;
+}
+
+.dl.pg-about .facts li::before{
+  content: "→";
+  font-family: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  color: var(--link);
+}
+
+.dl.pg-about .facts li:last-child{
+  border-bottom: 1px solid var(--border);
+}
+
+.dl.pg-about .globe-fig{
+  --gx: 0;
+  --gy: 0;
+  position: relative;
+  margin: 0;
+  display: grid;
+  justify-items: center;
+}
+
+.dl.pg-about .globe{
+  width: min(100%, 520px);
+  height: auto;
+  overflow: visible;
+}
+
+.dl.pg-about .globe .sphere{
+  fill: color-mix(in srgb, var(--glass) 60%, transparent);
+  stroke: var(--glass-edge);
+  stroke-width: 1;
+}
+
+.dl.pg-about .globe .dots{
+  fill: var(--text);
+  opacity: 0.22;
+}
+
+.dl.pg-about .globe .graticule{
+  fill: none;
+  stroke: var(--text);
+  stroke-opacity: 0.22;
+  stroke-width: 0.8;
+  transform: translate(calc(var(--gx) * 6px), calc(var(--gy) * 4px));
+  transition: transform 0.4s var(--ease);
+}
+
+.dl.pg-about .globe .glow{
+  fill: url(#globe-glow);
+  opacity: 0.9;
+}
+
+.dl.pg-about .globe .arc{
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 5 7;
+  animation: arc-flow 3.5s linear infinite;
+}
+
+.dl.pg-about .globe .target{
+  fill: var(--bg);
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+
+.dl.pg-about .globe .origin{
+  fill: var(--text);
+}
+
+.dl.pg-about .globe .pulse{
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 1.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2.6s ease-out infinite;
+}
+
+.dl.pg-about .globe .pulse-2{
+  animation-delay: 1.3s;
+}
+
+.dl.pg-about .globe .arcs{
+  cursor: help;
+  outline-offset: 6px;
+}
+
+.dl.pg-about .globe-label{
+  font-family: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  fill: var(--text);
+}
+
+.dl.pg-about .globe-tip{
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 8%;
+  padding: 8px 12px;
+  background: var(--text);
+  color: var(--bg);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.35s var(--ease);
+}
+
+.dl.pg-about .globe-tip.is-visible{
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.dl.pg-about .globe-fig figcaption{
+  margin-top: 8px;
+  color: var(--dl-muted);
+  text-align: center;
+}
+
+@keyframes arc-flow{
+  to {
+    stroke-dashoffset: -48;
+  }
+
+}
+
+@keyframes pulse{
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(4);
+  }
+
+}
+
+.dl.pg-about .team-intro{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  margin-bottom: 64px;
+}
+
+.dl.pg-about .people{
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dl.pg-about .person{
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.dl.pg-about .person-photo{
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.dl.pg-about .person-photo::before{
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(45% 45% at 35% 30%, var(--violet), transparent 70%),
+    radial-gradient(45% 45% at 70% 75%, var(--blue), transparent 70%);
+  opacity: 0.5;
+  filter: blur(22px);
+  transition: transform 1s var(--ease);
+}
+
+.dl.pg-about .person:hover .person-photo::before{
+  transform: scale(1.18) translate(3%, -3%);
+}
+
+.dl.pg-about .person-photo span{
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  color: var(--dl-muted);
+}
+
+.dl.pg-about .person h3{
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.dl.pg-about .person .role{
+  color: var(--link);
+}
+
+.dl.pg-about .person p{
+  color: var(--dl-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.dl.pg-about .cta-block{
+  display: grid;
+  gap: 28px;
+  justify-items: start;
+  padding-block: 96px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.dl.pg-about .cta-block h2{
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 800;
+}
+
+@media (max-width: 1180px){.dl.pg-about .people{
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+
+}
+
+@media (max-width: 900px){.dl.pg-about .philosophy,.dl.pg-about .delivery,.dl.pg-about .team-intro{
+    grid-template-columns: 1fr;
+  }
+
+.dl.pg-about .block{
+    padding-block: 64px;
+  }
+
+
+}
+
+@media (max-width: 560px){.dl.pg-about .people{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+
+}
+
+

@@ -1,31 +1,191 @@
-import { Navigation } from "@/components/landing/navigation";
-import { HeroSection } from "@/components/landing/hero-section";
-import { FeaturesSection } from "@/components/landing/features-section";
-import { AntiBsSection } from "@/components/landing/anti-bs-section";
-import { HowItWorksSection } from "@/components/landing/how-it-works-section";
-import { InfrastructureSection } from "@/components/landing/infrastructure-section";
+import Image from 'next/image'
+import Link from 'next/link'
+import { Capabilities } from '@/components/home/capabilities'
+import { Sculpture } from '@/components/home/sculpture'
+import { Words, wordCount } from '@/components/home/split-text'
 
-import { IntegrationsSection } from "@/components/landing/integrations-section";
-import { SecuritySection } from "@/components/landing/security-section";
-import { DevelopersSection } from "@/components/landing/developers-section";
-import { CtaSection } from "@/components/landing/cta-section";
-import { FooterSection } from "@/components/landing/footer-section";
+const LINE_1 = 'Production Web, Mobile & AI —'
+const LINE_2 = 'Without Agency Theater.'
 
 export default function Home() {
   return (
-    <main id="main-content" className="relative min-h-screen overflow-x-hidden">
-      <Navigation />
-      <HeroSection />
-      <FeaturesSection />
-      <AntiBsSection />
-      <HowItWorksSection />
-      <InfrastructureSection />
-      <IntegrationsSection />
-      <SecuritySection />
-      <DevelopersSection />
-      {/* Testimonials stay off until named permission exists */}
-      <CtaSection />
-      <FooterSection />
+    <main id="main-content" className="dl">
+      {/* Hero */}
+      <section className="wrap hero" aria-labelledby="hero-title">
+        <div className="scale mono" aria-hidden="true">
+          <span>01</span>
+          <span className="scale-line" />
+          <span className="scale-ticks">
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="scale-line" />
+          <span>04</span>
+        </div>
+
+        <div className="hero-copy">
+          <p className="hero-eyebrow mono">
+            <span>
+              <strong>Step 01</strong> / Digital product studio
+            </span>
+            <span className="signal" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+          </p>
+          <div className="eyebrow-rule" aria-hidden="true" />
+
+          <h1 className="hero-title" id="hero-title" data-split>
+            <span className="light">
+              <Words text={LINE_1} />
+            </span>{' '}
+            <span className="bold">
+              <Words text={LINE_2} start={wordCount(LINE_1)} />
+            </span>
+          </h1>
+
+          <p className="hero-lead" data-reveal style={{ ['--delay' as string]: '0.5s' }}>
+            Founders and engineers ship real products with honest timelines and no middle layers. From industrial
+            AI systems to polished digital products.
+          </p>
+
+          <div className="cta-row" data-reveal style={{ ['--delay' as string]: '0.65s' }}>
+            <Link className="btn btn-solid" href="/contact" data-magnetic>
+              Start a Project <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className="link-underline" href="/projects">
+              View Our Work
+            </Link>
+          </div>
+        </div>
+
+        <Sculpture />
+
+        <ul className="hero-tags mono" aria-hidden="true">
+          <li>Web</li>
+          <li>Mobile</li>
+          <li>AI</li>
+          <li>Product</li>
+        </ul>
+
+        <div className="metrics">
+          <div className="metrics-brand">
+            <span className="logo-tile">
+              <Image src="/dimensity-mark.png" alt="" width={28} height={28} />
+            </span>
+            <span>
+              DIMENSITY
+              <br />
+              LABS™
+            </span>
+          </div>
+          <div className="metric">
+            <strong data-count="10" data-suffix="+">
+              10+
+            </strong>
+            <span>Founding clients</span>
+          </div>
+          <div className="metric">
+            <strong data-count="0">0</strong>
+            <span>Agency layers</span>
+          </div>
+          <div className="metric">
+            <strong data-count="2025" data-from="2000">
+              2025
+            </strong>
+            <span>Founded</span>
+          </div>
+        </div>
+      </section>
+
+      <Capabilities />
+
+      {/* Agency theater */}
+      <div className="wrap">
+        <section className="split" aria-labelledby="theater-title">
+          <div>
+            <p className="kicker mono">Why Dimensity Labs</p>
+            <h2 className="display" id="theater-title" data-split>
+              <span className="light">
+                <Words text="Tired of" />
+              </span>{' '}
+              <Words text="agency theater?" start={2} />
+            </h2>
+          </div>
+          <div data-reveal>
+            <ul className="points">
+              <li data-n="01">Founders and engineering leads work directly on your project.</li>
+              <li data-n="02">No account-manager layers, no outsourcing, no junior-only delivery.</li>
+              <li data-n="03">
+                Honest timelines and transparent communication, with quality over artificial speed.
+              </li>
+            </ul>
+            <Link className="link-underline split-link" href="/about">
+              Read how we work →
+            </Link>
+          </div>
+        </section>
+      </div>
+
+      {/* Featured work */}
+      <section className="wrap section" aria-labelledby="work-title" style={{ paddingTop: 0 }}>
+        <div className="section-head">
+          <div>
+            <p className="kicker mono">Selected work</p>
+            <h2 id="work-title" data-split>
+              <Words text="Built for real." />
+            </h2>
+          </div>
+          <p data-reveal>Live client projects and reference builds, labelled honestly.</p>
+        </div>
+        <div className="work-grid">
+          <Link className="work-card" href="/projects" data-reveal>
+            <div className="work-media">
+              <span className="mono">[Screenshot]</span>
+            </div>
+            <div className="work-meta">
+              <div>
+                <h3>MEND-X</h3>
+                <p>Industrial AI and RAG platform · 2026</p>
+              </div>
+              <span className="tier mono">Reference build</span>
+            </div>
+          </Link>
+          <Link className="work-card" href="/projects" data-reveal style={{ ['--delay' as string]: '0.1s' }}>
+            <div className="work-media">
+              <span className="mono">[Screenshot]</span>
+            </div>
+            <div className="work-meta">
+              <div>
+                <h3>Dhimahi Banquet Hall</h3>
+                <p>Hospitality booking platform · 2025</p>
+              </div>
+              <span className="tier mono">Live client</span>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* Closing CTA */}
+      <div className="wrap">
+        <section className="cta" aria-labelledby="cta-title">
+          <h2 className="display" id="cta-title" data-split>
+            <Words text="Ready to ship something real?" />
+          </h2>
+          <p data-reveal>
+            Tell us the product, the constraint, and the deadline. We&apos;ll give you an honest fit check, and a
+            clear next step if we&apos;re the right studio.
+          </p>
+          <Link className="btn btn-solid" href="/contact" data-magnetic>
+            Start a Project <span aria-hidden="true">↗</span>
+          </Link>
+        </section>
+      </div>
     </main>
-  );
+  )
 }

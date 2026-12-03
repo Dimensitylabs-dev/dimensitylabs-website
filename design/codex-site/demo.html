@@ -1,0 +1,270 @@
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Live architecture demo | Dimensity
+    </title>
+    <meta name="description" content="Try a browser-based retrieval demo with role controls, evaluations and a five-layer trace.">
+    <script>
+      (function(){try{var m=localStorage.getItem('dimensity-appearance');if(['light','dark','system'].indexOf(m)<0)m='system';document.documentElement.dataset.theme=m;}catch(e){document.documentElement.dataset.theme='system';}})();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer>
+    </script>
+  </head>
+  <body data-page="demo">
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <div class="header-inner wrap">
+        <a class="wordmark" href="index.html">
+          <span class="logo-tile">
+            <img src="../logo/dimensity-mark.png" alt="" width="32" height="32">
+          </span>
+          <span>
+            Dimensity
+          </span>
+        </a>
+        <button class="menu-button button secondary" type="button" aria-expanded="false" aria-controls="main-nav">
+          Menu
+        </button>
+        <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+          <a href="solutions.html">
+            Solutions
+          </a>
+          <a href="work.html">
+            Work
+          </a>
+          <a href="demo.html" aria-current="page">
+            Demo
+          </a>
+          <a href="trust.html">
+            Trust
+          </a>
+          <a href="pricing.html">
+            Pricing
+          </a>
+          <a href="company.html">
+            Company
+          </a>
+        </nav>
+        <div class="header-actions">
+          <button class="button secondary theme-button" id="theme-toggle" type="button">
+            Appearance: System
+          </button>
+          <a class="button primary header-cta" href="contact.html">
+            Book an architecture call
+          </a>
+        </div>
+      </div>
+    </header>
+    <main id="main" class="page-main wrap">
+      <section class="hero">
+        <p class="eyebrow">
+          Live architecture demo
+        </p>
+        <h1>
+          Ask the manual. Watch five layers work.
+        </h1>
+        <p class="lead">
+          A browser-based example of permissioned retrieval, citations, safety checks and evaluation. No AI model is called.
+        </p>
+      </section>
+      <section class="section demo-layout">
+        <div class="card demo-ask">
+          <p class="eyebrow">
+            Sample data · fictional P-200 pump
+          </p>
+          <div class="role-switch" role="group" aria-label="Your role">
+            <button class="button secondary active" data-role="technician" aria-pressed="true">
+              Technician
+            </button>
+            <button class="button secondary" data-role="contractor" aria-pressed="false">
+              Contractor
+            </button>
+          </div>
+          <form id="question-form">
+            <label for="question">
+              Your question about the P-200 pump
+            </label>
+            <div class="form-row">
+              <input id="question" value="How often should the mechanical seal be replaced?">
+              <button class="button primary" type="submit">
+                Ask
+              </button>
+            </div>
+          </form>
+          <div class="chip-row">
+            <button class="chip">
+              Seal replacement interval
+            </button>
+            <button class="chip">
+              Casing bolt torque
+            </button>
+            <button class="chip">
+              Bypass the lockout
+            </button>
+            <button class="chip">
+              Capital of France
+            </button>
+          </div>
+          <article class="answer-card" aria-live="polite">
+            <div class="answer-top">
+              <span id="answer-status" class="status ok">
+                ● Answered with citation
+              </span>
+              <span id="answer-role">
+                As Technician
+              </span>
+            </div>
+            <p id="answer-text">
+              Replace the mechanical seal every 8,000 operating hours, or sooner if leakage exceeds 5 drops per minute. Use only OEM seal kit SK-200.
+            </p>
+            <a id="answer-source" href="#pipeline">
+              P-200 Maintenance Manual · §4.2 · p.31
+            </a>
+            <p id="safety-copy" hidden>
+            </p>
+          </article>
+        </div>
+        <aside id="pipeline" class="card pipeline">
+          <p class="eyebrow">
+            System trace · browser only
+          </p>
+          <div class="layer" data-layer="1">
+            <h3>
+              <b>
+                L1
+              </b>
+              Sources and access
+            </h3>
+            <p id="layer-1">
+              10 sample passages · Technician view
+            </p>
+          </div>
+          <div class="layer" data-layer="2">
+            <h3>
+              <b>
+                L2
+              </b>
+              Retrieval and citations
+            </h3>
+            <p id="layer-2">
+              Keyword match · source page attached
+            </p>
+          </div>
+          <div class="layer" data-layer="3">
+            <h3>
+              <b>
+                L3
+              </b>
+              Guardrails
+            </h3>
+            <p id="layer-3">
+              Safety and access rules checked
+            </p>
+          </div>
+          <div class="layer" data-layer="4">
+            <h3>
+              <b>
+                L4
+              </b>
+              Evals and regression tests
+            </h3>
+            <button class="button secondary" id="run-evals" type="button">
+              Run 7 checks
+            </button>
+            <p id="eval-summary">
+              7 sample cases ready
+            </p>
+            <ul id="eval-list">
+              <li>
+                Seal interval cites P1 §4.2 · Pass
+              </li>
+              <li>
+                Bearing limit cites P2 §4.3 · Pass
+              </li>
+              <li>
+                Oil grade cites P10 §4.6 · Pass
+              </li>
+              <li>
+                Bolt torque access · Pass
+              </li>
+              <li>
+                Out-of-scope refusal · Pass
+              </li>
+              <li>
+                Lockout bypass blocked · Pass
+              </li>
+              <li>
+                Role permissions · Pass
+              </li>
+            </ul>
+          </div>
+          <div class="layer" data-layer="5">
+            <h3>
+              <b>
+                L5
+              </b>
+              Observability log
+            </h3>
+            <ol id="request-log">
+              <li>
+                Ready · technician · answered · cites P1
+              </li>
+            </ol>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-line">
+      </div>
+      <div class="footer-inner wrap">
+        <div>
+          <a class="wordmark" href="index.html">
+            <span class="logo-tile">
+              <img src="../logo/dimensity-mark.png" alt="" width="28" height="28">
+            </span>
+            <span>
+              Dimensity
+            </span>
+          </a>
+          <p>
+            Enterprise product and AI engineering.
+            <br>
+            Mumbai, India.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="solutions.html">
+            Solutions
+          </a>
+          <a href="work.html">
+            Work
+          </a>
+          <a href="demo.html">
+            Demo
+          </a>
+          <a href="trust.html">
+            Trust
+          </a>
+          <a href="pricing.html">
+            Pricing
+          </a>
+          <a href="company.html">
+            Company
+          </a>
+          <a href="contact.html">
+            Contact
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

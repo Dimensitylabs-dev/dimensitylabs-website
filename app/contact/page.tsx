@@ -1,23 +1,20 @@
-import type { Metadata } from "next";
-import { Suspense } from "react";
-import { Navigation } from "@/components/landing/navigation";
-import { FooterSection } from "@/components/landing/footer-section";
-import { ContactHero } from "@/components/pages/contact-hero";
-import { ContactForm } from "@/components/pages/contact-form";
-import { ContactInfo } from "@/components/pages/contact-info";
+import type { Metadata } from 'next'
+import { Suspense } from 'react'
+import { ContactForm } from '@/components/contact/contact-form'
+import { CopyButton } from '@/components/contact/copy-button'
+import { Words } from '@/components/home/split-text'
 
 export const metadata: Metadata = {
-  title: "Contact Us: Start a Project or Request a Call",
+  title: 'Contact Us: Start a Project or Request a Call',
   description:
-    "Start a project with Dimensity Labs. Share budget, timeline, and goals for an honest fit check on web, mobile, or AI work.",
-  alternates: { canonical: "/contact" },
+    'Start a project with Dimensity Labs. Share budget, timeline, and goals for an honest fit check on web, mobile, or AI work.',
+  alternates: { canonical: '/contact' },
   openGraph: {
-    title: "Contact Dimensity Labs: Start a Project",
-    description:
-      "Share budget, timeline, and goals. We respond with an honest fit check, no sales theater.",
-    url: "/contact",
+    title: 'Contact Dimensity Labs: Start a Project',
+    description: 'Share budget, timeline, and goals. We respond with an honest fit check, no sales theater.',
+    url: '/contact',
   },
-};
+}
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -52,20 +49,50 @@ const faqJsonLd = {
 
 export default function ContactPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <Navigation />
-      <ContactHero />
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 max-w-6xl mx-auto px-6 lg:px-12 py-24 bg-background">
-        <Suspense fallback={<div className="lg:col-span-2 min-h-[420px]" aria-hidden />}>
-          <ContactForm />
-        </Suspense>
-        <ContactInfo />
+    <main id="main-content" className="dl pg-contact">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <div className="wrap contact">
+        <section aria-labelledby="page-title">
+          <p className="kicker mono">Contact</p>
+          <h1 id="page-title" data-split>
+            <Words text="Ready to ship" />{' '}
+            <span className="light">
+              <Words text="something real?" start={3} />
+            </span>
+          </h1>
+          <p className="contact-lead" data-reveal>
+            Tell us the product, the constraint, and the deadline. We&apos;ll give you an honest fit check, and a clear
+            next step if we&apos;re the right studio.
+          </p>
+
+          <ul className="details" data-reveal>
+            <li className="detail">
+              <span className="label mono">Email</span>
+              <a href="mailto:business@dimensitylabs.dev">business@dimensitylabs.dev</a>
+              <CopyButton text="business@dimensitylabs.dev" label="Copy email address" />
+            </li>
+            <li className="detail">
+              <span className="label mono">Phone</span>
+              <a href="tel:+919137117451">+91 9137117451</a>
+              <CopyButton text="+91 9137117451" label="Copy phone number" />
+            </li>
+            <li className="detail">
+              <span className="label mono">Hours</span>
+              <span className="hours">Mon–Fri 9am–7pm IST · Sat–Sun 10am–4pm IST</span>
+            </li>
+            <li className="detail">
+              <span className="label mono">Studio</span>
+              <span className="hours">India-based, remote-first. Mumbai.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section className="form-card" aria-label="Project enquiry form" data-reveal>
+          <Suspense fallback={<div style={{ minHeight: 420 }} aria-hidden />}>
+            <ContactForm />
+          </Suspense>
+        </section>
       </div>
-      <FooterSection />
-    </>
-  );
+    </main>
+  )
 }

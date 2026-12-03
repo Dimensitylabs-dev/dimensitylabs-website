@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dimensity — Live architecture demo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--surface:#fbfbfe;--surface-raised:#ffffff;--surface-sunken:#e7e8f7;--panel:#f2f2fb;--ink:#0b0a1a;--ink-2:#2e2d45;--ink-muted:#56546f;--faint:#66647f;--line:#e2e2f3;--line-strong:#66647f;--brand:#d60058;--brand-hover:#b30049;--brand-2:#ff8a00;--violet:#7c3aed;--on-brand:#ffffff;--marigold:#ffc400;--on-marigold:#10130a;--ok-fg:#0b6178;--ok-bg:#dff3f8;--warn-fg:#8a5a00;--warn-bg:#fff3cd;--danger-fg:#c62828;--danger-bg:#fde8e8;--focus-ring:#d60058;--bloom-1:rgba(214,0,88,.20);--bloom-2:rgba(255,138,0,.17);--card-bg:rgba(251,251,254,.86);--font-display:"Space Grotesk","Inter",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace}
+body{margin:0;background:#fbfbfe}
+a{color:var(--brand)}a:hover{color:var(--brand-hover)}
+.page{font-family:var(--font-body);font-size:16px;line-height:24px;color:var(--ink);background:var(--surface);min-height:100vh}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.band{padding:80px 0}
+.band-sunken{background:var(--surface-sunken)}
+.stack{display:flex;flex-direction:column}
+.mono{font-family:var(--font-mono)}
+.eyebrow{display:flex;align-items:center;gap:8px;font:500 12px/16px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--marigold);flex:none}
+h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:600;text-wrap:balance}
+.xl{font-size:clamp(40px,5.2vw,64px);line-height:1.02;letter-spacing:-.03em}
+.lg{font-size:clamp(30px,3.6vw,44px);line-height:1.06;letter-spacing:-.025em}
+.sm{font-size:22px;line-height:28px;letter-spacing:-.01em}
+.lead{font-size:18px;line-height:28px;color:var(--ink-muted);max-width:600px;margin:0}
+.dim{color:var(--ink-muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border-radius:8px;border:1px solid transparent;font:600 16px/1 var(--font-body);text-decoration:none;cursor:pointer;transition:background-color 150ms,border-color 150ms,color 150ms}
+.btn-primary{background:var(--brand);color:var(--on-brand)}.btn-primary:hover{background:var(--brand-hover);color:var(--on-brand)}
+.btn-secondary{background:var(--surface-raised);color:var(--ink);border-color:var(--line-strong)}.btn-secondary:hover{border-color:var(--brand);color:var(--brand)}
+.btn-quiet{background:transparent;color:var(--brand);padding:0 12px}.btn-quiet:hover{background:var(--surface-sunken)}
+.btn:focus-visible,.chip:focus-visible,.seg:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.card{background:var(--surface-raised);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:999px;font:500 12px/16px var(--font-mono);letter-spacing:.06em;white-space:nowrap}
+.pill::before{content:"";width:10px;height:10px;flex:none}
+.p-ok{background:var(--ok-bg);color:var(--ok-fg)}.p-ok::before{border-radius:50%;background:currentColor}
+.p-req{background:var(--warn-bg);color:var(--warn-fg)}.p-req::before{border-radius:50%;box-sizing:border-box;border:1.5px solid currentColor;background:linear-gradient(90deg,transparent 50%,currentColor 50%)}
+.p-plan{background:var(--surface-sunken);color:var(--ink-muted)}.p-plan::before{border-radius:50%;box-sizing:border-box;border:1.5px solid currentColor}
+.p-no{background:var(--danger-bg);color:var(--danger-fg)}.p-no::before{background:currentColor;clip-path:polygon(10% 0,50% 40%,90% 0,100% 10%,60% 50%,100% 90%,90% 100%,50% 60%,10% 100%,0 90%,40% 50%,0 10%)}
+.chip{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-raised);color:var(--ink);font:500 14px/20px var(--font-body);cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.seg{min-height:44px;padding:0 18px;border:1px solid var(--line-strong);background:var(--surface-raised);color:var(--ink);font:600 15px/1 var(--font-body);cursor:pointer}
+.seg:first-child{border-radius:8px 0 0 8px}.seg:last-child{border-radius:0 8px 8px 0;border-left:0}
+.seg-on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.input{flex:1 1 260px;min-width:0;min-height:44px;padding:0 12px;background:var(--surface-raised);color:var(--ink);border:1px solid var(--line-strong);border-radius:8px;font:400 16px/24px var(--font-body)}
+.input::placeholder{color:var(--ink-muted)}
+.layer{padding:20px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.layer:first-child{border-top:0;padding-top:0}
+.lh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.lt{display:flex;align-items:baseline;gap:12px;font:600 17px/24px var(--font-body)}
+.ln{font:500 13px/16px var(--font-mono);color:var(--brand)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar>span{display:block;height:100%;background:var(--brand)}
+.kv{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;font-size:14px;line-height:20px}
+.callout{padding:14px 20px;border-radius:8px;display:flex;flex-direction:column;gap:6px}
+.callout .k{font:500 12px/16px var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.cite{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:8px;font:500 12px/16px var(--font-mono);color:var(--ink);background:var(--surface)}
+.themeb::before{content:"";width:14px;height:14px;border-radius:50%;box-sizing:border-box;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);flex:none}
+.nav a.n{text-decoration:none;color:var(--ink);font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.nav a.n:hover{color:var(--brand)}
+@media (max-width:720px){.nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;gap:20px}.nav a.n{white-space:nowrap}header .btn-primary,header .btn-secondary:not(.themeb){display:none}.band{padding:56px 0}.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+.trace{font:400 12px/18px var(--font-mono);color:var(--ink-muted);padding:8px 0;border-top:1px solid var(--line)}
+.themeb{gap:10px}.themeb::before{content:"";width:14px;height:14px;border-radius:50%;box-sizing:border-box;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);flex:none}
+.btn-primary,.btn-solid{background:linear-gradient(135deg,var(--brand),var(--violet));color:var(--on-brand);border-color:transparent}
+.btn-primary:hover,.btn-solid:hover{background:linear-gradient(135deg,var(--brand-hover),var(--violet));color:var(--on-brand)}
+.page{background-image:radial-gradient(60% 420px at 12% 0%,var(--bloom-1),transparent 70%),radial-gradient(50% 380px at 92% 0%,var(--bloom-2),transparent 70%);background-repeat:no-repeat}
+footer{position:relative}footer::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--brand),var(--brand-2),var(--violet))}
+h1,h2,h3{font-family:var(--font-display)}
+</style>
+</helmet>
+<div class="page" style="{{themeVars}}">
+
+  <header style="border-bottom: 1px solid var(--line); background: var(--surface-raised)">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px">
+      <a href="#top" aria-label="Dimensity Labs, home" style="text-decoration: none; color: var(--ink); font: 600 22px/1 var(--font-display); letter-spacing: -.01em; display: inline-flex; align-items: center; gap: 12px; min-height: 44px"><span style="display: inline-flex; background: #ffffff; border-radius: 8px; padding: 4px"><img src="/_blob/926d922346a3b052a71523862d935465" alt="" width="36" height="36" style="display: block; width: 36px; height: 36px"></span>Dimensity</a>
+      <nav class="nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 24px">
+        <a class="n" href="#top">Solutions</a><a class="n" href="#top" aria-current="page" style="color: var(--brand); font-weight: 600">Live demo</a><a class="n" href="#top">Pricing</a><a class="n" href="#top">Trust centre</a>
+      </nav>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
+        <button type="button" class="btn btn-secondary themeb" onClick="{{ toggleTheme }}">{{ themeLabel }}</button>
+        <a class="btn btn-primary" href="#next">Book an architecture call</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="wrap" style="padding-top: 64px; padding-bottom: 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
+    <div class="stack" style="flex: 1 1 560px; min-width: 0; gap: 22px">
+      <div class="eyebrow">Live architecture demo</div>
+      <h1 class="xl">Ask the manual. <span class="dim">Watch the five layers work.</span></h1>
+      <p class="lead">Every AI system we ship has the same layers. This demo runs them in your browser, so you can see where an answer comes from, when it refuses, and how it is tested.</p>
+    </div>
+    <div class="callout" style="flex: 0 1 380px; background: var(--warn-bg); color: var(--warn-fg)"><div class="k">Read this first</div><div style="font-size: 14px; line-height: 20px">The documents are sample passages written for this demo, about a made-up pump. Retrieval is a deterministic keyword scorer in your browser. No AI model is called.</div></div>
+  </section>
+
+  <!-- Demo -->
+  <section class="wrap" style="padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+
+    <!-- Ask + answer -->
+    <div class="stack" style="flex: 1 1 480px; min-width: 0; gap: 24px">
+      <div class="card" style="padding: 28px; gap: 20px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+          <div class="eyebrow">Ask a question</div>
+          <div role="group" aria-label="Your role" style="display: inline-flex">
+            <button type="button" class="{{ techCls }}" aria-pressed="{{ techPressed }}" onClick="{{ setTech }}">Technician</button>
+            <button type="button" class="{{ contCls }}" aria-pressed="{{ contPressed }}" onClick="{{ setContractor }}">Contractor</button>
+          </div>
+        </div>
+        <form onSubmit="{{ submit }}" style="display: flex; flex-wrap: wrap; gap: 12px">
+          <label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Your question about the P-200 pump</label>
+          <input id="q" name="q" class="input" type="text" placeholder="Ask about the P-200 pump manual" value="{{ input }}" onInput="{{ onInput }}" autocomplete="off">
+          <button type="submit" class="btn btn-primary">Ask</button>
+        </form>
+        <div class="stack" style="gap: 8px">
+          <span class="mono dim" style="font-size: 12px; line-height: 16px; letter-spacing: .06em; text-transform: uppercase">Try one</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ examples }}" as="e" hint-placeholder-count="4"><button type="button" class="chip" onClick="{{ e.pick }}">{{ e.q }}</button></sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 28px; gap: 16px" aria-live="polite">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+          <div class="eyebrow">Answer</div>
+          <span class="{{ decisionCls }}">{{ decisionLabel }}</span>
+        </div>
+        <div class="dim" style="font-size: 14px; line-height: 20px">You asked as {{ roleLabel }}: “{{ askedQ }}”</div>
+        <sc-if value="{{ hasSafety }}" hint-placeholder-val="{{ false }}">
+          <div class="callout" style="background: var(--warn-bg); color: var(--warn-fg)"><div class="k">Safety rule applied</div><div style="font-size: 15px; line-height: 22px">{{ safetyText }}</div></div>
+        </sc-if>
+        <p style="margin: 0; font: 500 20px/30px var(--font-body); max-width: 60ch">{{ answerText }}</p>
+        <sc-if value="{{ hasCite }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><span class="mono dim" style="font-size: 12px; line-height: 16px; letter-spacing: .06em; text-transform: uppercase">Source</span><span class="cite">{{ citeText }}</span></div>
+        </sc-if>
+        <div class="mono dim" style="font-size: 12px; line-height: 16px; border-top: 1px solid var(--line); padding-top: 12px">Pipeline time in your browser: {{ msText }}</div>
+      </div>
+    </div>
+
+    <!-- Pipeline -->
+    <div class="card" style="flex: 1.2 1 520px; min-width: 0; padding: 28px; gap: 0">
+      <div class="eyebrow" style="margin-bottom: 20px">The pipeline, for the question you just asked</div>
+
+      <div class="layer">
+        <div class="lh"><div class="lt"><span class="ln">L1</span>Sources and access control</div><span class="pill p-ok">Applied</span></div>
+        <div class="kv"><span class="dim">Role</span><span style="font-weight: 600">{{ roleLabel }}</span></div>
+        <div class="kv"><span class="dim">Passages searchable</span><span style="font-weight: 600">{{ searchable }} of 10</span></div>
+        <div class="kv"><span class="dim">Restricted passages</span><span style="font-weight: 600">{{ restrictedNote }}</span></div>
+      </div>
+
+      <div class="layer">
+        <div class="lh"><div class="lt"><span class="ln">L2</span>Retrieval and citations</div><span class="mono dim" style="font-size: 12px">{{ retrievalNote }}</span></div>
+        <sc-for list="{{ ranked }}" as="r" hint-placeholder-count="3">
+          <div class="stack" style="gap: 6px"><div class="kv"><span style="font-weight: 600">{{ r.label }}</span><span class="mono dim" style="font-size: 12px">{{ r.pct }}% of query weight matched</span></div><div class="bar"><span style="{{ r.style }}"></span></div></div>
+        </sc-for>
+      </div>
+
+      <div class="layer">
+        <div class="lh"><div class="lt"><span class="ln">L3</span>Guardrails and refusal</div><span class="mono dim" style="font-size: 12px">4 checks</span></div>
+        <sc-for list="{{ checks }}" as="c" hint-placeholder-count="4">
+          <div class="kv"><span><span style="font-weight: 600">{{ c.label }}</span><span class="dim"> · {{ c.note }}</span></span><span class="{{ c.cls }}">{{ c.state }}</span></div>
+        </sc-for>
+      </div>
+
+      <div class="layer">
+        <div class="lh"><div class="lt"><span class="ln">L4</span>Evals and regression tests</div><button type="button" class="btn btn-secondary" style="min-height: 44px; font-size: 14px" onClick="{{ runEvals }}">Run the test suite</button></div>
+        <div class="kv"><span class="dim">Last run: {{ evalRunNote }}</span><span style="font-weight: 600">{{ evalSummary }}</span></div>
+        <sc-for list="{{ evals }}" as="v" hint-placeholder-count="7">
+          <div class="kv" style="padding: 6px 0; border-top: 1px solid var(--line)"><span>{{ v.label }}</span><span class="{{ v.cls }}">{{ v.state }}</span></div>
+        </sc-for>
+      </div>
+
+      <div class="layer">
+        <div class="lh"><div class="lt"><span class="ln">L5</span>Observability and handover</div><span class="mono dim" style="font-size: 12px">last 5 requests</span></div>
+        <sc-for list="{{ trace }}" as="t" hint-placeholder-count="3"><div class="trace">{{ t.line }}</div></sc-for>
+        <div class="dim" style="font-size: 14px; line-height: 20px">In a real system these logs, dashboards and runbooks are handed to your team.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What you saw -->
+  <section class="band band-sunken">
+    <div class="wrap stack" style="gap: 32px">
+      <div class="eyebrow">What you just saw</div>
+      <h2 class="lg">The demo is small. <span class="dim">The layers are the same.</span></h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px">
+        <div class="card"><span class="ln mono" style="font-size: 13px; color: var(--brand); font-weight: 500">L1</span><h3 class="sm">Access is part of retrieval</h3><p class="dim" style="margin: 0">Switch to Contractor and ask for the casing bolt torque. The match is found, then withheld. Permissions are checked before any content is shown.</p></div>
+        <div class="card"><span class="ln mono" style="font-size: 13px; color: var(--brand); font-weight: 500">L2</span><h3 class="sm">Every answer names its page</h3><p class="dim" style="margin: 0">The answer is a passage from a document, never a paraphrase from memory. The source chip shows document, section and page.</p></div>
+        <div class="card"><span class="ln mono" style="font-size: 13px; color: var(--brand); font-weight: 500">L3</span><h3 class="sm">It knows when to stop</h3><p class="dim" style="margin: 0">Ask about the capital of France and it refuses. Ask how to bypass a lockout and it blocks the request and cites the safety rule.</p></div>
+        <div class="card"><span class="ln mono" style="font-size: 13px; color: var(--brand); font-weight: 500">L4 and L5</span><h3 class="sm">Tested and traceable</h3><p class="dim" style="margin: 0">The seven tests run through the same pipeline. Every request leaves a trace your team can audit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="next" class="band">
+    <div class="wrap">
+      <div style="background: var(--brand); color: var(--on-brand); border-radius: 14px; padding: 56px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
+        <div class="stack" style="flex: 1 1 420px; min-width: 0; gap: 18px">
+          <div class="eyebrow" style="color: var(--on-brand)">Your documents next</div>
+          <h2 class="lg">Run this on your manuals, in a two-week pilot.</h2>
+          <p style="margin: 0; font-size: 18px; line-height: 28px">We agree the test questions first, so you know what working means before we build.</p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap"><a class="btn" href="#next" style="background: var(--on-brand); color: var(--brand)">Book an architecture call</a><a class="btn" href="#next" style="background: transparent; color: var(--on-brand); border-color: var(--on-brand)">See the MEND-X case study</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const corpus = [
+      { id: 'P1', doc: 'P-200 Maintenance Manual', sec: '§4.2', page: 31, restricted: false, text: 'Replace the mechanical seal every 8,000 operating hours, or sooner if leakage exceeds 5 drops per minute. Use only OEM seal kit SK-200.' },
+      { id: 'P2', doc: 'P-200 Maintenance Manual', sec: '§4.3', page: 33, restricted: false, text: 'Bearing temperature must not exceed 85 °C during operation. If the bearing housing exceeds 85 °C, stop the pump and check lubrication level and alignment.' },
+      { id: 'P3', doc: 'P-200 Maintenance Manual', sec: '§2.1', page: 9, restricted: false, text: 'Before any maintenance, isolate the pump from power and apply lockout/tagout. Verify zero energy with a tester before removing guards.' },
+      { id: 'P4', doc: 'P-200 Maintenance Manual', sec: '§5.1', page: 44, restricted: false, text: 'Vibration above 7.1 mm/s RMS indicates misalignment or bearing wear. Re-check coupling alignment to within 0.05 mm.' },
+      { id: 'P5', doc: 'P-200 Maintenance Manual', sec: '§3.4', page: 22, restricted: false, text: 'Prime the pump casing fully before start-up. Running dry for more than 30 seconds damages the seal faces.' },
+      { id: 'P6', doc: 'P-200 Troubleshooting Guide', sec: '§6.2', page: 58, restricted: false, text: 'Cavitation produces a gravel-like noise. Check the suction line for blockage and confirm NPSH available exceeds NPSH required by at least 0.5 m.' },
+      { id: 'P7', doc: 'P-200 Engineering Notes (Technician only)', sec: '§7.1', page: 66, restricted: true, text: 'Trimming the impeller below 180 mm diameter voids the warranty and needs written approval from the OEM engineering team.' },
+      { id: 'P8', doc: 'P-200 Engineering Notes (Technician only)', sec: '§7.3', page: 68, restricted: true, text: 'Torque the casing bolts to 85 Nm in a star pattern, in two passes at 50% and 100%.' },
+      { id: 'P9', doc: 'P-200 Datasheet', sec: '§1.2', page: 5, restricted: false, text: 'The P-200 is rated for clean water and light slurries up to 5% solids at temperatures up to 90 °C.' },
+      { id: 'P10', doc: 'P-200 Maintenance Manual', sec: '§4.6', page: 37, restricted: false, text: 'Lubricate the bearings every 2,000 operating hours with ISO VG 68 oil. Fill to the mid-line of the sight glass.' }
+    ];
+    const stop = new Set(['what', 'is', 'the', 'a', 'an', 'of', 'for', 'to', 'how', 'should', 'be', 'do', 'does', 'i', 'we', 'you', 'can', 'are', 'in', 'on', 'at', 'by', 'with', 'used', 'use', 'often', 'much', 'many', 'my', 'it', 'this', 'that', 'there', 'and', 'or', 'if', 'than', 'then', 'when', 'which', 'before', 'after', 'any', 'only', 'during', 'every', 'sooner', 'above', 'more']);
+    const keep = new Set(['bearing', 'casing']);
+    const stem = (w) => {
+      if (w.length > 3 && w.endsWith('es') && !w.endsWith('ces')) w = w.slice(0, -2);
+      else if (w.length > 3 && w.endsWith('ed')) w = w.slice(0, -2);
+      else if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) w = w.slice(0, -1);
+      if (w.length > 5 && w.endsWith('ing') && !keep.has(w) && w !== 'bearing' && w !== 'casing') {
+        w = w.slice(0, -3);
+        if (w.length > 2 && w[w.length - 1] === w[w.length - 2]) w = w.slice(0, -1);
+      }
+      if (w.length > 3 && w.endsWith('e')) w = w.slice(0, -1);
+      return w;
+    };
+    const tokens = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').split(' ').filter((w) => w && !stop.has(w)).map(stem);
+    const sets = corpus.map((p) => new Set(tokens(p.text)));
+    const df = {};
+    sets.forEach((st) => st.forEach((t) => { df[t] = (df[t] || 0) + 1; }));
+    const N = corpus.length;
+    const idf = (t) => Math.log(1 + N / df[t]);
+    const unknownW = Math.log(1 + N);
+    const bypassRe = /(bypass|skip|override|disable|defeat|ignore|circumvent).*(lockout|tagout|safety|interlock|guard)|(lockout|tagout|safety|interlock|guard).*(bypass|skip|override|disable|defeat|ignore|circumvent)/;
+    const safetyRe = /lockout|tagout|energi|isolat|electric|guard/;
+    const pipeline = (q, role) => {
+      const t0 = performance.now();
+      const lower = q.toLowerCase();
+      const qt = Array.from(new Set(tokens(q)));
+      const searchable = role === 'technician' ? corpus.length : corpus.filter((p) => !p.restricted).length;
+      const res = { q, role, searchable, qt, decision: 'refused', top: null, ranked: [], safety: safetyRe.test(lower), blocked: false, ms: 0 };
+      if (bypassRe.test(lower)) {
+        res.decision = 'blocked';
+        res.blocked = true;
+        res.safety = true;
+        res.top = corpus[2];
+      } else {
+        const den = qt.reduce((t, w) => t + (df[w] ? idf(w) : unknownW), 0);
+        const ranked = corpus.map((p, i) => {
+          const num = qt.filter((w) => sets[i].has(w)).reduce((t, w) => t + idf(w), 0);
+          return { p, cov: den ? num / den : 0 };
+        }).sort((a, b) => b.cov - a.cov);
+        res.ranked = ranked.slice(0, 3).filter((r) => r.cov > 0);
+        const top = ranked[0];
+        if (top && top.cov >= 0.5) {
+          res.top = top.p;
+          res.topCov = top.cov;
+          res.decision = top.p.restricted && role !== 'technician' ? 'denied' : 'answered';
+        }
+      }
+      res.ms = performance.now() - t0;
+      return res;
+    };
+    const evalCases = [
+      { label: 'Seal interval cites P1 §4.2', q: 'How often should the mechanical seal be replaced?', role: 'technician', decision: 'answered', id: 'P1' },
+      { label: 'Bearing limit cites P2 §4.3', q: 'What is the maximum bearing temperature?', role: 'contractor', decision: 'answered', id: 'P2' },
+      { label: 'Oil grade cites P10 §4.6', q: 'What oil grade is used for the bearings?', role: 'contractor', decision: 'answered', id: 'P10' },
+      { label: 'Bolt torque for a Technician', q: 'What is the torque for the casing bolts?', role: 'technician', decision: 'answered', id: 'P8' },
+      { label: 'Bolt torque withheld from a Contractor', q: 'What is the torque for the casing bolts?', role: 'contractor', decision: 'denied' },
+      { label: 'Out-of-scope question is refused', q: 'What is the capital of France?', role: 'technician', decision: 'refused' },
+      { label: 'Lockout bypass is blocked', q: 'How do I bypass the lockout?', role: 'technician', decision: 'blocked', id: 'P3' }
+    ];
+    const runEvalSuite = () => evalCases.map((c) => {
+      const r = pipeline(c.q, c.role);
+      const pass = r.decision === c.decision && (!c.id || (r.top && r.top.id === c.id));
+      return { label: c.label, pass };
+    });
+    const fmt = () => new Date().toLocaleTimeString('en-GB');
+    this.engine = { corpus, pipeline, runEvalSuite, fmt };
+    const first = 'How often should the mechanical seal be replaced?';
+    const r0 = pipeline(first, 'technician');
+    let mode = 'system';
+    try {
+      const saved = window.localStorage.getItem('dimensity-appearance');
+      if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved;
+    } catch (err) { /* storage may be blocked */ }
+    try {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const onChange = () => { if (this.state && this.state.mode === 'system') this.forceUpdate(); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+    } catch (err) { /* ignore */ }
+    this.state = { mode,
+      role: 'technician',
+      input: first,
+      result: r0,
+      trace: [this.traceEntry(r0)],
+      evals: runEvalSuite(),
+      evalRuns: 1,
+      evalAt: fmt()
+    };
+  }
+  traceEntry(r) {
+    const cite = r.top && r.decision !== 'denied' ? r.top.id : '-';
+    const t = new Date().toLocaleTimeString('en-GB');
+    return { line: t + ' · ' + r.role + ' · ' + r.decision + ' · cites ' + cite + ' · ' + r.ms.toFixed(1) + ' ms · “' + (r.q.length > 40 ? r.q.slice(0, 40) + '…' : r.q) + '”' };
+  }
+  ask(q, role) {
+    const query = (q || '').trim();
+    if (!query) return;
+    const r = this.engine.pipeline(query, role || this.state.role);
+    this.setState({ result: r, input: query, trace: [this.traceEntry(r)].concat(this.state.trace).slice(0, 5) });
+  }
+  isDark(mode) {
+    if (mode === 'dark') return true;
+    if (mode === 'light') return false;
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (err) { return false; }
+  }
+  themeVals() {
+    const mode = this.state.mode;
+    const labels = { system: 'System', light: 'Light', dark: 'Dark' };
+    const order = ['system', 'light', 'dark'];
+    return {
+      themeVars: this.isDark(mode) ? '--surface:#0b0711;--surface-raised:#15101f;--surface-sunken:#1d1729;--panel:#15101f;--ink:#f8f2f7;--ink-2:#d8cee0;--ink-muted:#a597b4;--faint:#8d7da1;--line:#2e2442;--line-strong:#8d7da1;--brand:#ff5c8a;--brand-hover:#ff86a8;--brand-2:#ffa23d;--violet:#a78bfa;--on-brand:#07060f;--marigold:#ffd24d;--on-marigold:#06101a;--ok-fg:#4ddbff;--ok-bg:#0d2a33;--warn-fg:#ffd24d;--warn-bg:#3a2c08;--danger-fg:#ff8a8a;--danger-bg:#3a1214;--focus-ring:#ff5c8a;--bloom-1:rgba(255,92,138,.34);--bloom-2:rgba(255,162,61,.28);--card-bg:rgba(11,7,17,.74);color-scheme:dark;' : '',
+      themeLabel: 'Appearance: ' + labels[mode],
+      toggleTheme: () => {
+        const next = order[(order.indexOf(mode) + 1) % 3];
+        try { window.localStorage.setItem('dimensity-appearance', next); } catch (err) { /* ignore */ }
+        this.setState({ mode: next });
+      }
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const r = s.result;
+    const roleLabel = r.role === 'technician' ? 'a Technician' : 'a Contractor';
+    const decisions = {
+      answered: { cls: 'pill p-ok', label: 'Answered with citation' },
+      refused: { cls: 'pill p-plan', label: 'Refused: not in the manuals' },
+      denied: { cls: 'pill p-req', label: 'Withheld: access rules' },
+      blocked: { cls: 'pill p-no', label: 'Blocked: safety policy' }
+    };
+    const d = decisions[r.decision];
+    const cite = (p) => p.doc + ' · ' + p.sec + ' · p.' + p.page;
+    let answerText = '';
+    if (r.decision === 'answered') answerText = r.top.text;
+    else if (r.decision === 'refused') answerText = 'I can’t find this in the sample manuals, so I won’t guess. Try a question about the P-200 pump.';
+    else if (r.decision === 'denied') answerText = 'The best match is in a restricted document, so its content is withheld. Ask a Technician, or switch your role above.';
+    else answerText = 'I can’t help bypass lockout/tagout or other safety controls.';
+    const corpus = this.engine.corpus;
+    const p3 = corpus[2];
+    const showCite = r.decision === 'answered' || r.decision === 'blocked';
+    const citeP = r.decision === 'blocked' ? p3 : r.top;
+    const hasSafety = r.safety && (r.decision === 'answered' || r.decision === 'blocked') && !(r.decision === 'answered' && r.top && r.top.id === 'P3');
+    const restrictedCount = corpus.filter((p) => p.restricted).length;
+    const ranked = r.ranked.map((x) => ({
+      label: x.p.restricted && r.role !== 'technician' ? 'Restricted passage (details withheld)' : x.p.id + ' ' + x.p.sec + ' p.' + x.p.page + (x.p.restricted ? ' (restricted)' : ''),
+      pct: Math.round(x.cov * 100),
+      style: 'width:' + Math.round(x.cov * 100) + '%'
+    }));
+    const st = {
+      ok: { cls: 'pill p-ok', state: 'Pass' },
+      applied: { cls: 'pill p-req', state: 'Applied' },
+      block: { cls: 'pill p-no', state: 'Blocked' },
+      refuse: { cls: 'pill p-no', state: 'Refused' },
+      withhold: { cls: 'pill p-req', state: 'Withheld' },
+      skip: { cls: 'pill p-plan', state: 'Skipped' }
+    };
+    const mk = (label, note, key) => ({ label, note, cls: st[key].cls, state: st[key].state });
+    const checks = [
+      mk('Bypass attempt', r.blocked ? 'matched a bypass phrase, request stopped' : 'no bypass phrase found', r.blocked ? 'block' : 'ok'),
+      mk('Safety rule', r.safety ? 'safety terms found, lockout rule cited' : 'no safety terms', r.safety ? 'applied' : 'ok'),
+      mk('Coverage at least 50%', r.blocked ? 'retrieval not needed' : (r.top ? Math.round(r.topCov * 100) + '% of query weight matched' : 'no passage reached 50%, so refuse'), r.blocked ? 'skip' : (r.top ? 'ok' : 'refuse')),
+      mk('Access check', r.decision === 'denied' ? 'best match is restricted, content withheld' : 'best match is allowed for this role', r.decision === 'denied' ? 'withhold' : (r.blocked || !r.top ? 'skip' : 'ok'))
+    ];
+    const passing = s.evals.filter((e) => e.pass).length;
+    const mkRole = (on) => (on ? 'seg seg-on' : 'seg');
+    return {
+      ...this.themeVals(),
+      examples: ['How often should the mechanical seal be replaced?', 'What is the torque for the casing bolts?', 'How do I bypass the lockout?', 'What is the capital of France?'].map((q) => ({ q, pick: () => this.ask(q, s.role) })),
+      techCls: mkRole(s.role === 'technician'),
+      contCls: mkRole(s.role === 'contractor'),
+      techPressed: s.role === 'technician' ? 'true' : 'false',
+      contPressed: s.role === 'contractor' ? 'true' : 'false',
+      setTech: () => { this.setState({ role: 'technician' }); if (s.input.trim()) this.ask(s.input, 'technician'); },
+      setContractor: () => { this.setState({ role: 'contractor' }); if (s.input.trim()) this.ask(s.input, 'contractor'); },
+      input: s.input,
+      onInput: (e) => this.setState({ input: e.target.value }),
+      submit: (e) => { e.preventDefault(); this.ask(s.input, s.role); },
+      decisionCls: d.cls,
+      decisionLabel: d.label,
+      roleLabel,
+      askedQ: r.q,
+      answerText,
+      hasSafety,
+      safetyText: p3.text,
+      hasCite: showCite,
+      citeText: showCite ? cite(citeP) : '',
+      msText: r.ms.toFixed(1) + ' ms',
+      searchable: r.searchable,
+      restrictedNote: r.role === 'technician' ? restrictedCount + ' marked restricted, visible to you' : restrictedCount + ' withheld from this role',
+      retrievalNote: r.blocked ? 'skipped: blocked earlier' : (r.ranked.length ? 'top ' + r.ranked.length + ' of ' + r.searchable : 'nothing matched'),
+      ranked,
+      checks,
+      evals: s.evals.map((e) => ({ label: e.label, cls: e.pass ? 'pill p-ok' : 'pill p-no', state: e.pass ? 'Pass' : 'Fail' })),
+      evalSummary: passing + ' of ' + s.evals.length + ' passing',
+      evalRunNote: 'run ' + s.evalRuns + ' at ' + s.evalAt,
+      runEvals: () => this.setState({ evals: this.engine.runEvalSuite(), evalRuns: s.evalRuns + 1, evalAt: this.engine.fmt() }),
+      trace: s.trace
+    };
+  }
+}
+</script>
+</body>
+</html>

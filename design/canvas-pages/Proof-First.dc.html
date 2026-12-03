@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dimensity Home — Proof first</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--surface:#fbfbfe;--surface-raised:#ffffff;--surface-sunken:#e7e8f7;--panel:#f2f2fb;--ink:#0b0a1a;--ink-2:#2e2d45;--ink-muted:#56546f;--faint:#66647f;--line:#e2e2f3;--line-strong:#66647f;--brand:#d60058;--brand-hover:#b30049;--brand-2:#ff8a00;--violet:#7c3aed;--on-brand:#ffffff;--marigold:#ffc400;--on-marigold:#10130a;--ok-fg:#0b6178;--ok-bg:#dff3f8;--warn-fg:#8a5a00;--warn-bg:#fff3cd;--danger-fg:#c62828;--danger-bg:#fde8e8;--focus-ring:#d60058;--bloom-1:rgba(214,0,88,.20);--bloom-2:rgba(255,138,0,.17);--card-bg:rgba(251,251,254,.86);--font-display:"Space Grotesk","Inter",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace}
+
+body{margin:0;background:#fbfbfe}
+a{color:var(--ink)}a:hover{color:var(--brand)}
+.mono{font-family:'JetBrains Mono',monospace}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none}
+.btn-solid{background:var(--ink);color:var(--surface)}.btn-solid:hover{background:var(--brand);color:var(--surface)}
+.btn-ghost{border:1px solid var(--line-strong);color:var(--ink)}.btn-ghost:hover{border-color:var(--brand);color:var(--ink)}
+.art{position:relative;overflow:hidden;background:radial-gradient(60% 55% at 55% 40%,var(--bloom-1),transparent 70%),radial-gradient(40% 30% at 40% 85%,var(--bloom-2),transparent 70%),var(--surface-sunken)}
+.art-label{position:absolute;left:16px;bottom:14px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-2);background:var(--card-bg);padding:6px 10px;border-radius:6px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:11px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:999px;color:var(--ink-2)}
+.tag-live{border-color:var(--brand);color:var(--brand)}
+.tile{background:var(--surface-raised);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.tile:hover{border-color:var(--line-strong);color:var(--ink)}
+.themeb{gap:10px}.themeb::before{content:"";width:14px;height:14px;border-radius:50%;box-sizing:border-box;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);flex:none}
+.btn-primary,.btn-solid{background:linear-gradient(135deg,var(--brand),var(--violet));color:var(--on-brand);border-color:transparent}
+.btn-primary:hover,.btn-solid:hover{background:linear-gradient(135deg,var(--brand-hover),var(--violet));color:var(--on-brand)}
+.page{background-image:radial-gradient(60% 420px at 12% 0%,var(--bloom-1),transparent 70%),radial-gradient(50% 380px at 92% 0%,var(--bloom-2),transparent 70%);background-repeat:no-repeat}
+footer{position:relative}footer::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--brand),var(--brand-2),var(--violet))}
+h1,h2,h3{font-family:var(--font-display)}
+</style>
+</helmet>
+<div class="page" style="{{themeVars}} font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background-color: var(--surface); min-height: 100vh">
+
+  <header style="max-width: 1280px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <a href="#top" aria-label="Dimensity Labs, home" style="text-decoration: none; display: flex; align-items: center; gap: 12px; font-size: 20px; letter-spacing: .02em"><span style="display: inline-flex; background: #ffffff; border-radius: 8px; padding: 4px"><img src="/_blob/926d922346a3b052a71523862d935465" alt="" width="32" height="32" style="display: block; width: 32px; height: 32px"></span><span>DIMENSITY <span class="mono" style="font-size: 10px; color: var(--ink-muted)">LABS™</span></span></a>
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 14px">
+      <a href="#work" style="text-decoration: none; color: var(--ink-2)">Work</a>
+      <a href="#top" style="text-decoration: none; color: var(--ink-2)">Services</a>
+      <a href="#top" style="text-decoration: none; color: var(--ink-2)">Team</a>
+      <a href="#cta" style="text-decoration: none; color: var(--ink-2)">Contact</a>
+    </nav>
+    <a class="btn btn-solid" href="#cta" style="min-height: 44px; font-size: 14px">Start a project</a>
+  <button type="button" class="btn btn-ghost themeb" onClick="{{ toggleTheme }}" style="min-height: 44px; font-size: 14px">{{ themeLabel }}</button>
+  </header>
+
+  <!-- Hero: short line, then straight into the work -->
+  <section id="top" style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: end; justify-content: space-between">
+    <h1 style="margin: 0; flex: 1 1 640px; font-weight: 500; font-size: clamp(44px, 6.5vw, 96px); line-height: .98; letter-spacing: -.03em">Don't take our word for it.<br><span style="color: var(--faint)">Take the work's.</span></h1>
+    <div style="flex: 0 1 360px; display: flex; flex-direction: column; gap: 16px">
+      <p style="margin: 0; color: var(--ink-muted); font-size: 17px; line-height: 1.6">Every project below is labelled honestly: live for a client, a reference build, or our own R&amp;D. Click any of them.</p>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="tag tag-live">● Live client</span><span class="tag">Reference build</span><span class="tag">Internal R&amp;D</span></div>
+    </div>
+  </section>
+
+  <!-- Flagship, full bleed -->
+  <section id="work" style="max-width: 1280px; margin: 0 auto; padding: 16px 24px">
+    <a class="tile" href="#work" style="border-radius: 24px">
+      <div class="art" style="height: 520px"><span class="art-label">Full-width product film · MEND-X console (muted autoplay, poster frame)</span></div>
+      <div style="padding: 32px 36px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+        <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap"><span class="tag">Reference build</span><span class="tag">Industrial AI &amp; RAG · 2026</span></div>
+          <h2 style="margin: 0; font-size: 34px; font-weight: 500; letter-spacing: -.01em">MEND-X — fault triage that cites the manual</h2>
+        </div>
+        <div style="display: flex; gap: 40px; flex-wrap: wrap">
+          <div><div style="font-size: 30px">[Metric]</div><div style="color: var(--ink-muted); font-size: 13px">answer latency</div></div>
+          <div><div style="font-size: 30px">[Metric]</div><div style="color: var(--ink-muted); font-size: 13px">answers cited</div></div>
+          <div><div style="font-size: 30px">[Metric]</div><div style="color: var(--ink-muted); font-size: 13px">manuals indexed</div></div>
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- Project grid with outcome lines -->
+  <section style="max-width: 1280px; margin: 0 auto; padding: 16px 24px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
+    <a class="tile" href="#work">
+      <div class="art" style="height: 260px"><span class="art-label">Site screenshot · Hugs &amp; Mugs</span></div>
+      <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; gap: 8px"><span class="tag tag-live">● Live client</span><span class="tag">Hospitality · 2025</span></div><h3 style="margin: 0; font-size: 22px; font-weight: 500">Hugs &amp; Mugs Café</h3><p style="margin: 0; color: var(--ink-muted); line-height: 1.5">Menu, online ordering and local SEO for an artisan café.</p><p class="mono" style="margin: 0; font-size: 12px; color: var(--brand)">Result: [e.g. +X% online orders in 60 days]</p></div>
+    </a>
+    <a class="tile" href="#work">
+      <div class="art" style="height: 260px"><span class="art-label">Site screenshot · Dhimahi</span></div>
+      <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; gap: 8px"><span class="tag tag-live">● Live client</span><span class="tag">Hospitality · 2025</span></div><h3 style="margin: 0; font-size: 22px; font-weight: 500">Dhimahi Banquet Hall</h3><p style="margin: 0; color: var(--ink-muted); line-height: 1.5">Venue booking engine for weddings and events in Virar West.</p><p class="mono" style="margin: 0; font-size: 12px; color: var(--brand)">Result: [e.g. X tour bookings / month]</p></div>
+    </a>
+    <a class="tile" href="#work">
+      <div class="art" style="height: 260px"><span class="art-label">Product UI · ProcureAI</span></div>
+      <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; gap: 8px"><span class="tag">Internal R&amp;D</span><span class="tag">AI SaaS · 2026</span></div><h3 style="margin: 0; font-size: 22px; font-weight: 500">ProcureAI</h3><p style="margin: 0; color: var(--ink-muted); line-height: 1.5">Multi-agent procurement: vendor research, compliance checks, PO coordination.</p><p class="mono" style="margin: 0; font-size: 12px; color: var(--ink-muted)">What it proves: agent orchestration with audit trail</p></div>
+    </a>
+    <a class="tile" href="#work">
+      <div class="art" style="height: 260px"><span class="art-label">Product UI · Aperio</span></div>
+      <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; gap: 8px"><span class="tag">Reference build</span><span class="tag">Traceability · 2026</span></div><h3 style="margin: 0; font-size: 22px; font-weight: 500">Aperio</h3><p style="margin: 0; color: var(--ink-muted); line-height: 1.5">Recycled-materials traceability for ESG compliance.</p><p class="mono" style="margin: 0; font-size: 12px; color: var(--ink-muted)">What it proves: audit-grade data lineage</p></div>
+    </a>
+    <a class="tile" href="#work">
+      <div class="art" style="height: 260px"><span class="art-label">Product UI · Chronos</span></div>
+      <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; gap: 8px"><span class="tag">Reference build</span><span class="tag">SaaS · 2026</span></div><h3 style="margin: 0; font-size: 22px; font-weight: 500">Chronos Workflow</h3><p style="margin: 0; color: var(--ink-muted); line-height: 1.5">Kanban, real-time chat and docs in one workspace.</p><p class="mono" style="margin: 0; font-size: 12px; color: var(--ink-muted)">What it proves: real-time collaboration at scale</p></div>
+    </a>
+    <a class="tile" href="#work" style="justify-content: center; align-items: center; padding: 40px; text-align: center; gap: 16px; border-style: dashed">
+      <span class="mono" style="font-size: 12px; color: var(--ink-muted)">Your project</span>
+      <h3 style="margin: 0; font-size: 26px; font-weight: 500">Could be the next live one.</h3>
+      <span class="btn btn-solid">Tell us about it →</span>
+    </a>
+  </section>
+
+  <!-- Testimonials -->
+  <section style="background: var(--surface-sunken); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 96px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px">
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: 20px">
+        <blockquote style="margin: 0; font-size: 26px; line-height: 1.35; letter-spacing: -.01em">“[Real quote from the Hugs &amp; Mugs owner—one specific thing that changed.]”</blockquote>
+        <figcaption style="display: flex; align-items: center; gap: 14px"><div class="art" style="width: 48px; height: 48px; border-radius: 999px"></div><div><div>[Name]</div><div style="color: var(--ink-muted); font-size: 14px">Owner, Hugs &amp; Mugs Café</div></div></figcaption>
+      </figure>
+      <figure style="margin: 0; display: flex; flex-direction: column; gap: 20px">
+        <blockquote style="margin: 0; font-size: 26px; line-height: 1.35; letter-spacing: -.01em">“[Real quote from Dhimahi—about timelines being honest.]”</blockquote>
+        <figcaption style="display: flex; align-items: center; gap: 14px"><div class="art" style="width: 48px; height: 48px; border-radius: 999px"></div><div><div>[Name]</div><div style="color: var(--ink-muted); font-size: 14px">Manager, Dhimahi Banquet Hall</div></div></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Who builds it, compact -->
+  <section style="max-width: 1280px; margin: 0 auto; padding: 96px 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+    <h2 style="margin: 0; flex: 1 1 420px; font-weight: 500; font-size: clamp(32px, 4vw, 52px); line-height: 1.05; letter-spacing: -.02em">Built by these five.<br><span style="color: var(--faint)">No one else touches your code.</span></h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px; text-align: center"><div class="art" style="width: 72px; height: 72px; border-radius: 999px"></div><span style="font-size: 13px">Suraj</span><span style="font-size: 12px; color: var(--ink-muted)">Founder</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px; text-align: center"><div class="art" style="width: 72px; height: 72px; border-radius: 999px"></div><span style="font-size: 13px">James</span><span style="font-size: 12px; color: var(--ink-muted)">CEO</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px; text-align: center"><div class="art" style="width: 72px; height: 72px; border-radius: 999px"></div><span style="font-size: 13px">Bhavesh</span><span style="font-size: 12px; color: var(--ink-muted)">CTO</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px; text-align: center"><div class="art" style="width: 72px; height: 72px; border-radius: 999px"></div><span style="font-size: 13px">Soham</span><span style="font-size: 12px; color: var(--ink-muted)">Developer</span></div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px; text-align: center"><div class="art" style="width: 72px; height: 72px; border-radius: 999px"></div><span style="font-size: 13px">Jhanvi</span><span style="font-size: 12px; color: var(--ink-muted)">PM</span></div>
+    </div>
+  </section>
+
+  <section id="cta" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 96px">
+    <div class="art" style="border-radius: 24px; padding: 72px 48px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px">
+      <h2 style="margin: 0; font-weight: 500; font-size: clamp(36px, 5vw, 68px); line-height: 1.02; letter-spacing: -.025em">Want results like these?</h2>
+      <p style="margin: 0; color: var(--ink-2); font-size: 17px">Reply within 1 business day. Proposal within a week.</p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center"><a class="btn btn-solid" href="#cta">Book a call →</a><a class="btn btn-ghost" href="#cta" style="background: var(--card-bg)">Ask for a reference</a></div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4200}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let mode = 'system';
+    try {
+      const saved = window.localStorage.getItem('dimensity-appearance');
+      if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved;
+    } catch (err) { /* storage may be blocked */ }
+    try {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const onChange = () => { if (this.state && this.state.mode === 'system') this.forceUpdate(); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+    } catch (err) { /* ignore */ }
+    this.state = { mode };
+  }
+  isDark(mode) {
+    if (mode === 'dark') return true;
+    if (mode === 'light') return false;
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (err) { return false; }
+  }
+  themeVals() {
+    const mode = this.state.mode;
+    const labels = { system: 'System', light: 'Light', dark: 'Dark' };
+    const order = ['system', 'light', 'dark'];
+    return {
+      themeVars: this.isDark(mode) ? '--surface:#0b0711;--surface-raised:#15101f;--surface-sunken:#1d1729;--panel:#15101f;--ink:#f8f2f7;--ink-2:#d8cee0;--ink-muted:#a597b4;--faint:#8d7da1;--line:#2e2442;--line-strong:#8d7da1;--brand:#ff5c8a;--brand-hover:#ff86a8;--brand-2:#ffa23d;--violet:#a78bfa;--on-brand:#07060f;--marigold:#ffd24d;--on-marigold:#06101a;--ok-fg:#4ddbff;--ok-bg:#0d2a33;--warn-fg:#ffd24d;--warn-bg:#3a2c08;--danger-fg:#ff8a8a;--danger-bg:#3a1214;--focus-ring:#ff5c8a;--bloom-1:rgba(255,92,138,.34);--bloom-2:rgba(255,162,61,.28);--card-bg:rgba(11,7,17,.74);color-scheme:dark;' : '',
+      themeLabel: 'Appearance: ' + labels[mode],
+      toggleTheme: () => {
+        const next = order[(order.indexOf(mode) + 1) % 3];
+        try { window.localStorage.setItem('dimensity-appearance', next); } catch (err) { /* ignore */ }
+        this.setState({ mode: next });
+      }
+    };
+  }
+  renderVals() {
+    return { ...this.themeVals() };
+  }
+}
+</script>
+</body>
+</html>

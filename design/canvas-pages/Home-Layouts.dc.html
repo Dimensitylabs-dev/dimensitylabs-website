@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dimensity — Home layout options</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+:root{--surface:#fbfbfe;--surface-raised:#ffffff;--surface-sunken:#e7e8f7;--panel:#f2f2fb;--ink:#0b0a1a;--ink-2:#2e2d45;--ink-muted:#56546f;--faint:#66647f;--line:#e2e2f3;--line-strong:#66647f;--brand:#d60058;--brand-hover:#b30049;--brand-2:#ff8a00;--violet:#7c3aed;--on-brand:#ffffff;--marigold:#ffc400;--on-marigold:#10130a;--ok-fg:#0b6178;--ok-bg:#dff3f8;--warn-fg:#8a5a00;--warn-bg:#fff3cd;--danger-fg:#c62828;--danger-bg:#fde8e8;--focus-ring:#d60058;--bloom-1:rgba(214,0,88,.20);--bloom-2:rgba(255,138,0,.17);--card-bg:rgba(251,251,254,.86);--font-display:"Space Grotesk","Inter",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace}
+body{margin:0;background:#fbfbfe}
+a{color:var(--brand)}a:hover{color:var(--brand-hover)}
+.page{font-family:var(--font-body);font-size:16px;line-height:24px;color:var(--ink);background:var(--surface);min-height:100vh}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.stack{display:flex;flex-direction:column}
+.mono{font-family:var(--font-mono)}
+.dim{color:var(--ink-muted)}
+.eyebrow{display:flex;align-items:center;gap:8px;font:500 12px/16px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:4px;background:var(--marigold);flex:none}
+h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:600;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border-radius:8px;border:1px solid transparent;font:600 16px/1 var(--font-body);text-decoration:none;cursor:pointer}
+.btn-secondary{background:var(--surface-raised);color:var(--ink);border-color:var(--line-strong)}.btn-secondary:hover{border-color:var(--brand);color:var(--brand)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.themeb{gap:10px}.themeb::before{content:"";width:14px;height:14px;border-radius:50%;box-sizing:border-box;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);flex:none}
+.opt{display:flex;flex-wrap:wrap;gap:32px;padding:40px 0;border-top:1px solid var(--line)}
+.wfw{flex:1.35 1 520px;min-width:0}
+.notes{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.tagline{font:500 12px/16px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.nlabel{font:500 12px/16px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:6px}
+.notes ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:22px}
+.wf{background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.wr{display:flex;gap:8px}
+.wc{display:flex;flex-direction:column;gap:8px}
+.wb{background:var(--surface-sunken);border:1px dashed var(--line-strong);border-radius:6px;padding:6px 8px;font:500 11px/14px var(--font-mono);color:var(--ink-muted);display:flex;align-items:center;justify-content:center;text-align:center;min-height:28px;min-width:0}
+.wb-r{background:var(--surface-raised);border-style:solid;border-color:var(--line-strong)}
+.wb-k{background:var(--brand);border:0;color:var(--on-brand)}
+.wb-l{justify-content:flex-start;text-align:left}
+.f1{flex:1 1 0}.f2{flex:2 1 0}.f3{flex:3 1 0}
+.h30{min-height:30px}.h50{min-height:50px}.h70{min-height:70px}.h90{min-height:90px}.h120{min-height:120px}.h160{min-height:160px}.h200{min-height:200px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:999px;font:500 12px/16px var(--font-mono);letter-spacing:.06em;background:var(--surface-sunken);color:var(--ink-muted)}
+.sum{width:100%;border-collapse:collapse;min-width:720px}
+.sum th,.sum td{padding:12px 14px;text-align:left;border-top:1px solid var(--line);font-size:14px;line-height:20px;vertical-align:top}
+.sum th{font:500 12px/16px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-muted)}
+.page{background-image:radial-gradient(60% 420px at 12% 0%,var(--bloom-1),transparent 70%),radial-gradient(50% 380px at 92% 0%,var(--bloom-2),transparent 70%);background-repeat:no-repeat}
+@media (max-width:720px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
+</style>
+</helmet>
+<div class="page" style="{{themeVars}}">
+
+  <header style="border-bottom: 1px solid var(--line); background: var(--surface-raised)">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px">
+      <a href="#top" aria-label="Dimensity Labs, home" style="text-decoration: none; color: var(--ink); font: 600 22px/1 var(--font-display); display: inline-flex; align-items: center; gap: 12px; min-height: 44px"><span style="display: inline-flex; background: #ffffff; border-radius: 8px; padding: 4px"><img src="/_blob/926d922346a3b052a71523862d935465" alt="" width="36" height="36" style="display: block; width: 36px; height: 36px"></span>Dimensity</a>
+      <button type="button" class="btn btn-secondary themeb" onClick="{{ toggleTheme }}">{{ themeLabel }}</button>
+    </div>
+  </header>
+
+  <section id="top" class="wrap" style="padding-top: 56px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 20px">
+    <div class="eyebrow">Home page · layout options</div>
+    <h1 style="font-size: clamp(38px, 5vw, 60px); line-height: 1.04; letter-spacing: -.03em">Six ways to structure <span class="dim">the enterprise home page.</span></h1>
+    <p class="dim" style="margin: 0; font-size: 18px; line-height: 28px; max-width: 680px">Each wireframe uses the same content and the same Namase theme. Only the structure changes. Pick one, or combine pieces, and I'll build it in full.</p>
+  </section>
+
+  <section class="wrap" style="padding-bottom: 24px">
+    <div style="overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-raised)">
+      <table class="sum">
+        <thead><tr><th>Layout</th><th>Lead with</th><th>Best when buyers are</th><th>Build effort</th></tr></thead>
+        <tbody>
+          <tr><td><strong>0 · Current</strong></td><td>Headline and scoping card</td><td>Mixed, unsure</td><td class="dim">Done</td></tr>
+          <tr><td><strong>1 · Bento command centre</strong></td><td>Proof in a grid of live tiles</td><td>Technical evaluators</td><td class="dim">Medium</td></tr>
+          <tr><td><strong>2 · Chapters with a sticky index</strong></td><td>A story told in order</td><td>Executives reading the whole page</td><td class="dim">Medium</td></tr>
+          <tr><td><strong>3 · Audience hub</strong></td><td>A switch by role</td><td>Several people evaluating at once</td><td class="dim">Higher</td></tr>
+          <tr><td><strong>4 · Demo first</strong></td><td>The live demo itself</td><td>Engineers and architects</td><td class="dim">Medium</td></tr>
+          <tr><td><strong>5 · Buyer journey</strong></td><td>Four stages with a progress rail</td><td>Procurement-led, long cycles</td><td class="dim">Medium</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 0 Current -->
+  <section class="wrap">
+    <div class="opt">
+      <div class="wfw"><div class="wf">
+        <div class="wr"><div class="wb f1">Logo</div><div class="wb f3">Solutions · Industries · Work · Trust · Leadership</div><div class="wb wb-k f1">Request a proposal</div></div>
+        <div class="wr"><div class="wb wb-l h160 f1">Eyebrow<br>Headline<br>Lead paragraph<br>2 buttons</div><div class="wb wb-r h160 f1">Scoping card</div></div>
+        <div class="wr"><div class="wb wb-r h50 f1">Fact</div><div class="wb wb-r h50 f1">Fact</div><div class="wb wb-r h50 f1">Fact</div><div class="wb wb-r h50 f1">Fact</div></div>
+        <div class="wr"><div class="wb h70 f1">Capability</div><div class="wb h70 f1">Capability</div><div class="wb h70 f1">Capability</div><div class="wb h70 f1">Capability</div></div>
+        <div class="wr"><div class="wb h70 f1">AI layers list</div><div class="wb h70 f1">Industries</div></div>
+        <div class="wr"><div class="wb h70 f1">Case study image</div><div class="wb h70 f1">Case study text</div></div>
+        <div class="wb h30">Engagement models · Trust list · Leadership · CTA · Footer</div>
+      </div></div>
+      <div class="notes">
+        <span class="tagline">0 · Current</span>
+        <h2 style="font-size: 28px; line-height: 34px">Stacked sections, split hero</h2>
+        <p class="dim" style="margin: 0">The standard marketing template: one idea per band, each full width, in a fixed order.</p>
+        <div><div class="nlabel">Strengths</div><ul><li>Familiar and easy to scan</li><li>Easy to maintain</li></ul></div>
+        <div><div class="nlabel">Watch-outs</div><ul><li>Looks like many other sites</li><li>Long page; the proof sits far below the fold</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1 Bento -->
+  <section class="wrap">
+    <div class="opt">
+      <div class="wfw"><div class="wf">
+        <div class="wr"><div class="wb f1">Logo</div><div class="wb f3">Nav</div><div class="wb wb-k f1">Proposal</div></div>
+        <div class="wb h90">Headline, one line + two buttons (compact, centred)</div>
+        <div class="wr">
+          <div class="wc f2"><div class="wb wb-r h200">Live demo tile<br>(question + cited answer)</div><div class="wb wb-r h70">Case study tile</div></div>
+          <div class="wc f1"><div class="wb wb-r h90">48 h · metric</div><div class="wb wb-r h90">2 wks · metric</div><div class="wb wb-r h90">Trust statuses</div></div>
+          <div class="wc f1"><div class="wb wb-r h120">Scoping tile</div><div class="wb wb-r h120">Reference architecture tile</div></div>
+        </div>
+        <div class="wr"><div class="wb h50 f1">Industries</div><div class="wb h50 f1">Engagement models</div><div class="wb h50 f1">Leadership</div></div>
+        <div class="wb wb-k h50">Closing call to action</div>
+        <div class="wb h30">Footer</div>
+      </div></div>
+      <div class="notes">
+        <span class="tagline">1 · Bento command centre</span>
+        <h2 style="font-size: 28px; line-height: 34px">Proof in one screen</h2>
+        <p class="dim" style="margin: 0">Under a short headline, a grid of mixed-size tiles shows the demo, the metrics, the case study and the trust status at once. Each tile links to its full page.</p>
+        <div><div class="nlabel">Strengths</div><ul><li>An evaluator sees evidence before scrolling</li><li>Feels like a product, not a brochure</li></ul></div>
+        <div><div class="nlabel">Watch-outs</div><ul><li>Dense; needs strict spacing and tile rules</li><li>Less room for storytelling</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 Chapters -->
+  <section class="wrap">
+    <div class="opt">
+      <div class="wfw"><div class="wf">
+        <div class="wr"><div class="wb f1">Logo</div><div class="wb f3">Nav</div><div class="wb wb-k f1">Proposal</div></div>
+        <div class="wb h120">Statement hero: one large sentence, scroll cue</div>
+        <div class="wr">
+          <div class="wc f1"><div class="wb wb-r h30">01 Why</div><div class="wb h30">02 What we build</div><div class="wb h30">03 Proof</div><div class="wb h30">04 Trust</div><div class="wb h30">05 Engage</div><div class="wb h30" style="border-style: solid">Sticky index</div></div>
+          <div class="wc f3">
+            <div class="wb h90">Chapter 1: big type, one paragraph</div>
+            <div class="wr"><div class="wb h70 f1">Chapter 2: capability</div><div class="wb h70 f1">image</div></div>
+            <div class="wb h90">Chapter 3: full-width case study</div>
+            <div class="wb h70">Chapter 4: trust list with statuses</div>
+            <div class="wb wb-k h50">Chapter 5: engage + scoping</div>
+          </div>
+        </div>
+        <div class="wb h30">Footer</div>
+      </div></div>
+      <div class="notes">
+        <span class="tagline">2 · Chapters with a sticky index</span>
+        <h2 style="font-size: 28px; line-height: 34px">A story, in order</h2>
+        <p class="dim" style="margin: 0">A left index follows the reader through five numbered chapters. Large type, one idea at a time, a case study at full width.</p>
+        <div><div class="nlabel">Strengths</div><ul><li>Memorable and calm; strong brand voice</li><li>The reader always knows where they are</li></ul></div>
+        <div><div class="nlabel">Watch-outs</div><ul><li>Slower for people who want proof fast</li><li>The index needs a collapsed form on phones</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Audience hub -->
+  <section class="wrap">
+    <div class="opt">
+      <div class="wfw"><div class="wf">
+        <div class="wr"><div class="wb f1">Logo</div><div class="wb f3">Solutions ▾ · Industries ▾ · Resources ▾ (mega menu)</div><div class="wb wb-k f1">Proposal</div></div>
+        <div class="wr"><div class="wb wb-r h30 f1">Engineering leaders</div><div class="wb h30 f1">Procurement and risk</div><div class="wb h30 f1">Operations</div></div>
+        <div class="wr"><div class="wb wb-l h120 f3">Headline for the chosen role<br>Role-specific lead<br>Role-specific primary button</div><div class="wb wb-r h120 f2">Three proof points for that role</div></div>
+        <div class="wr"><div class="wb h70 f1">Industry</div><div class="wb h70 f1">Industry</div><div class="wb h70 f1">Industry</div><div class="wb h70 f1">Industry</div></div>
+        <div class="wr"><div class="wb h70 f2">Featured case study</div><div class="wb h70 f1">Reference architecture</div></div>
+        <div class="wr"><div class="wb h50 f1">Resources: security pack</div><div class="wb h50 f1">Resources: estimator</div><div class="wb h50 f1">Resources: demo</div></div>
+        <div class="wb wb-k h50">Trust bar and closing call to action</div>
+        <div class="wb h30">Footer (sitemap)</div>
+      </div></div>
+      <div class="notes">
+        <span class="tagline">3 · Audience hub</span>
+        <h2 style="font-size: 28px; line-height: 34px">One page, three buyers</h2>
+        <p class="dim" style="margin: 0">A switch under the nav changes the hero message and the proof points for engineering leaders, procurement and risk, or operations. A mega menu organises the larger site.</p>
+        <div><div class="nlabel">Strengths</div><ul><li>Speaks to each person in a buying group</li><li>Scales as the site grows</li></ul></div>
+        <div><div class="nlabel">Watch-outs</div><ul><li>Three versions of copy to write and maintain</li><li>Mega menu adds build and testing work</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Demo first -->
+  <section class="wrap">
+    <div class="opt">
+      <div class="wfw"><div class="wf">
+        <div class="wr"><div class="wb f1">Logo</div><div class="wb f3">Nav (slim)</div><div class="wb wb-k f1">Proposal</div></div>
+        <div class="wb h30">One-line headline: Ask the manual. Watch the layers work.</div>
+        <div class="wr"><div class="wc f1"><div class="wb wb-r h50">Question box + role</div><div class="wb wb-r h120">Cited answer</div></div><div class="wb wb-r h200 f1">Pipeline: L1 to L5 live</div></div>
+        <div class="wr">
+          <div class="wc f1"><div class="wb h30">Contents</div><div class="wb h30">Capabilities</div><div class="wb h30">Proof</div><div class="wb h30">Trust</div><div class="wb h30">Pricing</div></div>
+          <div class="wc f3"><div class="wr"><div class="wb h70 f1">Capability</div><div class="wb h70 f1">Capability</div></div><div class="wb h70">Case study</div><div class="wb h70">Trust list</div><div class="wb wb-k h50">Scope + book a call</div></div>
+        </div>
+        <div class="wb h30">Footer</div>
+      </div></div>
+      <div class="notes">
+        <span class="tagline">4 · Demo first</span>
+        <h2 style="font-size: 28px; line-height: 34px">The product is the hero</h2>
+        <p class="dim" style="margin: 0">The live architecture demo fills the first screen. Below it, a documentation-style layout with a contents list holds the rest.</p>
+        <div><div class="nlabel">Strengths</div><ul><li>Proves the claim in ten seconds</li><li>Hard for a competitor to imitate</li></ul></div>
+        <div><div class="nlabel">Watch-outs</div><ul><li>Non-technical buyers may not engage with it</li><li>Needs a good fallback if scripts fail</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Journey -->
+  <section class="wrap">
+    <div class="opt">
+      <div class="wfw"><div class="wf">
+        <div class="wr"><div class="wb f1">Logo</div><div class="wb f3">Nav</div><div class="wb wb-k f1">Proposal</div></div>
+        <div class="wr"><div class="wb wb-r h30 f1">1 Explore</div><div class="wb h30 f1">2 Evaluate</div><div class="wb h30 f1">3 Verify</div><div class="wb h30 f1">4 Engage</div></div>
+        <div class="wb wb-l h90">Stage 1 · Explore: headline, what we build, industries · button: See the work</div>
+        <div class="wb wb-l h90">Stage 2 · Evaluate: case study, live demo, estimator · button: Try the demo</div>
+        <div class="wb wb-l h90">Stage 3 · Verify: trust centre list, security pack, references · button: Get the pack</div>
+        <div class="wb wb-l wb-k h90">Stage 4 · Engage: scoping tool, architecture call · button: Book the call</div>
+        <div class="wb h30" style="border-style: solid">Sticky bottom bar: Book an architecture call</div>
+        <div class="wb h30">Footer</div>
+      </div></div>
+      <div class="notes">
+        <span class="tagline">5 · Buyer journey</span>
+        <h2 style="font-size: 28px; line-height: 34px">Follow how enterprises buy</h2>
+        <p class="dim" style="margin: 0">Four stages, each ending in the next action. A progress rail shows where you are, and a sticky bar keeps the call to action in reach.</p>
+        <div><div class="nlabel">Strengths</div><ul><li>Matches a long, committee-based purchase</li><li>Every section has a clear job</li></ul></div>
+        <div><div class="nlabel">Watch-outs</div><ul><li>Can feel prescriptive to a returning visitor</li><li>Sticky bar must stay unobtrusive</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top: 8px; padding-bottom: 80px">
+    <div class="stack" style="gap: 12px; padding: 32px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-raised)">
+      <div class="eyebrow">Which next?</div>
+      <p style="margin: 0; font-size: 18px; line-height: 28px; max-width: 720px">My suggestion for an enterprise studio selling AI: layout 4 for the first screen and layout 5 for the rest, so engineers get proof at once and procurement gets a clear path. Tell me the numbers you like, or a mix, and I'll build that page in full.</p>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let mode = 'system';
+    try {
+      const saved = window.localStorage.getItem('dimensity-appearance');
+      if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved;
+    } catch (err) { /* storage may be blocked */ }
+    try {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const onChange = () => { if (this.state && this.state.mode === 'system') this.forceUpdate(); };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+    } catch (err) { /* ignore */ }
+    this.state = { mode };
+  }
+  isDark(mode) {
+    if (mode === 'dark') return true;
+    if (mode === 'light') return false;
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (err) { return false; }
+  }
+  themeVals() {
+    const mode = this.state.mode;
+    const labels = { system: 'System', light: 'Light', dark: 'Dark' };
+    const order = ['system', 'light', 'dark'];
+    return {
+      themeVars: this.isDark(mode) ? '--surface:#0b0711;--surface-raised:#15101f;--surface-sunken:#1d1729;--panel:#15101f;--ink:#f8f2f7;--ink-2:#d8cee0;--ink-muted:#a597b4;--faint:#8d7da1;--line:#2e2442;--line-strong:#8d7da1;--brand:#ff5c8a;--brand-hover:#ff86a8;--brand-2:#ffa23d;--violet:#a78bfa;--on-brand:#07060f;--marigold:#ffd24d;--on-marigold:#06101a;--ok-fg:#4ddbff;--ok-bg:#0d2a33;--warn-fg:#ffd24d;--warn-bg:#3a2c08;--danger-fg:#ff8a8a;--danger-bg:#3a1214;--focus-ring:#ff5c8a;--bloom-1:rgba(255,92,138,.34);--bloom-2:rgba(255,162,61,.28);--card-bg:rgba(11,7,17,.74);color-scheme:dark;' : '',
+      themeLabel: 'Appearance: ' + labels[mode],
+      toggleTheme: () => {
+        const next = order[(order.indexOf(mode) + 1) % 3];
+        try { window.localStorage.setItem('dimensity-appearance', next); } catch (err) { /* ignore */ }
+        this.setState({ mode: next });
+      }
+    };
+  }
+  renderVals() {
+    return { ...this.themeVals() };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dimensity Labs | Services</title>
+  <meta name="description" content="Native iOS, Android and web apps, production AI, design and UX strategy, and digital transformation, built by founders and engineers.">
+  <link rel="canonical" href="https://www.dimensitylabs.dev/services">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dimensity Labs | Services">
+  <meta property="og:description" content="Web and mobile, AI integration, design and digital transformation, built by founders and engineers.">
+  <meta property="og:image" content="/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    /* Runs before first paint: theme, JS flag, and first-visit loader. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('dimensity-appearance');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved;
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!sessionStorage.getItem('dimensity-loaded') && !reduced) root.classList.add('has-loader');
+      } catch (e) { /* storage may be blocked */ }
+      root.setAttribute('data-theme', mode);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/services.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-mark">
+      <img src="../logo/dimensity-mark.png" alt="" width="76" height="76">
+      <span class="loader-line"></span>
+    </div>
+  </div>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Dimensity Labs, home">
+        <span class="logo-tile"><img src="../logo/dimensity-mark.png" alt="" width="28" height="28"></span>
+        <span class="wordmark">DIMENSITY<span>LABS</span></span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="services.html" aria-current="page">Services</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <a class="nav-cta" href="contact.html">Contact</a>
+        <a class="nav-cta nav-cta-solid" href="contact.html">Start a Project</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-outline" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-solid" href="contact.html" data-magnetic>Start a Project</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Appearance: System">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+                aria-controls="site-nav" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap page-head" aria-labelledby="page-title">
+      <p class="kicker mono">Services</p>
+      <h1 id="page-title" data-split><span class="light">What we</span> build.</h1>
+      <p data-reveal>
+        Full-spectrum digital product work — from first wireframe to production. Founders and
+        leads on every project, no handoffs to a black box.
+      </p>
+    </section>
+
+    <!-- The four services as an accordion -->
+    <section class="wrap" style="padding-bottom: 96px" aria-label="Services">
+      <div class="acc">
+        <div class="acc-item">
+          <h3>
+            <button class="acc-trigger" id="t1" type="button" aria-expanded="true" aria-controls="p1">
+              <span class="num mono">01</span>
+              <span class="title">Web &amp; Mobile Development</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="acc-panel" id="p1" role="region" aria-labelledby="t1">
+            <div class="acc-inner">
+              <div class="acc-body">
+                <p>Native iOS, Android, and responsive web apps, from local hospitality websites to complete product platforms with clean architecture.</p>
+                <ul class="covers">
+                  <li>Native iOS apps</li>
+                  <li>Native Android apps</li>
+                  <li>Responsive web apps</li>
+                  <li>From hospitality websites to full product platforms</li>
+                  <li>Clean architecture</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <h3>
+            <button class="acc-trigger" id="t2" type="button" aria-expanded="false" aria-controls="p2">
+              <span class="num mono">02</span>
+              <span class="title">AI Integration &amp; Automation</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="acc-panel" id="p2" role="region" aria-labelledby="t2">
+            <div class="acc-inner">
+              <div class="acc-body">
+                <p>Production RAG systems, AI agents and intelligent automation with guardrails, citations, refusal behaviour and evaluations.</p>
+                <ul class="covers">
+                  <li>Production RAG systems</li>
+                  <li>AI agents</li>
+                  <li>Intelligent automation</li>
+                  <li>Guardrails and citations</li>
+                  <li>Refusal behaviour</li>
+                  <li>Evaluations</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <h3>
+            <button class="acc-trigger" id="t3" type="button" aria-expanded="false" aria-controls="p3">
+              <span class="num mono">03</span>
+              <span class="title">Design &amp; UX Strategy</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="acc-panel" id="p3" role="region" aria-labelledby="t3">
+            <div class="acc-inner">
+              <div class="acc-body">
+                <p>User research, prototypes and design systems connected to conversion, clarity and engineering.</p>
+                <ul class="covers">
+                  <li>User research</li>
+                  <li>Prototypes</li>
+                  <li>Design systems</li>
+                  <li>Conversion and clarity</li>
+                  <li>Designed with engineering, not handed to it</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <h3>
+            <button class="acc-trigger" id="t4" type="button" aria-expanded="false" aria-controls="p4">
+              <span class="num mono">04</span>
+              <span class="title">Digital Transformation</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="acc-panel" id="p4" role="region" aria-labelledby="t4">
+            <div class="acc-inner">
+              <div class="acc-body">
+                <p>Legacy modernisation, cloud migration, API architecture and platform modernisation.</p>
+                <ul class="covers">
+                  <li>Legacy modernisation</li>
+                  <li>Cloud migration</li>
+                  <li>API architecture</li>
+                  <li>Platform modernisation</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="wrap block" aria-labelledby="process-title">
+      <div class="block-head">
+        <div>
+          <p class="kicker mono">Process</p>
+          <h2 id="process-title" data-split>Discover. Design. Deliver.</h2>
+        </div>
+        <p data-reveal>Three stages, one team. You work with the same founders and leads throughout.</p>
+      </div>
+
+      <ol class="timeline">
+        <li class="step">
+          <span class="num mono">01</span>
+          <h3>Discovery &amp; Strategy</h3>
+          <ul>
+            <li>Understand the business vision.</li>
+            <li>Research users and market.</li>
+            <li>Define technical requirements.</li>
+            <li>Establish project scope and timelines.</li>
+          </ul>
+        </li>
+        <li class="step">
+          <span class="num mono">02</span>
+          <h3>Design &amp; Development</h3>
+          <ul>
+            <li>Create wireframes and prototypes.</li>
+            <li>Develop the visual system.</li>
+            <li>Plan the architecture.</li>
+            <li>Build through iterative development.</li>
+          </ul>
+        </li>
+        <li class="step">
+          <span class="num mono">03</span>
+          <h3>Launch &amp; Support</h3>
+          <ul>
+            <li>Testing and quality assurance.</li>
+            <li>Code reviews.</li>
+            <li>Deployment.</li>
+            <li>Post-launch maintenance and support.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Tech stack -->
+    <section class="wrap block" aria-labelledby="stack-title">
+      <div class="block-head">
+        <div>
+          <p class="kicker mono">Technology</p>
+          <h2 id="stack-title" data-split>Our tech stack.</h2>
+        </div>
+        <p data-reveal>The technologies we currently build with.</p>
+      </div>
+
+      <ul class="stack-grid" style="margin: 0; padding: 0; list-style: none">
+        <li class="stack-cell" tabindex="0"><span class="cat mono">Frontend</span><span class="tech">React</span></li>
+        <li class="stack-cell" tabindex="0"><span class="cat mono">Frontend</span><span class="tech">Next.js</span></li>
+        <li class="stack-cell" tabindex="0"><span class="cat mono">Frontend</span><span class="tech">TypeScript</span></li>
+        <li class="stack-cell" tabindex="0"><span class="cat mono">Backend</span><span class="tech">Node.js</span></li>
+        <li class="stack-cell" tabindex="0"><span class="cat mono">Database</span><span class="tech">PostgreSQL</span></li>
+        <li class="stack-cell" tabindex="0"><span class="cat mono">Infrastructure</span><span class="tech">AWS</span></li>
+        <li class="stack-cell" tabindex="0"><span class="cat mono">Deployment</span><span class="tech">Vercel</span></li>
+        <li class="stack-cell" tabindex="0"><span class="cat mono">AI</span><span class="tech">OpenAI</span></li>
+        <li class="stack-cell" tabindex="0"><span class="cat mono">Payments</span><span class="tech">Stripe</span></li>
+        <li class="stack-cell" tabindex="0"><span class="cat mono">Authentication</span><span class="tech">Auth.js</span></li>
+        <li class="stack-cell" tabindex="0"><span class="cat mono">API</span><span class="tech">GraphQL</span></li>
+        <li class="stack-cell" tabindex="0"><span class="cat mono">Styling</span><span class="tech">Tailwind CSS</span></li>
+      </ul>
+    </section>
+
+    <!-- Integrity -->
+    <section class="wrap block" aria-labelledby="integrity-title">
+      <div class="block-head">
+        <div>
+          <p class="kicker mono">Security and integrity</p>
+          <h2 id="integrity-title" data-split>Built with integrity.</h2>
+        </div>
+        <p data-reveal>How we protect your data, your ideas and the quality of what we ship.</p>
+      </div>
+
+      <div class="integrity">
+        <article class="int-card">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><path class="draw" d="M22 5l14 5v10c0 9-6 15-14 19C14 35 8 29 8 20V10z"/><path class="draw" d="M16 21l4 4 8-8"/></svg>
+          <h3>Data protection</h3>
+        </article>
+        <article class="int-card">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="draw" cx="22" cy="22" r="15"/><path class="draw" d="M7 22h30M22 7c-6 4-6 26 0 30M22 7c6 4 6 26 0 30"/></svg>
+          <h3>GDPR and CCPA compliance considerations</h3>
+        </article>
+        <article class="int-card">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><path class="draw" d="M12 5h14l7 7v27H12z"/><path class="draw" d="M26 5v7h7M17 20h10M17 26h10M17 32h6"/></svg>
+          <h3>NDA-first approach</h3>
+        </article>
+        <article class="int-card">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="draw" cx="15" cy="22" r="7"/><path class="draw" d="M22 22h16M32 22v6M37 22v5"/></svg>
+          <h3>Intellectual property protection</h3>
+        </article>
+        <article class="int-card">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><path class="draw" d="M4 22c5-9 11-13 18-13s13 4 18 13c-5 9-11 13-18 13S9 31 4 22z"/><circle class="draw" cx="22" cy="22" r="5"/></svg>
+          <h3>Transparent development</h3>
+        </article>
+        <article class="int-card">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="draw" cx="22" cy="22" r="15"/><path class="draw" d="M14 23l6 6 11-12"/></svg>
+          <h3>Quality assurance</h3>
+        </article>
+        <article class="int-card">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><path class="draw" d="M16 12L6 22l10 10M28 12l10 10-10 10M25 8l-6 28"/></svg>
+          <h3>Testing and code review</h3>
+        </article>
+        <article class="int-card" style="background: transparent; border-style: dashed">
+          <p class="mono" style="color: var(--muted)">Plainly</p>
+          <h3>We do not claim certifications beyond the practices listed here.</h3>
+        </article>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="cta-block" aria-labelledby="cta-title">
+        <h2 id="cta-title" data-split>Ready to ship something real?</h2>
+        <a class="btn btn-solid" href="contact.html" data-magnetic>Start a Project <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html" aria-label="Dimensity Labs, home">
+            <span class="logo-tile"><img src="../logo/dimensity-mark.png" alt="" width="28" height="28"></span>
+            <span class="wordmark">DIMENSITY<span>LABS</span></span>
+          </a>
+          <p>Digital product and AI integration studio. Founders and engineers ship real products with honest timelines.</p>
+        </div>
+        <nav aria-label="Services">
+          <h2>Services</h2>
+          <ul>
+            <li><a href="services.html">Web &amp; Mobile</a></li>
+            <li><a href="services.html">AI Integration</a></li>
+            <li><a href="services.html">Design &amp; UX</a></li>
+            <li><a href="services.html">Digital Transformation</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="work.html">Work and case studies</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://blog.dimensitylabs.dev">Blog</a></li>
+            <li><a href="https://www.dimensitylabs.dev/careers">Careers</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="https://www.dimensitylabs.dev/privacy">Privacy policy</a></li>
+            <li><a href="https://www.dimensitylabs.dev/terms">Terms</a></li>
+            <li><a href="https://www.dimensitylabs.dev/security">Security</a></li>
+            <li><a href="https://www.dimensitylabs.dev/accessibility">Accessibility</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Social">
+          <h2>Social</h2>
+          <ul>
+            <li><a href="#" data-todo="add URL">Twitter</a></li>
+            <li><a href="#" data-todo="add URL">GitHub</a></li>
+            <li><a href="#" data-todo="add URL">LinkedIn</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom mono">
+        <span>© 2026 Dimensity Labs. All rights reserved.</span>
+        <span>Mumbai, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/loader.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/services.js" defer></script>
+</body>
+</html>

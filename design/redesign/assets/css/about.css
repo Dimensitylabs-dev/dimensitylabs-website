@@ -1,0 +1,365 @@
+/* About page: philosophy, delivery model with globe, team. */
+
+.page-head {
+  padding-block: clamp(56px, 9vw, 120px) 56px;
+}
+
+.page-head h1 {
+  max-width: 14ch;
+  font-size: clamp(52px, 9vw, 140px);
+  font-weight: 800;
+  line-height: 0.98;
+}
+
+.page-head h1 .light {
+  display: block;
+  font-weight: 300;
+}
+
+.page-head p {
+  max-width: 52ch;
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: 19px;
+}
+
+.block {
+  padding-block: 96px;
+  border-top: 1px solid var(--border);
+}
+
+.block-title {
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 800;
+}
+
+.block-title .light {
+  font-weight: 300;
+}
+
+/* ---------- Philosophy: numbered points with rules that draw in ---------- */
+.philosophy {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.rules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+}
+
+.rules li {
+  position: relative;
+  padding: 26px 0 26px 64px;
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  counter-increment: rule;
+}
+
+.rules li::before {
+  content: counter(rule, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 32px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--link);
+}
+
+/* The divider above each point draws from left to right when it enters. */
+.rules li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--text);
+  transform-origin: left;
+  transition: transform 1.2s var(--ease) var(--delay, 0s);
+}
+
+.js .rules li::after {
+  transform: scaleX(0);
+}
+
+.js .rules li.is-in::after {
+  transform: scaleX(1);
+}
+
+.rules li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---------- Delivery model ---------- */
+.delivery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.facts {
+  display: grid;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  font-size: 17px;
+}
+
+.facts li::before {
+  content: "→";
+  font-family: var(--font-mono);
+  color: var(--link);
+}
+
+.facts li:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.globe-fig {
+  --gx: 0;
+  --gy: 0;
+  position: relative;
+  margin: 0;
+  display: grid;
+  justify-items: center;
+}
+
+.globe {
+  width: min(100%, 520px);
+  height: auto;
+  overflow: visible;
+}
+
+.globe .sphere {
+  fill: color-mix(in srgb, var(--glass) 60%, transparent);
+  stroke: var(--glass-edge);
+  stroke-width: 1;
+}
+
+.globe .dots {
+  fill: var(--text);
+  opacity: 0.22;
+}
+
+.globe .graticule {
+  fill: none;
+  stroke: var(--text);
+  stroke-opacity: 0.22;
+  stroke-width: 0.8;
+  transform: translate(calc(var(--gx) * 6px), calc(var(--gy) * 4px));
+  transition: transform 0.4s var(--ease);
+}
+
+.globe .glow {
+  fill: url(#globe-glow);
+  opacity: 0.9;
+}
+
+.globe .arc {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 5 7;
+  animation: arc-flow 3.5s linear infinite;
+}
+
+.globe .target {
+  fill: var(--bg);
+  stroke: var(--text);
+  stroke-width: 1.2;
+}
+
+.globe .origin {
+  fill: var(--text);
+}
+
+.globe .pulse {
+  fill: none;
+  stroke: var(--violet);
+  stroke-width: 1.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2.6s ease-out infinite;
+}
+
+.globe .pulse-2 {
+  animation-delay: 1.3s;
+}
+
+.globe .arcs {
+  cursor: help;
+  outline-offset: 6px;
+}
+
+.globe-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  fill: var(--text);
+}
+
+.globe-tip {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 8%;
+  padding: 8px 12px;
+  background: var(--text);
+  color: var(--bg);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.35s var(--ease);
+}
+
+.globe-tip.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.globe-fig figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@keyframes arc-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(4);
+  }
+}
+
+/* ---------- Team ---------- */
+.team-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  margin-bottom: 64px;
+}
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.person {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.person-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.person-photo::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(45% 45% at 35% 30%, var(--violet), transparent 70%),
+    radial-gradient(45% 45% at 70% 75%, var(--blue), transparent 70%);
+  opacity: 0.5;
+  filter: blur(22px);
+  transition: transform 1s var(--ease);
+}
+
+.person:hover .person-photo::before {
+  transform: scale(1.18) translate(3%, -3%);
+}
+
+.person-photo span {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  color: var(--muted);
+}
+
+.person h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.person .role {
+  color: var(--link);
+}
+
+.person p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cta-block {
+  display: grid;
+  gap: 28px;
+  justify-items: start;
+  padding-block: 96px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.cta-block h2 {
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 800;
+}
+
+@media (max-width: 1180px) {
+  .people {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .philosophy,
+  .delivery,
+  .team-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .block {
+    padding-block: 64px;
+  }
+}
+
+@media (max-width: 560px) {
+  .people {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

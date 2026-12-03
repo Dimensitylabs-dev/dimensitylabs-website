@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dimensity Labs | Work</title>
+  <meta name="description" content="Live client projects, reference builds and internal R&D from Dimensity Labs, labelled honestly.">
+  <link rel="canonical" href="https://www.dimensitylabs.dev/projects">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dimensity Labs | Work">
+  <meta property="og:description" content="Production web, mobile, and AI, without agency theater.">
+  <meta property="og:image" content="/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    /* Runs before first paint: theme, JS flag, and first-visit loader. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('dimensity-appearance');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved;
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!sessionStorage.getItem('dimensity-loaded') && !reduced) root.classList.add('has-loader');
+      } catch (e) { /* storage may be blocked */ }
+      root.setAttribute('data-theme', mode);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/work.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-mark">
+      <img src="../logo/dimensity-mark.png" alt="" width="76" height="76">
+      <span class="loader-line"></span>
+    </div>
+  </div>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Dimensity Labs, home">
+        <span class="logo-tile"><img src="../logo/dimensity-mark.png" alt="" width="28" height="28"></span>
+        <span class="wordmark">DIMENSITY<span>LABS</span></span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html" aria-current="page">Work</a>
+        <a href="about.html">About</a>
+        <a class="nav-cta" href="contact.html">Contact</a>
+        <a class="nav-cta nav-cta-solid" href="contact.html">Start a Project</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-outline" href="contact.html">Contact <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-solid" href="contact.html" data-magnetic>Start a Project</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Appearance: System">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+                aria-controls="site-nav" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap page-head" aria-labelledby="page-title">
+      <p class="kicker mono">Work</p>
+      <h1 id="page-title" data-split><span class="light">Selected</span> work.</h1>
+      <p data-reveal>
+        Live client projects, reference builds and internal R&amp;D, labelled honestly so you can see
+        what shipped for a client and what demonstrates capability.
+      </p>
+    </section>
+
+    <div class="filters">
+      <div class="wrap filters-inner">
+        <div class="filter-group" role="group" aria-label="Filter projects by type">
+          <button class="filter" type="button" data-tier="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-tier="live" aria-pressed="false">Live client</button>
+          <button class="filter" type="button" data-tier="reference" aria-pressed="false">Reference build</button>
+          <button class="filter" type="button" data-tier="rd" aria-pressed="false">Internal R&amp;D</button>
+        </div>
+        <p class="count mono" id="work-count" aria-live="polite">6 projects</p>
+      </div>
+    </div>
+
+    <section class="wrap" aria-label="Projects">
+      <ul class="work-list">
+        <li class="work-item is-featured" data-tier="reference" data-reveal>
+          <article class="wk">
+            <div class="wk-media">
+              <div class="wk-art" style="--x1: 28%; --y1: 36%; --x2: 74%; --y2: 70%"></div>
+              <span class="wk-label mono">[Screenshot]</span>
+              <span class="wk-tier mono">Reference build</span>
+            </div>
+            <div class="wk-info">
+              <p class="wk-meta mono">Industrial AI &amp; RAG · 2026</p>
+              <h3>MEND-X</h3>
+              <p class="wk-sub">Industrial Intelligence Platform</p>
+              <p class="wk-desc">Edge-to-cloud industrial diagnostics and a deterministic RAG platform with fault triage, lockout/tagout protocols and OEM manual citations.</p>
+              <ul class="chips" aria-label="Technology"><li>FastAPI</li><li>Python</li><li>RAG</li><li>PostgreSQL</li></ul>
+              <button class="wk-toggle" type="button" aria-expanded="false" aria-controls="cs-mend-x">
+                <span class="label">View Case Study</span> <span class="arr" aria-hidden="true">↓</span>
+              </button>
+              <div class="wk-panel" id="cs-mend-x">
+                <div class="wk-panel-inner">
+                  <dl>
+                    <div><dt>Overview</dt><dd>Edge-to-cloud industrial diagnostics and a deterministic RAG platform with fault triage, lockout/tagout protocols and OEM manual citations.</dd></div>
+                    <div><dt>Services delivered</dt><dd>AI Integration &amp; Automation, Web &amp; Mobile Development</dd></div>
+                    <div><dt>Technology</dt><dd>FastAPI, Python, RAG, PostgreSQL</dd></div>
+                    <div><dt>About this label</dt><dd>Reference build. Built to demonstrate capability. Not a client engagement.</dd></div>
+                    <p class="note">A full case-study write-up is not published yet.</p>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="work-item" data-tier="live" data-reveal style="--delay: 0.05s">
+          <article class="wk">
+            <div class="wk-media">
+              <div class="wk-art" style="--x1: 70%; --y1: 30%; --x2: 30%; --y2: 72%"></div>
+              <span class="wk-label mono">[Screenshot]</span>
+              <span class="wk-tier mono">Live client</span>
+            </div>
+            <div class="wk-info">
+              <p class="wk-meta mono">Hospitality web app · 2025</p>
+              <h3>Hugs &amp; Mugs Café</h3>
+              <p class="wk-sub">Artisan café website and ordering</p>
+              <p class="wk-desc">A marketing website and digital ordering system for an artisan café, with visual menus and local search optimisation.</p>
+              <ul class="chips" aria-label="Technology"><li>React</li><li>Vite</li><li>Tailwind CSS</li></ul>
+              <button class="wk-toggle" type="button" aria-expanded="false" aria-controls="cs-hugs-and-mugs">
+                <span class="label">View Case Study</span> <span class="arr" aria-hidden="true">↓</span>
+              </button>
+              <div class="wk-panel" id="cs-hugs-and-mugs">
+                <div class="wk-panel-inner">
+                  <dl>
+                    <div><dt>Overview</dt><dd>A marketing website and digital ordering system for an artisan café, with visual menus and local search optimisation.</dd></div>
+                    <div><dt>Services delivered</dt><dd>Web &amp; Mobile Development, Design &amp; UX Strategy</dd></div>
+                    <div><dt>Technology</dt><dd>React, Vite, Tailwind CSS</dd></div>
+                    <div><dt>About this label</dt><dd>Live client. Built and shipped for a client.</dd></div>
+                    <p class="note">A full case-study write-up is not published yet.</p>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="work-item" data-tier="live" data-reveal style="--delay: 0.00s">
+          <article class="wk">
+            <div class="wk-media">
+              <div class="wk-art" style="--x1: 32%; --y1: 66%; --x2: 70%; --y2: 32%"></div>
+              <span class="wk-label mono">[Screenshot]</span>
+              <span class="wk-tier mono">Live client</span>
+            </div>
+            <div class="wk-info">
+              <p class="wk-meta mono">Hospitality web app · 2025</p>
+              <h3>Dhimahi Banquet Hall</h3>
+              <p class="wk-sub">Venue booking and enquiries</p>
+              <p class="wk-desc">A booking and event enquiry platform for a banquet venue in Virar West, Mumbai.</p>
+              <ul class="chips" aria-label="Technology"><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Framer Motion</li></ul>
+              <button class="wk-toggle" type="button" aria-expanded="false" aria-controls="cs-dhimahi">
+                <span class="label">View Case Study</span> <span class="arr" aria-hidden="true">↓</span>
+              </button>
+              <div class="wk-panel" id="cs-dhimahi">
+                <div class="wk-panel-inner">
+                  <dl>
+                    <div><dt>Overview</dt><dd>A booking and event enquiry platform for a banquet venue in Virar West, Mumbai.</dd></div>
+                    <div><dt>Services delivered</dt><dd>Web &amp; Mobile Development, Design &amp; UX Strategy</dd></div>
+                    <div><dt>Technology</dt><dd>React, Vite, Tailwind CSS, Framer Motion</dd></div>
+                    <div><dt>About this label</dt><dd>Live client. Built and shipped for a client.</dd></div>
+                    <p class="note">A full case-study write-up is not published yet.</p>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="work-item" data-tier="reference" data-reveal style="--delay: 0.05s">
+          <article class="wk">
+            <div class="wk-media">
+              <div class="wk-art" style="--x1: 60%; --y1: 40%; --x2: 25%; --y2: 62%"></div>
+              <span class="wk-label mono">[Screenshot]</span>
+              <span class="wk-tier mono">Reference build</span>
+            </div>
+            <div class="wk-info">
+              <p class="wk-meta mono">SaaS productivity suite · 2026</p>
+              <h3>Chronos Workflow</h3>
+              <p class="wk-sub">Team productivity suite</p>
+              <p class="wk-desc">Kanban sprints, real-time chat and collaborative docs for startups, in one workspace.</p>
+              <ul class="chips" aria-label="Technology"><li>Next.js</li><li>React</li><li>MongoDB</li><li>Zustand</li></ul>
+              <button class="wk-toggle" type="button" aria-expanded="false" aria-controls="cs-chronos">
+                <span class="label">View Case Study</span> <span class="arr" aria-hidden="true">↓</span>
+              </button>
+              <div class="wk-panel" id="cs-chronos">
+                <div class="wk-panel-inner">
+                  <dl>
+                    <div><dt>Overview</dt><dd>Kanban sprints, real-time chat and collaborative docs for startups, in one workspace.</dd></div>
+                    <div><dt>Services delivered</dt><dd>Web &amp; Mobile Development</dd></div>
+                    <div><dt>Technology</dt><dd>Next.js, React, MongoDB, Zustand</dd></div>
+                    <div><dt>About this label</dt><dd>Reference build. Built to demonstrate capability. Not a client engagement.</dd></div>
+                    <p class="note">A full case-study write-up is not published yet.</p>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="work-item" data-tier="reference" data-reveal style="--delay: 0.00s">
+          <article class="wk">
+            <div class="wk-media">
+              <div class="wk-art" style="--x1: 36%; --y1: 30%; --x2: 68%; --y2: 74%"></div>
+              <span class="wk-label mono">[Screenshot]</span>
+              <span class="wk-tier mono">Reference build</span>
+            </div>
+            <div class="wk-info">
+              <p class="wk-meta mono">Traceability system · ESG · 2026</p>
+              <h3>Aperio</h3>
+              <p class="wk-sub">Materials traceability</p>
+              <p class="wk-desc">Recycled-materials and lifecycle traceability for ESG compliance.</p>
+              <ul class="chips" aria-label="Technology"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li></ul>
+              <button class="wk-toggle" type="button" aria-expanded="false" aria-controls="cs-aperio">
+                <span class="label">View Case Study</span> <span class="arr" aria-hidden="true">↓</span>
+              </button>
+              <div class="wk-panel" id="cs-aperio">
+                <div class="wk-panel-inner">
+                  <dl>
+                    <div><dt>Overview</dt><dd>Recycled-materials and lifecycle traceability for ESG compliance.</dd></div>
+                    <div><dt>Services delivered</dt><dd>AI Integration &amp; Automation, Web &amp; Mobile Development</dd></div>
+                    <div><dt>Technology</dt><dd>Next.js, React, TypeScript, Tailwind CSS</dd></div>
+                    <div><dt>About this label</dt><dd>Reference build. Built to demonstrate capability. Not a client engagement.</dd></div>
+                    <p class="note">A full case-study write-up is not published yet.</p>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </article>
+        </li>
+        <li class="work-item" data-tier="rd" data-reveal style="--delay: 0.05s">
+          <article class="wk">
+            <div class="wk-media">
+              <div class="wk-art" style="--x1: 66%; --y1: 62%; --x2: 30%; --y2: 30%"></div>
+              <span class="wk-label mono">[Screenshot]</span>
+              <span class="wk-tier mono">Internal R&amp;D</span>
+            </div>
+            <div class="wk-info">
+              <p class="wk-meta mono">AI SaaS · 2026</p>
+              <h3>ProcureAI</h3>
+              <p class="wk-sub">Multi-agent procurement</p>
+              <p class="wk-desc">A multi-agent procurement system for vendor research, compliance checks and purchase-order coordination.</p>
+              <ul class="chips" aria-label="Technology"><li>Next.js</li><li>FastAPI</li><li>Python</li><li>WebSockets</li></ul>
+              <button class="wk-toggle" type="button" aria-expanded="false" aria-controls="cs-procureai">
+                <span class="label">View Case Study</span> <span class="arr" aria-hidden="true">↓</span>
+              </button>
+              <div class="wk-panel" id="cs-procureai">
+                <div class="wk-panel-inner">
+                  <dl>
+                    <div><dt>Overview</dt><dd>A multi-agent procurement system for vendor research, compliance checks and purchase-order coordination.</dd></div>
+                    <div><dt>Services delivered</dt><dd>AI Integration &amp; Automation</dd></div>
+                    <div><dt>Technology</dt><dd>Next.js, FastAPI, Python, WebSockets</dd></div>
+                    <div><dt>About this label</dt><dd>Internal R&amp;D. Internal research and development. Not a client engagement.</dd></div>
+                    <p class="note">A full case-study write-up is not published yet.</p>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <p class="empty" id="work-empty">No projects in this category yet.</p>
+    </section>
+
+    <div class="wrap">
+      <section class="cta-block" aria-labelledby="cta-title">
+        <h2 id="cta-title" data-split>Ready to ship something real?</h2>
+        <a class="btn btn-solid" href="contact.html" data-magnetic>Start a Project <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html" aria-label="Dimensity Labs, home">
+            <span class="logo-tile"><img src="../logo/dimensity-mark.png" alt="" width="28" height="28"></span>
+            <span class="wordmark">DIMENSITY<span>LABS</span></span>
+          </a>
+          <p>Digital product and AI integration studio. Founders and engineers ship real products with honest timelines.</p>
+        </div>
+        <nav aria-label="Services">
+          <h2>Services</h2>
+          <ul>
+            <li><a href="services.html">Web &amp; Mobile</a></li>
+            <li><a href="services.html">AI Integration</a></li>
+            <li><a href="services.html">Design &amp; UX</a></li>
+            <li><a href="services.html">Digital Transformation</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="work.html">Work and case studies</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://blog.dimensitylabs.dev">Blog</a></li>
+            <li><a href="https://www.dimensitylabs.dev/careers">Careers</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="https://www.dimensitylabs.dev/privacy">Privacy policy</a></li>
+            <li><a href="https://www.dimensitylabs.dev/terms">Terms</a></li>
+            <li><a href="https://www.dimensitylabs.dev/security">Security</a></li>
+            <li><a href="https://www.dimensitylabs.dev/accessibility">Accessibility</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Social">
+          <h2>Social</h2>
+          <ul>
+            <li><a href="#" data-todo="add URL">Twitter</a></li>
+            <li><a href="#" data-todo="add URL">GitHub</a></li>
+            <li><a href="#" data-todo="add URL">LinkedIn</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom mono">
+        <span>© 2026 Dimensity Labs. All rights reserved.</span>
+        <span>Mumbai, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/loader.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/work.js" defer></script>
+</body>
+</html>

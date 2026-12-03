@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dimensity Labs | Contact</title>
+  <meta name="description" content="Tell us the product, the constraint, and the deadline. We will give you an honest fit check and a clear next step.">
+  <link rel="canonical" href="https://www.dimensitylabs.dev/contact">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dimensity Labs | Contact">
+  <meta property="og:description" content="Production web, mobile, and AI, without agency theater.">
+  <meta property="og:image" content="/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    /* Runs before first paint: theme, JS flag, and first-visit loader. */
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('dimensity-appearance');
+        if (saved === 'light' || saved === 'dark' || saved === 'system') mode = saved;
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!sessionStorage.getItem('dimensity-loaded') && !reduced) root.classList.add('has-loader');
+      } catch (e) { /* storage may be blocked */ }
+      root.setAttribute('data-theme', mode);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/contact.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-mark">
+      <img src="../logo/dimensity-mark.png" alt="" width="76" height="76">
+      <span class="loader-line"></span>
+    </div>
+  </div>
+
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="Dimensity Labs, home">
+        <span class="logo-tile"><img src="../logo/dimensity-mark.png" alt="" width="28" height="28"></span>
+        <span class="wordmark">DIMENSITY<span>LABS</span></span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <a class="nav-cta" href="contact.html">Contact</a>
+        <a class="nav-cta nav-cta-solid" href="contact.html">Start a Project</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-outline" href="contact.html" aria-current="page">Contact <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-solid" href="contact.html" data-magnetic>Start a Project</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Appearance: System">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false"
+                aria-controls="site-nav" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap contact">
+      <section aria-labelledby="page-title">
+        <p class="kicker mono">Contact</p>
+        <h1 id="page-title" data-split>Ready to ship <span class="light">something real?</span></h1>
+        <p class="contact-lead" data-reveal>
+          Tell us the product, the constraint, and the deadline. We'll give you an honest fit check
+          — and a clear next step if we're the right studio.
+        </p>
+
+        <ul class="details" data-reveal>
+          <li class="detail">
+            <span class="label mono">Email</span>
+            <a href="mailto:business@dimensitylabs.dev">business@dimensitylabs.dev</a>
+            <button class="copy" type="button" data-copy="business@dimensitylabs.dev"
+                    aria-label="Copy email address">Copy</button>
+          </li>
+          <li class="detail">
+            <span class="label mono">Phone</span>
+            <a href="tel:+919137117451">+91 9137117451</a>
+            <button class="copy" type="button" data-copy="+91 9137117451"
+                    aria-label="Copy phone number">Copy</button>
+          </li>
+          <li class="detail">
+            <span class="label mono">Hours</span>
+            <span class="hours">Mon–Fri 9am–7pm IST · Sat–Sun 10am–4pm IST</span>
+          </li>
+          <li class="detail">
+            <span class="label mono">Studio</span>
+            <span class="hours">India-based, remote-first. Mumbai.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="form-card" aria-label="Project enquiry form" data-reveal>
+        <div class="form-wrap">
+          <p class="demo-note">
+            Demo form: submitting shows a confirmation but sends nothing yet. To reach us now, use
+            the email or phone on this page.
+          </p>
+
+          <form id="contact-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label class="mono" for="f-name">Name</label>
+                <input class="control" id="f-name" name="name" type="text" autocomplete="name"
+                       aria-describedby="err-name" placeholder="Your name">
+                <p class="error" id="err-name"></p>
+              </div>
+
+              <div class="field">
+                <label class="mono" for="f-email">Email</label>
+                <input class="control" id="f-email" name="email" type="email" autocomplete="email"
+                       aria-describedby="err-email" placeholder="you@company.com">
+                <p class="error" id="err-email"></p>
+              </div>
+
+              <div class="field">
+                <label class="mono" for="f-company">Company <span class="opt">Optional</span></label>
+                <input class="control" id="f-company" name="company" type="text" autocomplete="organization"
+                       placeholder="Company name">
+              </div>
+
+              <div class="field">
+                <label class="mono" for="f-type">Project type</label>
+                <div class="select">
+                  <select class="control" id="f-type" name="type" aria-describedby="err-type">
+                    <option value="">Choose one</option>
+                    <option value="web-mobile">Web and mobile</option>
+                    <option value="ai">AI integration</option>
+                    <option value="design">Design and UX</option>
+                    <option value="transformation">Digital transformation</option>
+                    <option value="unsure">Not sure yet</option>
+                  </select>
+                </div>
+                <p class="error" id="err-type"></p>
+              </div>
+
+              <div class="field full">
+                <label class="mono" for="f-description">Project description</label>
+                <textarea class="control" id="f-description" name="description"
+                          aria-describedby="err-description"
+                          placeholder="The product, the constraint, and the deadline."></textarea>
+                <p class="error" id="err-description"></p>
+                <span class="counter mono" id="counter" aria-hidden="true">0 / 800</span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <p class="form-summary" id="form-summary" role="alert"></p>
+              <button class="btn btn-solid" type="submit" data-magnetic>Send enquiry <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+        </div>
+
+        <div class="success" id="success" role="status" hidden>
+          <svg viewBox="0 0 72 72" aria-hidden="true">
+            <circle class="ring" cx="36" cy="36" r="30"/>
+            <path class="tick" d="M23 37l9 9 17-19"/>
+          </svg>
+          <h2 tabindex="-1">Thanks, <span id="success-name"></span>.</h2>
+          <p>
+            This is a demo form, so nothing was sent. To reach us now, email
+            <a href="mailto:business@dimensitylabs.dev">business@dimensitylabs.dev</a> or call
+            <a href="tel:+919137117451">+91 9137117451</a>.
+          </p>
+          <div class="actions">
+            <button class="btn btn-outline" type="button" id="send-another">Send another</button>
+            <a class="link-underline" href="index.html">Back to home</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="index.html" aria-label="Dimensity Labs, home">
+            <span class="logo-tile"><img src="../logo/dimensity-mark.png" alt="" width="28" height="28"></span>
+            <span class="wordmark">DIMENSITY<span>LABS</span></span>
+          </a>
+          <p>Digital product and AI integration studio. Founders and engineers ship real products with honest timelines.</p>
+        </div>
+        <nav aria-label="Services">
+          <h2>Services</h2>
+          <ul>
+            <li><a href="services.html">Web &amp; Mobile</a></li>
+            <li><a href="services.html">AI Integration</a></li>
+            <li><a href="services.html">Design &amp; UX</a></li>
+            <li><a href="services.html">Digital Transformation</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company">
+          <h2>Company</h2>
+          <ul>
+            <li><a href="work.html">Work and case studies</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://blog.dimensitylabs.dev">Blog</a></li>
+            <li><a href="https://www.dimensitylabs.dev/careers">Careers</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="https://www.dimensitylabs.dev/privacy">Privacy policy</a></li>
+            <li><a href="https://www.dimensitylabs.dev/terms">Terms</a></li>
+            <li><a href="https://www.dimensitylabs.dev/security">Security</a></li>
+            <li><a href="https://www.dimensitylabs.dev/accessibility">Accessibility</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Social">
+          <h2>Social</h2>
+          <ul>
+            <li><a href="#" data-todo="add URL">Twitter</a></li>
+            <li><a href="#" data-todo="add URL">GitHub</a></li>
+            <li><a href="#" data-todo="add URL">LinkedIn</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom mono">
+        <span>© 2026 Dimensity Labs. All rights reserved.</span>
+        <span>Mumbai, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/loader.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/contact.js" defer></script>
+</body>
+</html>
