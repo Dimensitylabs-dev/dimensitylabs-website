@@ -1,0 +1,218 @@
+/* Effects shared by the inner pages. Monochrome, and nothing here hides content at rest. */
+
+/* ---------- Each page settles into place ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  main:not(.pg-home) > :first-child {
+    animation: page-enter 0.91s var(--ease) backwards;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0.2;
+    translate: 0 22px;
+  }
+}
+
+/* ---------- Page heads: dot field under a spotlight, with two slow orbits ---------- */
+.dl:not(.pg-home) .page-head,
+.dl.pg-contact .contact {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The turning ring must not widen the page. */
+.dl:not(.pg-home) .page-head {
+  overflow: clip;
+}
+
+.dl:not(.pg-home) .page-head::before,
+.dl.pg-contact .contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--text) 38%, transparent) 1px, transparent 1.6px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(340px circle at var(--sx, 12%) var(--sy, 8%), #000, transparent 72%);
+}
+
+.dl:not(.pg-home) .page-head::before {
+  mask-image: radial-gradient(340px circle at var(--sx, 82%) var(--sy, 40%), #000, transparent 72%);
+}
+
+.dl:not(.pg-home) .page-head::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: 4%;
+  top: 50%;
+  width: min(300px, 24vw);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--text) 22%, transparent);
+  background:
+    radial-gradient(circle at 50% 0, var(--text) 5px, transparent 6px),
+    radial-gradient(circle, transparent 46%, color-mix(in srgb, var(--text) 16%, transparent) 46.5%, transparent 47.5%),
+    radial-gradient(circle at 36% 30%, color-mix(in srgb, var(--text) 9%, transparent), transparent 62%);
+  pointer-events: none;
+  animation: orbit 46.8s linear infinite;
+}
+
+@keyframes orbit {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (max-width: 1060px) {
+  .dl:not(.pg-home) .page-head::after {
+    display: none;
+  }
+}
+
+/* ---------- List rows lean in under the pointer ---------- */
+.dl :is(.rules li, .facts li, .detail) {
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--text) 6%, transparent), transparent 80%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.64s var(--ease), translate 0.64s var(--ease), opacity 1s var(--ease),
+    transform 1s var(--ease);
+}
+
+.dl :is(.rules li, .facts li, .detail):hover {
+  background-size: 100% 100%;
+  translate: 8px 0;
+}
+
+/* ---------- Cards lift ---------- */
+.dl :is(.int-card, .person) {
+  transition: translate 0.64s var(--ease), opacity 1s var(--ease), transform 1s var(--ease),
+    border-color 0.36s ease, box-shadow 0.64s var(--ease);
+}
+
+.dl :is(.int-card, .person):hover {
+  translate: 0 -8px;
+}
+
+.dl .int-card:hover {
+  box-shadow: 0 30px 60px -40px var(--shadow);
+}
+
+.dl .person h3 {
+  transition: letter-spacing 0.55s var(--ease);
+}
+
+.dl .person:hover h3 {
+  letter-spacing: 0.01em;
+}
+
+.dl .acc-trigger {
+  transition: background-color 0.36s ease;
+}
+
+.dl .acc-trigger:hover {
+  background-color: color-mix(in srgb, var(--text) 4%, transparent);
+}
+
+.dl.pg-contact .form-card {
+  transition: border-color 0.36s ease, box-shadow 0.73s var(--ease);
+}
+
+.dl.pg-contact .form-card:focus-within {
+  border-color: color-mix(in srgb, var(--text) 45%, transparent);
+  box-shadow: 0 40px 80px -50px var(--shadow);
+}
+
+.dl.pg-contact .control:focus-visible {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+/* ---------- Closing call to action: spotlight and a passing sheen ---------- */
+.dl:not(.pg-home) .cta-block {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.dl:not(.pg-home) .cta-block::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 120%),
+    color-mix(in srgb, var(--text) 11%, transparent), transparent 70%);
+}
+
+.dl:not(.pg-home) .cta-block::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 30%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--text) 7%, transparent), transparent);
+  transition: left 1.46s var(--ease);
+}
+
+.dl:not(.pg-home) .cta-block:hover::after {
+  left: 110%;
+}
+
+/* ---------- Pages built with utility classes (pricing, careers) ---------- */
+.fx-card {
+  position: relative;
+  transition: translate 0.64s var(--ease), box-shadow 0.64s var(--ease), border-color 0.36s ease;
+}
+
+.fx-card:hover {
+  translate: 0 -6px;
+  box-shadow: 0 34px 70px -46px var(--shadow);
+}
+
+.fx-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 0%),
+    color-mix(in srgb, var(--text) 8%, transparent), transparent 70%);
+  transition: opacity 0.45s ease;
+}
+
+.fx-card:hover::after {
+  opacity: 1;
+}
+
+/* ---------- Tied to scrolling, where the browser supports it ---------- */
+@keyframes cta-rise {
+  from {
+    scale: 0.93;
+  }
+}
+
+@keyframes grid-drift {
+  to {
+    background-position: 48px 96px;
+  }
+}
+
+@keyframes card-rise {
+  from {
+    scale: 0.94;
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl:not(.pg-home) .page-head::after {
+    animation: none;
+  }
+}

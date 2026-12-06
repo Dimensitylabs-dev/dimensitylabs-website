@@ -1,0 +1,456 @@
+/* Animated logo and three header designs (html). */
+
+/* ---------- Logo mark ---------- */
+.mark {
+  display: block;
+  overflow: visible;
+  fill: currentColor;
+}
+
+.mark .m {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.82s cubic-bezier(0.34, 1.3, 0.5, 1);
+}
+
+.brand-mark {
+  width: 40px;
+  height: 36px;
+}
+
+/* Hover: the four pieces open up, one quarter turns, the full stop hops. */
+.brand:hover .m1 {
+  transform: translate(-12px, -12px);
+}
+
+.brand:hover .m2 {
+  transform: translate(-12px, 12px);
+}
+
+.brand:hover .m3 {
+  transform: translate(14px, -12px) rotate(90deg);
+}
+
+.brand:hover .m4 {
+  transform: translate(14px, 12px);
+}
+
+.brand:hover .m-dot {
+  animation: dot-hop 0.91s var(--ease);
+}
+
+@keyframes dot-hop {
+  35% {
+    transform: translate(6px, -120px) scale(0.85);
+  }
+  70% {
+    transform: translate(0, 0) scale(1.25, 0.75);
+  }
+}
+
+.brand:hover .wordmark {
+  letter-spacing: 0.06em;
+}
+
+.wordmark {
+  transition: letter-spacing 0.55s var(--ease), opacity 0.36s ease, max-width 0.64s var(--ease);
+}
+
+/* Loader: the pieces fly in and assemble. */
+.mark-intro {
+  width: 96px;
+  height: 88px;
+}
+
+.mark-intro .m {
+  animation: piece-in 1.09s var(--ease) both;
+}
+
+.mark-intro .m1 {
+  --from: translate(-90px, -70px) rotate(-90deg);
+}
+
+.mark-intro .m2 {
+  --from: translate(-90px, 70px) rotate(90deg);
+}
+
+.mark-intro .m3 {
+  --from: translate(90px, -70px) rotate(90deg);
+}
+
+.mark-intro .m4 {
+  --from: translate(90px, 70px) rotate(-90deg);
+}
+
+.mark-intro .m-dot {
+  --from: translate(0, -200px);
+  animation-delay: 0.24s;
+}
+
+@keyframes piece-in {
+  from {
+    transform: var(--from);
+  }
+}
+
+/* ---------- Capsule header (desktop) ---------- */
+@media (min-width: 1061px) {
+  html {
+    --header-h: 84px;
+  }
+
+  html .site-header {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  html .header-actions .btn {
+    white-space: nowrap;
+  }
+
+  html .header-inner {
+    min-height: 66px;
+    transition: background-color 0.45s ease, box-shadow 0.45s ease;
+  }
+
+  /* A floating glass capsule that draws in as you scroll. */
+  html .header-inner {
+    max-width: calc(var(--maxw) - 40px);
+    width: calc(100% - 32px);
+    margin-top: 10px;
+    margin-bottom: 8px;
+    padding: 0 9px 0 22px;
+    border-radius: 999px;
+    border: 1px solid var(--lg-line);
+    background: color-mix(in srgb, var(--bg) 58%, transparent);
+    box-shadow: inset 0 1px 0 var(--lg-edge), 0 18px 44px -26px var(--shadow);
+    backdrop-filter: blur(22px) saturate(1.9);
+  }
+
+  html .is-scrolled .header-inner {
+    max-width: 1100px;
+    min-height: 60px;
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+  }
+
+  html .site-header :is(.btn, .nav-pill) {
+    border-radius: 999px;
+  }
+}
+
+/* Smaller laptops: tighten the menu so the header fits on one line. */
+@media (min-width: 1061px) and (max-width: 1280px) {
+  html .site-header .nav {
+    gap: 20px;
+    padding-inline: 18px;
+  }
+
+  html .site-header .btn-outline {
+    display: none;
+  }
+
+  html .site-header .wordmark span {
+    margin-left: 6px;
+    letter-spacing: 0.18em;
+  }
+}
+
+/* Narrow phones: keep the full name and fit it beside the buttons. */
+@media (max-width: 420px) {
+  html .site-header .brand {
+    gap: 8px;
+  }
+
+  html .site-header .brand-mark {
+    width: 30px;
+    height: 27px;
+  }
+
+  html .site-header .wordmark {
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  html .site-header .wordmark span {
+    margin-left: 5px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* Trademark sign after the name, raised and small. */
+.wordmark .tm {
+  position: relative;
+  top: -0.55em;
+  margin-left: 1px;
+  font-size: 0.5em;
+  font-weight: 600;
+  line-height: 0;
+  letter-spacing: 0;
+  vertical-align: baseline;
+}
+
+/* A larger logo in the header only; the footer keeps the base size. */
+html .site-header .brand-mark {
+  width: 48px;
+  height: 43px;
+}
+
+html .site-header .wordmark {
+  font-size: 23px;
+}
+
+html .site-header .wordmark span {
+  font-size: 14.5px;
+}
+
+html .site-header .wordmark .tm {
+  top: -0.5em;
+  margin-left: 2px;
+  font-size: 0.56em;
+}
+
+@media (min-width: 1061px) and (max-width: 1280px) {
+  html .site-header .brand-mark {
+    width: 44px;
+    height: 40px;
+  }
+
+  html .site-header .wordmark {
+    font-size: 21px;
+  }
+
+  html .site-header .wordmark span {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  html .site-header .brand-mark {
+    width: 35px;
+    height: 31px;
+  }
+
+  html .site-header .wordmark {
+    font-size: 17px;
+  }
+
+  html .site-header .wordmark span {
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 359px) {
+  html .site-header .brand-mark {
+    width: 31px;
+    height: 28px;
+  }
+
+  html .site-header .wordmark {
+    font-size: 15.5px;
+  }
+
+  html .site-header .wordmark span {
+    font-size: 10.5px;
+  }
+}
+
+/* Header to the edges of the screen, with the largest logo that fits inside it. */
+@media (min-width: 1061px) {
+  html {
+    --header-h: 94px;
+  }
+
+  html .site-header .header-inner {
+    max-width: none;
+    width: calc(100% - 20px);
+    min-height: 76px;
+    padding: 0 11px 0 22px;
+  }
+
+  html .site-header.is-scrolled .header-inner {
+    min-height: 76px;
+  }
+
+  html .site-header .brand-mark {
+    width: 60px;
+    height: 54px;
+  }
+
+  html .site-header .wordmark {
+    font-size: 31px;
+  }
+
+  html .site-header .wordmark span {
+    font-size: 19px;
+  }
+}
+
+@media (min-width: 1061px) and (max-width: 1280px) {
+  html .site-header .brand-mark {
+    width: 52px;
+    height: 46px;
+  }
+
+  html .site-header .wordmark {
+    font-size: 25px;
+  }
+
+  html .site-header .wordmark span {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 561px) and (max-width: 1060px) {
+  html .site-header .brand-mark {
+    width: 52px;
+    height: 46px;
+  }
+
+  html .site-header .wordmark {
+    font-size: 27px;
+  }
+
+  html .site-header .wordmark span {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 420px) {
+  html .site-header .brand-mark {
+    width: 40px;
+    height: 36px;
+  }
+
+  html .site-header .wordmark {
+    font-size: 19px;
+  }
+
+  html .site-header .wordmark span {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 359px) {
+  html .site-header .brand-mark {
+    width: 31px;
+    height: 28px;
+  }
+
+  html .site-header .wordmark {
+    font-size: 15.5px;
+  }
+
+  html .site-header .wordmark span {
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 359px) {
+  /* Room for the buttons to keep their side margin. */
+  html .site-header .header-inner {
+    gap: 6px;
+  }
+}
+
+/* A clearly readable trademark sign in the header. */
+html .site-header .wordmark .tm {
+  top: -0.12em;
+  margin-left: 3px;
+  font-size: 1.02em;
+  font-weight: 800;
+}
+
+@media (max-width: 359px) {
+  html .site-header .brand {
+    gap: 6px;
+  }
+
+  html .site-header .brand-mark {
+    width: 28px;
+    height: 25px;
+  }
+
+  html .site-header .wordmark {
+    font-size: 14.5px;
+  }
+
+  html .site-header .wordmark span {
+    margin-left: 4px;
+    font-size: 10px;
+  }
+
+  html .site-header .wordmark .tm {
+    margin-left: 1px;
+  }
+}
+
+/* ---------- Phones and tablets: the same floating capsule as desktop, no divider line ---------- */
+@media (max-width: 1060px) {
+  html {
+    --header-h: 78px;
+  }
+
+  html body .site-header {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+
+  html body .site-header::before {
+    display: none;
+  }
+
+  html body .site-header .header-inner {
+    position: relative;
+    isolation: isolate;
+    width: calc(100% - 16px);
+    max-width: none;
+    min-height: 62px;
+    margin-block: 8px;
+    padding: 0 7px 0 13px;
+  }
+
+  /* The glass sits on its own layer so the blur does not trap the menu. */
+  html body .site-header .header-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 1px solid var(--lg-line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--bg) 68%, transparent);
+    box-shadow: inset 0 1px 0 var(--lg-edge), 0 14px 34px -22px var(--shadow);
+    backdrop-filter: blur(22px) saturate(1.9);
+    transition: background-color 0.36s ease;
+  }
+
+  html body .site-header.is-scrolled .header-inner::before {
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+  }
+
+  /* The menu opens as its own rounded card under the capsule. */
+  html body .site-header .nav {
+    top: calc(100% + 8px);
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+    padding: 10px 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    clip-path: inset(0 0 100% 0 round 28px);
+  }
+
+  html body .site-header.menu-open .nav {
+    clip-path: inset(0 0 0 0 round 28px);
+  }
+}
+
+/* Careers sits in the phone menu only; on laptops and desktops it lives in the quick search. */
+@media (min-width: 1061px) {
+  html body .site-header .nav a.nav-narrow { display: none; }
+}

@@ -56,12 +56,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...projectEntries,
     {
-      url: `${SITE_URL}/pricing`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.4,
-    },
-    {
       url: `${SITE_URL}/about`,
       lastModified: new Date(),
       changeFrequency: 'monthly',

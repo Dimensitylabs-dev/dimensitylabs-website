@@ -45,7 +45,7 @@
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease);
+  transition: background-color 0.31s ease, color 0.31s ease, transform 0.31s var(--ease);
 }
 
 .btn-solid {
@@ -56,7 +56,7 @@
 .btn-solid:hover {
   background: var(--link);
   border-color: var(--link);
-  color: #fff;
+  color: var(--bg);
 }
 
 .btn-outline {
@@ -91,7 +91,7 @@
   height: 1px;
   background: var(--text);
   transform-origin: left;
-  transition: transform 0.4s var(--ease);
+  transition: transform 0.49s var(--ease);
 }
 
 .link-underline:hover::after {
@@ -105,7 +105,6 @@
   z-index: 60;
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -169,7 +168,7 @@
   text-transform: uppercase;
   text-decoration: none;
   color: var(--dl-muted);
-  transition: color 0.25s ease;
+  transition: color 0.31s ease;
 }
 
 .nav a:hover,
@@ -189,7 +188,7 @@
   border-radius: 50%;
   background: var(--text);
   transform: scale(0);
-  transition: transform 0.35s var(--ease);
+  transition: transform 0.43s var(--ease);
 }
 
 .nav a[aria-current="page"]::after,
@@ -220,7 +219,7 @@
   border: 1px solid var(--border);
   border-radius: 50%;
   cursor: pointer;
-  transition: border-color 0.25s ease, transform 0.4s var(--ease);
+  transition: border-color 0.31s ease, transform 0.49s var(--ease);
 }
 
 .theme-toggle:hover {
@@ -251,7 +250,7 @@
   height: 1.5px;
   margin: 5px auto;
   background: currentColor;
-  transition: transform 0.35s var(--ease), opacity 0.2s ease;
+  transition: transform 0.43s var(--ease), opacity 0.24s ease;
 }
 
 .menu-open .menu-toggle span:nth-child(1) {
@@ -292,13 +291,13 @@
     border-bottom: 1px solid var(--border);
     clip-path: inset(0 0 100% 0);
     visibility: hidden;
-    transition: clip-path 0.5s var(--ease), visibility 0s linear 0.5s;
+    transition: clip-path 0.62s var(--ease), visibility 0s linear 0.62s;
   }
 
   .menu-open .nav {
     clip-path: inset(0 0 0 0);
     visibility: visible;
-    transition: clip-path 0.5s var(--ease), visibility 0s;
+    transition: clip-path 0.62s var(--ease), visibility 0s;
   }
 
   .nav a {
@@ -429,7 +428,7 @@
   z-index: 100;
   place-items: center;
   background: var(--bg);
-  transition: opacity 0.5s ease, visibility 0.5s ease;
+  transition: opacity 0.62s ease, visibility 0.62s ease;
 }
 
 .has-loader .loader {
@@ -453,7 +452,7 @@
   padding: 10px;
   background: #fff;
   border-radius: 18px;
-  animation: loader-pop 0.9s var(--ease) both;
+  animation: loader-pop 0.85s var(--ease) both;
 }
 
 .loader-line {
@@ -469,7 +468,7 @@
   height: 100%;
   background: var(--text);
   transform: translateX(-100%);
-  animation: loader-fill 1s var(--ease) 0.1s forwards;
+  animation: loader-fill 0.94s var(--ease) 0.1s forwards;
 }
 
 @keyframes loader-pop {
@@ -493,7 +492,7 @@
 .js [data-reveal] {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.8s ease, transform 0.9s var(--ease);
+  transition: opacity 0.98s ease, transform 1.11s var(--ease);
   transition-delay: var(--delay, 0s);
 }
 
@@ -505,14 +504,17 @@
 .js .word {
   display: inline-block;
   overflow: hidden;
+  /* Room inside the clip for descenders and tight letter spacing. */
+  padding: 0 0.06em 0.16em;
+  margin: 0 -0.06em -0.16em;
   vertical-align: bottom;
 }
 
 .js .word > span {
   display: inline-block;
-  transform: translateY(105%);
-  transition: transform 0.9s var(--ease);
-  transition-delay: calc(var(--i, 0) * 60ms + 120ms);
+  transform: translateY(125%);
+  transition: transform 1.11s var(--ease);
+  transition-delay: calc(var(--i, 0) * 57ms + 113ms);
 }
 
 .js .is-in .word > span,
@@ -530,7 +532,7 @@
   pointer-events: none;
   border-radius: 50%;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.37s ease;
 }
 
 .cursor-dot {
@@ -545,8 +547,8 @@
   height: 36px;
   margin: -18px 0 0 -18px;
   border: 1px solid var(--link);
-  transition: opacity 0.3s ease, width 0.3s var(--ease), height 0.3s var(--ease),
-    margin 0.3s var(--ease), background-color 0.3s ease;
+  transition: opacity 0.37s ease, width 0.37s var(--ease), height 0.37s var(--ease),
+    margin 0.37s var(--ease), background-color 0.37s ease;
 }
 
 .has-cursor .cursor-dot,
@@ -569,9 +571,9 @@
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
+    animation-duration: 0ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+    transition-duration: 0ms !important;
   }
 
   .js [data-reveal],

@@ -64,7 +64,7 @@ export function CareersAccordion({ onSelectPosition }: CareersAccordionProps) {
             <AccordionPrimitive.Item
               key={position.id}
               value={position.id}
-              className="group border border-foreground/10 hover:border-foreground/20 rounded-2xl transition-all duration-300 bg-foreground/[0.015] hover:bg-foreground/[0.03] overflow-hidden data-[state=open]:border-foreground/30 data-[state=open]:bg-foreground/[0.025] shadow-xs"
+              className="fx-card group border border-foreground/10 hover:border-foreground/20 rounded-2xl transition-all duration-300 bg-foreground/[0.015] hover:bg-foreground/[0.03] overflow-hidden data-[state=open]:border-foreground/30 data-[state=open]:bg-foreground/[0.025] shadow-xs"
             >
               <AccordionPrimitive.Header className="flex w-full">
                 <AccordionPrimitive.Trigger className="w-full text-left p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-foreground/20 group/btn">

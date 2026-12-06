@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { PACKAGES } from '@/components/pricing/currency-constants'
 import { trackFunnelEvent } from '@/lib/analytics'
 
 const MIN = 20
@@ -17,13 +16,6 @@ const TYPES: [string, string][] = [
   ['design', 'Design and UX'],
   ['transformation', 'Digital transformation'],
   ['other', 'Not sure yet / other'],
-]
-const BUDGETS: [string, string][] = [
-  ['under-5k', 'Under $5k / ₹4L'],
-  ['5k-15k', '$5k–$15k / ₹4L–₹12L'],
-  ['15k-50k', '$15k–$50k / ₹12L–₹40L'],
-  ['50k-plus', '$50k+ / ₹40L+'],
-  ['undecided', 'Not sure yet'],
 ]
 const TIMELINES: [string, string][] = [
   ['asap', 'ASAP / under 1 month'],
@@ -46,7 +38,6 @@ type Values = {
   email: string
   company: string
   projectType: string
-  budget: string
   timeline: string
   source: string
   message: string
@@ -57,35 +48,16 @@ const EMPTY: Values = {
   email: '',
   company: '',
   projectType: '',
-  budget: '',
   timeline: '',
   source: '',
   message: '',
   ref: '',
 }
 
-/* Prefill from pricing links: ?package=, ?type=, ?currency=, ?ref= */
+/* Prefill from links: ?type=, ?ref= */
 function prefill(sp: URLSearchParams): Partial<Values> {
-  const packageId = sp.get('package')?.trim() || ''
   const type = sp.get('type')?.trim() || ''
-  const currency = sp.get('currency')?.trim() || ''
-  let projectType = ''
-  let message = ''
-  if (type === 'custom') {
-    projectType = 'other'
-    message = "I'm interested in a custom engagement outside the standard packages. Here's what I need:\n\n"
-  }
-  if (packageId) {
-    const pkg = PACKAGES.find((p) => p.id === packageId)
-    if (pkg) {
-      projectType = projectType || 'web'
-      message =
-        `I'm interested in the ${pkg.name} package${currency ? ` (${currency})` : ''}.\n\n` +
-        `Looking for: ${pkg.pages}, ${pkg.delivery}.\n\nAdditional details:\n`
-    }
-  }
-  if (type && VALID_TYPES.has(type)) projectType = type
-  return { projectType, message, ref: sp.get('ref')?.trim() || packageId || '' }
+  return { projectType: VALID_TYPES.has(type) ? type : '', ref: sp.get('ref')?.trim() || '' }
 }
 
 const rules: Record<string, (v: string) => string> = {
@@ -96,7 +68,6 @@ const rules: Record<string, (v: string) => string> = {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s) ? '' : 'Enter a valid email address, for example name@company.com.'
   },
   projectType: (v) => (v ? '' : 'Choose the kind of project.'),
-  budget: (v) => (v ? '' : 'Choose a budget range, or "Not sure yet".'),
   timeline: (v) => (v ? '' : 'Choose a timeline, or "Just exploring".'),
   message: (v) => {
     const s = v.trim()
@@ -190,7 +161,7 @@ export function ContactForm() {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
-    const order: (keyof Values)[] = ['name', 'email', 'projectType', 'budget', 'timeline', 'message']
+    const order: (keyof Values)[] = ['name', 'email', 'projectType', 'timeline', 'message']
     const bad = order.filter((f) => !check(f))
     if (bad.length) {
       setSummary('Please fix the highlighted fields.')
@@ -200,7 +171,7 @@ export function ContactForm() {
     }
     setSummary('')
     setSending(true)
-    const meta = { projectType: values.projectType, budget: values.budget, timeline: values.timeline, ref: values.ref || undefined }
+    const meta = { projectType: values.projectType, timeline: values.timeline, ref: values.ref || undefined }
     trackFunnelEvent('contact_start', meta)
     try {
       const res = await fetch('/api/contact', {
@@ -210,14 +181,14 @@ export function ContactForm() {
       })
       if (!res.ok) {
         const data = await res.json().catch(() => ({}))
-        throw new Error(data.error || 'Failed to send message. Please email business@dimensitylabs.dev.')
+        throw new Error(data.error || 'Failed to send message. Please email contact@dimensitylabs.com.')
       }
       trackFunnelEvent('contact_submit', meta)
       setSentName(values.name.trim().split(' ')[0])
       setValues(EMPTY)
       setErrors({})
     } catch (err) {
-      setSummary(err instanceof Error ? err.message : 'Something went wrong. Please email business@dimensitylabs.dev.')
+      setSummary(err instanceof Error ? err.message : 'Something went wrong. Please email contact@dimensitylabs.com.')
     } finally {
       setSending(false)
     }
@@ -292,16 +263,6 @@ export function ContactForm() {
           error={errors.projectType}
           onChange={(v) => set('projectType', v)}
           onBlur={() => check('projectType')}
-        />
-        <Select
-          id="budget"
-          label="Budget"
-          value={values.budget}
-          options={BUDGETS}
-          placeholder="Select a range"
-          error={errors.budget}
-          onChange={(v) => set('budget', v)}
-          onBlur={() => check('budget')}
         />
         <Select
           id="timeline"

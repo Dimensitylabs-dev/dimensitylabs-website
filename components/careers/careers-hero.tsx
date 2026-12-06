@@ -38,7 +38,7 @@ export function CareersHero() {
           
           {/* Badge */}
           <div
-            className={`transition-all duration-700 ${
+            className={`max-sm:!opacity-100 max-sm:!translate-y-0 max-sm:!transition-none transition-all duration-700 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
@@ -54,7 +54,7 @@ export function CareersHero() {
 
           {/* Heading */}
           <h1
-            className={`text-5xl sm:text-6xl md:text-7xl lg:text-[88px] font-display tracking-tight leading-[0.95] text-foreground transition-all duration-1000 ${
+            className={`max-sm:!opacity-100 max-sm:!translate-y-0 max-sm:!transition-none text-5xl sm:text-6xl md:text-7xl lg:text-[88px] font-display tracking-tight leading-[0.95] text-foreground transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
@@ -65,7 +65,7 @@ export function CareersHero() {
 
           {/* Supporting Text */}
           <p
-            className={`text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed transition-all duration-1000 delay-150 ${
+            className={`max-sm:!opacity-100 max-sm:!translate-y-0 max-sm:!transition-none text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed transition-all duration-1000 delay-150 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
@@ -76,7 +76,7 @@ export function CareersHero() {
 
           {/* Primary CTA */}
           <div
-            className={`pt-4 transition-all duration-1000 delay-300 ${
+            className={`max-sm:!opacity-100 max-sm:!translate-y-0 max-sm:!transition-none pt-4 transition-all duration-1000 delay-300 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >

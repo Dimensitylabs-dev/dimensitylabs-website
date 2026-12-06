@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Navigation } from "@/components/landing/navigation";
-import { FooterSection } from "@/components/landing/footer-section";
 import { LegalPage } from "@/components/pages/legal-page";
 
 export const metadata: Metadata = {
@@ -86,7 +84,6 @@ const sections = [
 export default function TermsPage() {
   return (
     <>
-      <Navigation />
       <LegalPage
         eyebrow="Legal"
         title="Terms of Service"
@@ -94,7 +91,6 @@ export default function TermsPage() {
         lastUpdated="May 2025"
         sections={sections}
       />
-      <FooterSection />
     </>
   );
 }

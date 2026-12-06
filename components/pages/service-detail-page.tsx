@@ -1,7 +1,5 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Navigation } from "@/components/landing/navigation";
-import { FooterSection } from "@/components/landing/footer-section";
 import { PageCtaBand } from "@/components/pages/page-cta-band";
 
 export interface ServiceDetailContent {
@@ -19,7 +17,6 @@ export interface ServiceDetailContent {
 export function ServiceDetailPage({ content }: { content: ServiceDetailContent }) {
   return (
     <>
-      <Navigation />
       <main id="main-content" className="min-h-screen bg-background pt-32 pb-0">
         {content.jsonLd && (
           <script
@@ -104,7 +101,6 @@ export function ServiceDetailPage({ content }: { content: ServiceDetailContent }
           location="service-detail"
         />
       </main>
-      <FooterSection />
     </>
   );
 }

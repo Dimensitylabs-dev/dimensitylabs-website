@@ -9,6 +9,7 @@ next.user-config.*
 
 # Environment variables
 .env*
+!.env.example
 .env.local
 
 # Common ignores

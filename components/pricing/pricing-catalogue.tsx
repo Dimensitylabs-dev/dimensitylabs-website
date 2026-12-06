@@ -3,8 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowRight, MessageSquare, Info } from "lucide-react";
-import { Navigation } from "@/components/landing/navigation";
-import { FooterSection } from "@/components/landing/footer-section";
 import { CurrencySelector } from "./currency-selector";
 import { PackageCard } from "./package-card";
 import { PACKAGES, CurrencyCode, PROCESS_STEPS, CURRENCIES } from "./currency-constants";
@@ -24,7 +22,6 @@ export function PricingCatalogue() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-foreground selection:text-background">
       {/* 1. Global Navigation Bar */}
-      <Navigation />
 
       {/* 2. Hero Section */}
       <section className="pt-36 sm:pt-44 pb-12 sm:pb-16 relative overflow-hidden">
@@ -92,7 +89,7 @@ export function PricingCatalogue() {
       {/* 4. Compact Section: "Need something custom?" */}
       <section className="py-16 sm:py-20 border-t border-foreground/10 bg-foreground/[0.015]">
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-8 sm:p-12 rounded-3xl border border-foreground/15 bg-background">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8 p-8 sm:p-12 fx-card rounded-3xl border border-foreground/15 bg-background">
             <div className="space-y-2 text-center md:text-left max-w-xl">
               <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-muted-foreground mb-1">
                 <MessageSquare className="w-3.5 h-3.5" />
@@ -149,7 +146,6 @@ export function PricingCatalogue() {
       </section>
 
       {/* 6. Global Panoramic Footer */}
-      <FooterSection />
     </div>
   );
 }

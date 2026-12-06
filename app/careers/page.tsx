@@ -1,6 +1,4 @@
 import type { Metadata } from 'next';
-import { Navigation } from '@/components/landing/navigation';
-import { FooterSection } from '@/components/landing/footer-section';
 import { CareersPageClient } from '@/components/careers/careers-page-client';
 
 export const metadata: Metadata = {
@@ -19,9 +17,7 @@ export const metadata: Metadata = {
 export default function CareersPage() {
   return (
     <main id="main-content" className="relative min-h-screen bg-background">
-      <Navigation />
       <CareersPageClient />
-      <FooterSection />
     </main>
   );
 }

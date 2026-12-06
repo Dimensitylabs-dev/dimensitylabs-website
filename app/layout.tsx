@@ -9,6 +9,10 @@ import { SiteFooter } from '@/components/site/site-footer'
 import { BootScript } from '@/components/site/boot-script'
 import { Loader } from '@/components/site/loader'
 import { Motion } from '@/components/site/motion'
+import { SmoothScroll } from '@/components/site/smooth-scroll'
+import 'lenis/dist/lenis.css'
+import { CommandMenu } from '@/components/site/command-menu'
+import { Dock } from '@/components/site/dock'
 import './globals.css'
 
 const inter = Inter({
@@ -24,12 +28,14 @@ const interTight = Inter_Tight({
 const instrumentSerif = Instrument_Serif({ 
   subsets: ["latin"],
   weight: "400",
-  variable: '--font-instrument-serif'
+  variable: '--font-instrument-serif',
+  preload: false,
 });
 
 const jetbrainsMono = JetBrains_Mono({ 
   subsets: ["latin"],
-  variable: '--font-jetbrains'
+  variable: '--font-jetbrains',
+  preload: false,
 });
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dimensitylabs.dev'
@@ -65,15 +71,6 @@ export const metadata: Metadata = {
     title: 'Dimensity Labs™ | Digital Product & AI Integration Studio',
     description:
       'Digital product studio building transformative web, mobile, and AI-powered solutions for enterprise clients and ambitious startups.',
-    images: [
-      {
-        url: `${SITE_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: 'Dimensity Labs | Digital Product & AI Integration Studio',
-        type: 'image/png',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
@@ -82,7 +79,6 @@ export const metadata: Metadata = {
     title: 'Dimensity Labs™ | Digital Product & AI Integration Studio',
     description:
       'Digital agency building transformative web, mobile, and AI-powered solutions.',
-    images: [`${SITE_URL}/og-image.png`],
   },
   icons: {
     icon: [
@@ -128,7 +124,7 @@ export default function RootLayout({
                     width: 512,
                     height: 512,
                   },
-                  image: `${SITE_URL}/og-image.png`,
+                  image: `${SITE_URL}/opengraph-image`,
                   sameAs: [
                     'https://twitter.com/dimensitylabs',
                     'https://github.com/dimensitylabs',
@@ -158,6 +154,7 @@ export default function RootLayout({
         <BootScript />
         <Loader />
         <Motion />
+          <SmoothScroll />
         <ThemeProvider
           attribute="data-theme"
           defaultTheme="system"
@@ -169,6 +166,8 @@ export default function RootLayout({
           <SiteHeader />
           {children}
           <SiteFooter />
+          <Dock />
+          <CommandMenu />
         </ThemeProvider>
         <CookieConsent />
         <Analytics />

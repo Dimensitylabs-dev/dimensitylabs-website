@@ -2,8 +2,6 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Calendar, Clock, Sparkles, User, ExternalLink } from 'lucide-react';
-import { Navigation } from '@/components/landing/navigation';
-import { FooterSection } from '@/components/landing/footer-section';
 import { ENGAGEMENT_TIER_LABELS, projects } from '@/lib/projects-data';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dimensitylabs.dev';
@@ -73,9 +71,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkJsonLd) }}
       />
-      <Navigation />
       
-      <main className="min-h-screen bg-background text-foreground pt-32 pb-24 relative overflow-hidden">
+      <main id="main-content" className="min-h-screen bg-background text-foreground pt-32 pb-24 relative overflow-hidden">
         {/* Dynamic decorative backdrop gradients */}
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary/5 rounded-full filter blur-[120px] pointer-events-none" />
         <div className="absolute bottom-1/3 left-1/4 w-96 h-96 bg-accent/5 rounded-full filter blur-[150px] pointer-events-none" />
@@ -279,7 +276,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
       </main>
 
-      <FooterSection />
     </>
   );
 }

@@ -1,0 +1,272 @@
+/* Phones only: smaller type, tighter spacing and fewer extras. Desktop and tablet are untouched. */
+@media (max-width: 640px) {
+  /* ---------- Floating dock: keep only a small back-to-top button, out of the way ---------- */
+  html .glass-dock { left: auto; right: 12px; bottom: 12px; gap: 0; padding: 3px; translate: none; transform: translate(0, 140%) scale(0.9); }
+  html .glass-dock.is-shown { transform: none; }
+  html .glass-dock .dock-search,
+  html .glass-dock .btn { display: none; }
+  html .glass-dock .dock-top { width: 42px; min-width: 42px; min-height: 42px; }
+  html .glass-dock .dock-top svg { width: 38px; height: 38px; }
+
+  /* ---------- Shared rhythm ---------- */
+  html .dl[class] .section { padding-block: 40px; }
+  html .dl[class] .section-head { gap: 10px; margin-bottom: 20px; }
+  html .dl[class] .section-head h2,
+  html .dl[class] .display { font-size: 31px; line-height: 1.08; }
+  html .dl[class] .section-head p { margin-top: 0; font-size: 14.5px; line-height: 1.55; }
+  html .dl[class] .kicker { margin-bottom: 8px; font-size: 10.5px; }
+
+  /* ---------- Home hero ---------- */
+  html .dl[class] .hero { gap: 8px; padding-block: 18px 94px; }
+  html .dl[class] .hero-eyebrow { font-size: 10px; }
+  html .dl[class] .hero-eyebrow .signal,
+  html .dl[class] .eyebrow-rule { display: none; }
+  html .dl[class] .hero-title { margin-top: 16px; font-size: clamp(30px, 9.2vw, 38px); line-height: 1.08; }
+  html .dl[class] .hero-lead { margin-top: 14px; font-size: 14.5px; line-height: 1.55; }
+  html .dl[class] .cta-row { gap: 18px; margin-top: 22px; }
+  html .dl[class] .cta-row .btn { min-height: 46px; padding-inline: 20px; font-size: 14px; }
+  html .dl[class] .cta-row .link-underline { font-size: 14px; }
+
+  html .dl[class] .sculpture:not(.hxm) { height: 224px; min-height: 0; overflow: visible; }
+  html .dl[class] .sculpture .sc-float { scale: 0.72; transform-origin: center; }
+  html .dl[class] .sculpture :is(.coords, .plus) { display: none; }
+
+  /* The three numbers share one row; the extra logo tile is dropped. */
+  html .dl[class] .metrics { bottom: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 0; }
+  html .dl[class] .metrics-brand { display: none; }
+  html .dl[class] .metric { min-width: 0; padding: 0; }
+  html .dl[class] .metric strong { font-size: 22px; }
+  html .dl[class] .metric > span:not(.odo) { font-size: 9.5px; letter-spacing: 0.06em; }
+
+  /* ---------- Technology band ---------- */
+  html .ticker { padding-block: 10px; }
+  html .ticker ul { gap: 8px; padding-right: 8px; }
+  html .ticker li { gap: 0; padding: 8px 14px; border-radius: 14px; }
+  html .ticker .mono { font-size: 9px; }
+  html .ticker strong { font-size: 14px; }
+
+  /* ---------- Capability cards: short and text first ---------- */
+  html .dl[class] #capabilities .card-grid { gap: 10px; }
+  html .dl[class] #capabilities .card { gap: 0; min-height: 0; padding: 16px 18px 8px; border-radius: 22px; }
+  html .dl[class] #capabilities .card-art { display: none; }
+  html .dl[class] #capabilities .card-num { font-size: 10px; }
+  html .dl[class] #capabilities .card h3 { margin-top: 8px; font-size: 18px; }
+  html .dl[class] #capabilities .card p { margin-top: 6px; font-size: 13.5px; line-height: 1.55; }
+  html .dl[class] #capabilities .card-link { min-height: 38px; margin-top: 2px; padding-top: 0; font-size: 12px; }
+
+  /* ---------- Product journey ---------- */
+  html .dl[class] .dl-journey { gap: 22px; padding-block: 40px; }
+  html .dl[class] .dl-journey h2 { margin-top: 12px; font-size: 31px; line-height: 1.08; }
+  html .dl[class] .dl-journey-intro { margin-top: 12px; font-size: 14.5px; line-height: 1.55; }
+  html .dl[class] .dl-journey-controls { margin-top: 18px; }
+  html .dl[class] :is(.dl-journey-range, .dl-journey-range-label, .dl-journey-range-ends) { display: none; }
+  html .dl[class] .dl-journey-visual { padding: 12px; border-radius: 22px; }
+  html .dl[class] .dl-journey-visual[data-stage] .dl-product { zoom: 0.74; }
+  html .dl[class] .dl-journey-caption { padding-top: 14px; }
+  html .dl[class] .dl-journey-caption h3 { font-size: 16px; }
+  html .dl[class] .dl-journey-caption p { font-size: 12px; }
+
+  /* ---------- Why we started, and why us ---------- */
+  html .dl[class] .statement { padding-block: 16px 32px; }
+  html .dl[class] .statement p { font-size: 21px; line-height: 1.35; }
+  html .dl[class] .split { gap: 18px; padding-block: 32px 40px; }
+  html .dl[class] .points li { gap: 12px; margin-block: 0 8px; padding: 14px 16px 14px 48px; font-size: 14px; line-height: 1.5; border-radius: 18px; }
+  html .dl[class] .points li::before { left: 18px; top: 17px; font-size: 10.5px; }
+  html .dl[class] .split-link { margin-top: 10px; font-size: 14px; }
+
+  /* ---------- Selected work ---------- */
+  html .dl[class] .work-grid { gap: 20px; }
+  html .dl[class] .work-media { aspect-ratio: 2 / 1; border-radius: 20px; }
+  html .dl[class] .work-meta { gap: 10px; padding-top: 10px; }
+  html .dl[class] .work-meta h3 { font-size: 17px; }
+  html .dl[class] .work-meta p { font-size: 12.5px; }
+  html .dl[class] .work-meta .tier { padding: 4px 9px; font-size: 9px; }
+
+  /* ---------- Logo band and closing call ---------- */
+  html .dl[class] .logo-stage { gap: 14px; margin-block: 0 36px; padding: 30px 16px; border-radius: 24px; }
+  html .dl[class] .logo-stage .mark { width: 104px; }
+  html .dl[class] .stage-name { font-size: 30px; }
+  html .dl[class] :is(.cta, .cta-block) { padding: 32px 20px; border-radius: 24px; }
+  html .dl[class] :is(.cta, .cta-block) :is(h2, .display) { font-size: 27px; }
+  html .dl[class] :is(.cta, .cta-block) p { margin-top: 0; font-size: 14px; line-height: 1.55; }
+  html .dl[class] :is(.cta, .cta-block) .btn { margin-top: 4px; min-height: 46px; font-size: 14px; }
+  html .dl[class] :is(.cta, .cta-block) { gap: 12px; }
+
+  /* ---------- Footer ---------- */
+  html .site-footer { margin-top: 20px; padding-block: 36px 24px; }
+  html .site-footer .footer-grid { gap: 22px 16px; }
+  html .site-footer .footer-grid h2 { margin-bottom: 6px; font-size: 10.5px; }
+  html .site-footer .footer-grid ul { gap: 0; }
+  html .site-footer .footer-grid a { min-height: 38px; font-size: 13.5px; line-height: 1.3; }
+  html .site-footer .footer-about p { margin-top: 10px; font-size: 13.5px; }
+  html .site-footer .footer-bottom { margin-top: 24px; padding-top: 0; font-size: 10px; }
+
+  /* ---------- Inner pages ---------- */
+  html .dl[class] .page-head { padding-block: 22px 24px; }
+  html .dl[class] .page-head h1 { margin-top: 10px; font-size: 36px; line-height: 1.06; }
+  html .dl[class] .page-head p:not(.kicker),
+  html .dl[class] .contact-lead { margin-top: 12px; font-size: 14.5px; line-height: 1.55; }
+  html .dl[class] .block { padding-block: 36px; }
+  html .dl[class] .block h2 { font-size: 29px; line-height: 1.08; }
+
+  html .dl[class] .acc { gap: 8px; }
+  html .dl[class] .acc-trigger { gap: 12px; min-height: 0; padding: 14px 16px; }
+  html .dl[class] .acc-trigger .title { font-size: 17px; line-height: 1.2; }
+  html .dl[class] .acc-trigger .acc-icon { width: 36px; height: 36px; }
+  html .dl[class] .acc-body { padding: 0 16px 16px; }
+  html .dl[class] .acc-body p { font-size: 14px; line-height: 1.55; }
+  html .dl[class] .covers { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  html .dl[class] .covers li { width: auto; min-height: 0; padding: 6px 11px; font-size: 12px; border-radius: 999px; }
+
+  html .dl[class] .wk-desc { font-size: 14px; line-height: 1.55; }
+  html .dl[class] .wk-info h2 { font-size: 24px; }
+  html .dl[class] .wk-sub { font-size: 14.5px; }
+  html .dl[class] .wk-media { aspect-ratio: 16 / 10; min-height: 0; }
+  html .dl[class] .work-list { gap: 40px; }
+
+  html .dl[class] :is(.rules, .facts) li { margin-block: 0 8px; padding-block: 13px; font-size: 14px; line-height: 1.5; }
+  html .dl[class] .detail { padding-block: 12px; font-size: 14px; }
+
+  /* ---------- Service detail and careers pages (utility-class layouts) ---------- */
+  html main#main-content:not(.dl).pt-32 { padding-top: 92px; }
+  html main#main-content:not(.dl).pt-32 h1 { margin-block: 10px 14px; font-size: 29px; line-height: 1.12; }
+  html main#main-content:not(.dl).pt-32 p.text-xl { font-size: 15px; line-height: 1.55; }
+  html main#main-content:not(.dl).pt-32 .mt-16 { margin-top: 30px; }
+  html main#main-content:not(.dl).pt-32 .pt-16 { padding-top: 26px; }
+  html main#main-content:not(.dl).pt-32 .pb-24 { padding-bottom: 40px; }
+  html main#main-content:not(.dl) section.pt-36 { min-height: 0; padding-block: 104px 40px; }
+  html main#main-content:not(.dl) section.pt-36 h1 { font-size: 36px; line-height: 1.05; }
+  html main#main-content:not(.dl) section.pt-36 .space-y-8 > * + * { margin-top: 18px; }
+  html main#main-content:not(.dl) section.pt-36 p { font-size: 14.5px; }
+}
+
+/* ---------- Lean phone home: only what a buyer needs ----------
+   Order: promise, work, services, why us, contact. Delete a line to bring a part back. */
+@media (max-width: 640px) {
+  html main#main-content.dl:has(> .hero) { display: flex; flex-direction: column; }
+  html main#main-content.dl:has(> .hero) > * { order: 5; }
+  html main#main-content.dl:has(> .hero) > .hero { order: 1; }
+  html main#main-content.dl:has(> .hero) > section[aria-labelledby='work-title'] { order: 2; }
+  html main#main-content.dl:has(> .hero) > #capabilities { order: 3; }
+  html main#main-content.dl:has(> .hero) > div:has(> .split) { order: 4; }
+
+  html main#main-content.dl > .ticker,
+  html main#main-content.dl > .dl-journey,
+  html main#main-content.dl > .statement,
+  html main#main-content.dl > section:has(> .logo-stage) { display: none; }
+
+  html .dl[class] .hero-eyebrow { display: none; }
+  html .dl[class] .hero-title { margin-top: 0; }
+  html .dl[class] .sculpture:not(.hxm) { height: 188px; }
+  html .dl[class] .sculpture .sc-float { scale: 0.64; }
+  html .dl[class] .hero { padding-bottom: 84px; }
+
+  /* Work: no empty screenshot boxes until there are real screenshots. */
+  html .dl[class] section[aria-labelledby='work-title'] .section-head p,
+  html .dl[class] .work-media,
+  html .dl.pg-work[class] .wk-media { display: none; }
+  html .dl[class] section[aria-labelledby='work-title'] .work-grid { gap: 8px; }
+  html .dl[class] section[aria-labelledby='work-title'] .work-meta { padding: 14px 16px; border: 1px solid var(--border); border-radius: 18px; }
+
+  /* Services: one tappable row each. */
+  html .dl[class] #capabilities .section-head p,
+  html .dl[class] #capabilities :is(.card-num, .card p) { display: none; }
+  html .dl[class] #capabilities .card-grid { gap: 8px; }
+  html .dl[class] #capabilities .card { position: relative; flex-direction: row; align-items: center; justify-content: space-between; padding: 0 16px; min-height: 58px; border-radius: 18px; }
+  html .dl[class] #capabilities .card h3 { margin: 0; font-size: 15.5px; }
+  html .dl[class] #capabilities .card-link { position: absolute; inset: 0; justify-content: flex-end; margin: 0; padding-right: 16px; font-size: 0; border: 0; }
+  html .dl[class] #capabilities .card-link::after { content: '→'; font-size: 16px; }
+
+  html .dl[class] section[aria-labelledby='work-title'] { padding-top: 32px !important; }
+  html .dl[class] .split { padding-block: 24px 32px; }
+}
+
+/* ---------- Lean phone inner pages ---------- */
+@media (max-width: 640px) {
+  /* Background dot grids sit behind text; drop them. */
+  html .dl[class]:not(.pg-home) .page-head::before,
+  html .dl.pg-contact[class] .contact::before { display: none; }
+  html .dl[class] .block-head { gap: 6px; margin-bottom: 16px; }
+  html .dl[class] .block-head p:not(.kicker) { display: none; }
+
+  /* Services: no technology wall; process and integrity become short lists. */
+  html .dl.pg-services[class] section.wrap[aria-label='Services'] { padding-bottom: 16px !important; }
+  html .dl.pg-services[class] section.block:has(.stack-grid) { display: none; }
+  html .dl.pg-services[class] .timeline { gap: 8px; }
+  html .dl.pg-services[class] .step { min-height: 0; margin-block: 0; padding-block: 14px; }
+  html .dl.pg-services[class] .step h3 { margin: 4px 0 0; font-size: 16px; }
+  html .dl.pg-services[class] .step p { margin-top: 4px; font-size: 13.5px; line-height: 1.5; }
+  html .dl.pg-services[class] .step ul { display: none; }
+  html .dl.pg-services[class] .integrity { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  html .dl.pg-services[class] .int-card { min-height: 0; padding: 14px; border-radius: 18px; }
+  html .dl.pg-services[class] .int-card :is(p, svg) { display: none; }
+  html .dl.pg-services[class] .int-card h3 { margin: 0; font-size: 13.5px; line-height: 1.3; }
+
+  /* Work: the name, two lines about it, and the case study link. */
+  html .dl.pg-work[class] .page-head p:not(.kicker),
+  html .dl.pg-work[class] .wk-info .chips { display: none; }
+  html .dl.pg-work[class] .work-list { gap: 10px; }
+  html .dl.pg-work[class] .work-item .wk-info { padding: 16px 18px 8px; border: 1px solid var(--border); border-radius: 20px; }
+  html .dl.pg-work[class] .wk-info h2,
+  html .dl.pg-work[class] .wk-info h3 { margin-top: 4px; font-size: 20px; }
+  html .dl.pg-work[class] .wk-desc { display: -webkit-box; margin-top: 6px; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  html .dl.pg-work[class] .wk-toggle { min-height: 40px; margin-top: 6px; font-size: 13px; }
+
+  /* About: no globe; the team sits two to a row. */
+  html .dl.pg-about[class] .globe-fig { display: none; }
+  html .dl.pg-about[class] .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  html .dl.pg-about[class] .person { min-width: 0; gap: 8px; padding: 14px; border: 1px solid var(--border); border-radius: 18px; }
+  /* No empty photo boxes until the photos are in place. */
+  html .dl.pg-about[class] .person-photo { display: none; }
+  html .dl.pg-about[class] .person h3 { font-size: 15px; }
+  html .dl.pg-about[class] .person .role { font-size: 9.5px; }
+  html .dl.pg-about[class] .person > p { display: none; }
+
+  /* Contact: email, phone and the form. */
+  html .dl.pg-contact[class] .details { gap: 8px; }
+  html .dl.pg-contact[class] .detail { margin-block: 0; padding: 12px 16px; }
+  html .dl.pg-contact[class] .detail:nth-child(n + 3) { display: none; }
+  html .dl.pg-contact[class] .form-card { padding: 18px; border-radius: 22px; }
+
+  /* Careers (utility-class layout). */
+  html main#main-content:not(.dl) section.pt-36 { padding-block: 96px 28px; }
+  html main#main-content:not(.dl) section.pt-36 > div[aria-hidden] { display: none; }
+  html main#main-content:not(.dl) :is(#open-positions, #apply-form, section.py-20) { padding-block: 28px; }
+  html main#main-content:not(.dl) :is(#open-positions, #apply-form, section.py-20) .mb-16 { margin-bottom: 16px; }
+  html main#main-content:not(.dl) :is(#open-positions, #apply-form, section.py-20) h2 { font-size: 27px; line-height: 1.1; }
+  html main#main-content:not(.dl) :is(#open-positions, #apply-form) .mb-16 > p { display: none; }
+  html main#main-content:not(.dl) #open-positions .space-y-4 > * + * { margin-top: 8px; }
+  html main#main-content:not(.dl) #open-positions h3 { font-size: 17px; }
+  html main#main-content:not(.dl) #open-positions .fx-card button .space-y-1\.5 > :not(:first-child),
+  html main#main-content:not(.dl) #open-positions .fx-card button h3 ~ * { display: none; }
+  html main#main-content:not(.dl) #open-positions .fx-card button[data-state] { flex-direction: row; align-items: center; gap: 12px; padding: 14px 16px; }
+  html main#main-content:not(.dl) section.py-20 .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  html main#main-content:not(.dl) section.py-20 .grid > div { padding: 14px; }
+  html main#main-content:not(.dl) section.py-20 .grid > div > div:first-child,
+  html main#main-content:not(.dl) section.py-20 .grid p { display: none; }
+  html main#main-content:not(.dl) section.py-20 .grid h3 { font-size: 14px; line-height: 1.3; }
+  html main#main-content:not(.dl) section.py-20 .grid > div > * + * { margin-top: 0; }
+  html main#main-content:not(.dl) #apply-form form { padding: 18px; }
+
+  /* Footer: links only. */
+  html .site-footer .footer-about p { display: none; }
+  html .site-footer .footer-grid a { min-height: 34px; }
+
+  /* Keep list numbers level with the first line of text. */
+  html .dl.pg-about[class] .rules li::before { top: 15px; font-size: 10.5px; line-height: 1.5; }
+}
+
+/* Load speed on phones: first-screen text paints straight away instead of waiting for the entrance animation. */
+@media (max-width: 640px) {
+  html.js .dl[class] :is(.hero, .page-head, .contact-lead) :is([data-reveal], [data-reveal] *),
+  html.js .dl[class] :is(.hero, .page-head, .contact-lead)[data-reveal],
+  html.js .dl[class] :is(.hero, .page-head, .contact-lead) [data-split] * {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

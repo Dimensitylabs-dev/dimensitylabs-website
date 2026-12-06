@@ -54,6 +54,7 @@ export function WorkList() {
       </div>
 
       <section className="wrap" aria-label="Projects">
+        <h2 className="sr-only">Projects</h2>
         <ul className="work-list">
           {shown.map((w, i) => {
             const isOpen = open.has(w.id)
@@ -66,7 +67,7 @@ export function WorkList() {
                 style={{ ['--delay' as string]: `${(i % 2) * 0.05}s` }}
               >
                 <article className="wk">
-                  <div className="wk-media">
+                  <div className="wk-media" data-cursor="Look">
                     <div
                       className="wk-art"
                       style={{
@@ -120,8 +121,8 @@ export function WorkList() {
                             <dt>About this label</dt>
                             <dd>{w.label}</dd>
                           </div>
-                          <p className="note">A full case-study write-up is not published yet.</p>
                         </dl>
+                        <p className="note">A full case-study write-up is not published yet.</p>
                       </div>
                     </div>
                   </div>

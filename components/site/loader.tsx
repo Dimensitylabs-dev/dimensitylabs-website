@@ -1,7 +1,7 @@
 'use client'
 
-import Image from 'next/image'
 import { useEffect, useRef } from 'react'
+import { LogoMark } from './logo-mark'
 
 /* First-visit logo loader. Shown once per session, skippable, never blocks content. */
 export function Loader() {
@@ -25,12 +25,12 @@ export function Loader() {
         window.setTimeout(() => {
           root.classList.remove('has-loader')
           document.dispatchEvent(new CustomEvent('dl:ready'))
-        }, 520),
+        }, 700),
       )
     }
 
     finishRef.current = finish
-    timers.push(window.setTimeout(finish, 1300), window.setTimeout(finish, 4000))
+    timers.push(window.setTimeout(finish, 1250), window.setTimeout(finish, 4000))
     document.addEventListener('keydown', finish, { once: true })
     return () => {
       timers.forEach(window.clearTimeout)
@@ -41,7 +41,7 @@ export function Loader() {
   return (
     <div className="loader" id="loader" aria-hidden="true" ref={ref} onClick={() => finishRef.current()}>
       <div className="loader-mark">
-        <Image src="/dimensity-mark.png" alt="" width={76} height={76} priority />
+        <LogoMark className="mark-intro" />
         <span className="loader-line" />
       </div>
     </div>

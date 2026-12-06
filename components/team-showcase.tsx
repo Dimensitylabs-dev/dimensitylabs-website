@@ -54,13 +54,6 @@ const DEFAULT_MEMBERS: TeamMember[] = [
   //   image: '/images/teammembers/priyanshi-saparia.jpeg',
   //   social: { linkedin: '#' },
   // },
-  {
-    id: '6',
-    name: 'Jhanvi Chitre',
-    role: 'PROJECT MANAGER',
-    image: '/images/teammembers/jhanvi chitre.jpeg',
-    social: { linkedin: '#' },
-  },
 ];
 
 interface TeamShowcaseProps {

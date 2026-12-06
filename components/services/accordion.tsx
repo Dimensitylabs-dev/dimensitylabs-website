@@ -1,12 +1,49 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { glideTo } from '@/components/site/smooth-scroll'
 import { SERVICES } from '@/content/services'
+
+/* Where the page should rest once row n is open. Rows above it are about to close,
+   so their open height is taken off now and the page can travel there in one move. */
+function restingTop(n: number) {
+  const trigger = document.getElementById(`t${n + 1}`)
+  if (!trigger) return null
+  let top = 0
+  for (let el: HTMLElement | null = trigger; el; el = el.offsetParent as HTMLElement | null) top += el.offsetTop
+  for (let i = 1; i <= n; i++) top -= document.getElementById(`p${i}`)?.offsetHeight ?? 0
+  return Math.max(0, top - (parseFloat(getComputedStyle(trigger).scrollMarginTop) || 0))
+}
 
 export function ServicesAccordion() {
   const [open, setOpen] = useState<number | null>(0) // first service starts open
 
+  /* Open the service named by the address (/services#t3) or picked in the header menu. */
+  useEffect(() => {
+    const go = (id: string) => {
+      const n = Number(/^t(\d)$/.exec(id)?.[1])
+      if (!n || n > SERVICES.length) return
+      window.clearTimeout(timer)
+      // A short wait lets a newly opened page lay out before measuring.
+      timer = window.setTimeout(() => {
+        const target = restingTop(n - 1)
+        setOpen(n - 1)
+        if (target !== null) glideTo(target)
+      }, 120)
+    }
+    let timer = 0
+    go(window.location.hash.slice(1))
+    const onPick = (e: Event) => go((e as CustomEvent<string>).detail)
+    window.addEventListener('dl:service', onPick)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('dl:service', onPick)
+    }
+  }, [])
+
   return (
+    <>
+    <h2 className="sr-only">All services</h2>
     <div className="acc">
       {SERVICES.map((s, i) => {
         const isOpen = open === i || false
@@ -42,5 +79,6 @@ export function ServicesAccordion() {
         )
       })}
     </div>
+    </>
   )
 }

@@ -1,7 +1,5 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Navigation } from "@/components/landing/navigation";
-import { FooterSection } from "@/components/landing/footer-section";
 import { PageCtaBand } from "@/components/pages/page-cta-band";
 
 export interface IndustryDetailContent {
@@ -17,7 +15,6 @@ export interface IndustryDetailContent {
 export function IndustryDetailPage({ content }: { content: IndustryDetailContent }) {
   return (
     <>
-      <Navigation />
       <main id="main-content" className="min-h-screen bg-background pt-32 pb-0">
         {content.jsonLd && (
           <script
@@ -80,7 +77,6 @@ export function IndustryDetailPage({ content }: { content: IndustryDetailContent
           location="industry-detail"
         />
       </main>
-      <FooterSection />
     </>
   );
 }

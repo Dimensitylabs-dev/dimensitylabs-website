@@ -33,12 +33,6 @@ const teamMembers = [
   //   bio: "Leads marketing strategy and brand positioning. Connects our work to the right audience with clarity and purpose.",
   //   specialty: "Marketing & Growth"
   // },
-  {
-    name: "Jhanvi Chitre",
-    role: "Project Manager",
-    bio: "Handles projects, clients, and making sure everything runs smoothly. The glue that holds us together.",
-    specialty: "Project Management"
-  }
 ];
 
 export function TeamSection() {

@@ -107,8 +107,8 @@ export function ApplicationForm({
     if (!isValidExtension) {
       return 'Please upload a PDF, DOC, or DOCX document.';
     }
-    if (file.size > 10 * 1024 * 1024) {
-      return 'File size exceeds 10MB limit.';
+    if (file.size > 4 * 1024 * 1024) {
+      return 'File size exceeds 4MB limit.';
     }
     return null;
   };
@@ -240,7 +240,7 @@ export function ApplicationForm({
         body: payload,
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       if (!res.ok) {
         throw new Error(data.error || 'Failed to submit application.');
@@ -686,7 +686,7 @@ export function ApplicationForm({
                     Click to upload or drag &amp; drop your resume
                   </p>
                   <p className="text-xs text-muted-foreground font-mono">
-                    Supported formats: PDF, DOC, DOCX (Max size: 10MB)
+                    Supported formats: PDF, DOC, DOCX (Max size: 4MB)
                   </p>
                 </div>
               </div>

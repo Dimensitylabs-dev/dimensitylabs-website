@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
+// Where website enquiries are delivered.
+const CONTACT_INBOX = 'contact@dimensitylabs.com';
+
 // --- Simple in-memory rate limiter ---
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
 const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute
@@ -48,10 +51,10 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const { name, email, company, projectType, budget, timeline, source, message, ref } = body;
+    const { name, email, company, projectType, timeline, source, message, ref } = body;
 
     // Validate required fields
-    if (!name || !email || !projectType || !budget || !timeline || !message) {
+    if (!name || !email || !projectType || !timeline || !message) {
       return NextResponse.json(
         { error: 'Missing required fields' },
         { status: 400 }
@@ -72,7 +75,6 @@ export async function POST(request: Request) {
       email.length > 254 ||
       (company && company.length > 200) ||
       projectType.length > 200 ||
-      String(budget).length > 100 ||
       String(timeline).length > 100 ||
       (source && String(source).length > 100) ||
       (ref && String(ref).length > 100) ||
@@ -87,12 +89,11 @@ export async function POST(request: Request) {
     if (
       !process.env.SMTP_HOST ||
       !process.env.SMTP_USER ||
-      !process.env.SMTP_PASS ||
-      !process.env.CONTACT_TO_EMAIL
+      !process.env.SMTP_PASS
     ) {
-      console.error('Contact form misconfigured: missing SMTP or CONTACT_TO_EMAIL env');
+      console.error('Contact form misconfigured: missing SMTP env');
       return NextResponse.json(
-        { error: 'Contact form is temporarily unavailable. Please email business@dimensitylabs.dev.' },
+        { error: 'Contact form is temporarily unavailable. Please email contact@dimensitylabs.com.' },
         { status: 503 }
       );
     }
@@ -102,7 +103,6 @@ export async function POST(request: Request) {
     const safeEmail = escapeHtml(email);
     const safeCompany = escapeHtml(company || 'N/A');
     const safeProjectType = escapeHtml(projectType);
-    const safeBudget = escapeHtml(budget);
     const safeTimeline = escapeHtml(timeline);
     const safeSource = escapeHtml(source || 'N/A');
     const safeRef = escapeHtml(ref || 'N/A');
@@ -121,7 +121,7 @@ export async function POST(request: Request) {
     // Send notification email to team
     const mailOptions = {
       from: `"${safeName}" <${process.env.SMTP_USER}>`,
-      to: process.env.CONTACT_TO_EMAIL,
+      to: CONTACT_INBOX,
       replyTo: email,
       subject: `New Contact Form Submission: ${safeProjectType}`,
       html: `
@@ -130,7 +130,6 @@ export async function POST(request: Request) {
         <p><strong>Email:</strong> ${safeEmail}</p>
         <p><strong>Company:</strong> ${safeCompany}</p>
         <p><strong>Project Type:</strong> ${safeProjectType}</p>
-        <p><strong>Budget:</strong> ${safeBudget}</p>
         <p><strong>Timeline:</strong> ${safeTimeline}</p>
         <p><strong>Source:</strong> ${safeSource}</p>
         <p><strong>Referral:</strong> ${safeRef}</p>
@@ -153,7 +152,6 @@ export async function POST(request: Request) {
         <p>Here's a summary of what you sent:</p>
         <ul>
           <li><strong>Project Type:</strong> ${safeProjectType}</li>
-          <li><strong>Budget:</strong> ${safeBudget}</li>
           <li><strong>Timeline:</strong> ${safeTimeline}</li>
           <li><strong>Message:</strong> ${safeMessage}</li>
         </ul>

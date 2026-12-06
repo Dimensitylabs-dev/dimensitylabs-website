@@ -1,0 +1,106 @@
+.dl .dl-journey {
+  display: grid;
+  grid-template-columns: minmax(260px, .78fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: clamp(36px, 8vw, 120px);
+  padding-block: clamp(76px, 11vw, 160px);
+}
+
+.dl .dl-journey-copy { max-width: 480px; }
+.dl .dl-journey h2 { margin-top: 22px; font-size: clamp(40px, 5.2vw, 76px); font-weight: 800; line-height: 1.02; }
+.dl .dl-journey h2 .light { font-weight: 300; }
+.dl .dl-journey-intro { max-width: 42ch; margin-top: 24px; color: var(--dl-muted); }
+.dl .dl-journey-controls { margin-top: 42px; }
+.dl .dl-journey-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--border); }
+.dl .dl-journey-tabs button { display: grid; justify-items: start; gap: 8px; min-width: 0; padding: 0 4px 14px; color: var(--dl-muted); background: none; border: 0; border-bottom: 2px solid transparent; font: inherit; font-size: 13px; cursor: pointer; transition: color 0.49s var(--ease), border-color 0.49s var(--ease); }
+.dl .dl-journey-tabs button .mono { font-size: 10px; }
+.dl .dl-journey-tabs button[aria-selected='true'] { color: var(--text); border-bottom-color: var(--text); }
+.dl .dl-journey-tabs button:focus-visible, .dl .dl-journey-range:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+.dl .dl-journey-range-label { display: block; margin-top: 24px; color: var(--dl-muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.dl .dl-journey-range { display: block; width: 100%; height: 22px; margin: 10px 0 0; accent-color: var(--text); cursor: pointer; }
+.dl .dl-journey-range-ends { display: flex; justify-content: space-between; color: var(--dl-muted); font-size: 10px; }
+
+.dl .dl-journey-visual { --journey-progress: 0; position: relative; min-width: 0; padding: clamp(18px, 3vw, 38px); overflow: hidden; border: 1px solid var(--glass-edge); border-radius: 8px; background: linear-gradient(145deg, var(--glass), color-mix(in srgb, var(--surface) 80%, transparent)); box-shadow: inset 0 1px 0 var(--glass-edge), 0 30px 80px -55px var(--shadow); backdrop-filter: blur(18px) saturate(1.1); }
+.dl .dl-journey-visual::before { position: absolute; inset: 0; content: ''; pointer-events: none; opacity: .5; background: linear-gradient(135deg, color-mix(in srgb, var(--text) 5%, transparent), transparent 45%); }
+.dl .dl-journey-topline { position: relative; display: flex; justify-content: space-between; color: var(--dl-muted); font-size: 9px; letter-spacing: .11em; }
+.dl .dl-product { position: relative; display: grid; grid-template-columns: 42px 1fr; min-height: 300px; margin-top: 24px; overflow: hidden; border: 1px solid var(--border); border-radius: 5px; color: var(--text); background: color-mix(in srgb, var(--bg) 78%, transparent); box-shadow: 0 24px 50px -36px var(--shadow); transition: transform 0.85s var(--ease), border-radius 0.85s var(--ease), box-shadow 0.85s var(--ease); }
+.dl .dl-product-sidebar { display: flex; flex-direction: column; align-items: center; gap: 22px; padding-top: 20px; border-right: 1px solid var(--border); }
+.dl .dl-product-sidebar i { width: 11px; height: 11px; border: 1px solid var(--dl-muted); border-radius: 3px; }
+.dl .dl-product-sidebar i:first-child { background: var(--text); }
+.dl .dl-product-main { min-width: 0; padding: 16px; }
+.dl .dl-product-toolbar { display: flex; justify-content: flex-end; gap: 5px; padding-bottom: 15px; border-bottom: 1px solid var(--border); }
+.dl .dl-product-toolbar i { width: 5px; height: 5px; border-radius: 50%; background: var(--dl-muted); }
+.dl .dl-product-heading { display: grid; gap: 8px; width: 60%; margin: 20px 0 16px; }
+.dl .dl-product-heading span:first-child { width: 70%; height: 10px; background: var(--text); border-radius: 2px; }
+.dl .dl-product-heading span:last-child { width: 100%; height: 4px; background: var(--border); }
+.dl .dl-product-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 9px; }
+.dl .dl-product-card { position: relative; display: grid; align-content: start; gap: 7px; min-height: 58px; padding: 10px; border: 1px solid var(--border); border-radius: 3px; transition: border-radius 0.85s var(--ease), transform 0.85s var(--ease), background 0.85s var(--ease); }
+.dl .dl-product-card span { width: 28%; height: 4px; margin-bottom: 2px; background: var(--dl-muted); opacity: .7; }
+.dl .dl-product-card i { width: 85%; height: 3px; background: var(--border); }
+.dl .dl-product-card i:last-of-type { width: 62%; }
+.dl .dl-product-card b { position: absolute; right: 10px; bottom: 10px; width: 24%; height: 14px; border: 1px solid var(--border); border-radius: 2px; }
+.dl .dl-product-card-large { min-height: 102px; }
+.dl .dl-product-card-wide { grid-column: 1 / -1; min-height: 48px; }
+.dl .dl-product-note { position: absolute; right: 10px; bottom: 8px; left: 58px; display: flex; justify-content: space-between; color: var(--dl-muted); font-size: 8px; letter-spacing: .08em; }
+.dl .dl-journey-caption { position: relative; display: grid; grid-template-columns: 36px 1fr 24px; align-items: center; gap: 10px; padding-top: 24px; }
+.dl .dl-journey-caption > .mono { color: var(--dl-muted); font-size: 10px; }
+.dl .dl-journey-caption h3 { font-size: 20px; }
+.dl .dl-journey-caption p { margin-top: 5px; color: var(--dl-muted); font-size: 13px; }
+.dl .dl-journey-arrow { justify-self: end; font-size: 18px; transition: transform 0.49s var(--ease); }
+.dl .dl-journey-visual:hover .dl-journey-arrow { transform: translate(2px, -2px); }
+
+.dl .dl-journey-visual[data-stage='0'] .dl-product { transform: rotate(-2deg) scale(.94); border-radius: 18px; }
+.dl .dl-journey-visual[data-stage='0'] .dl-product-card { border-style: dashed; }
+.dl .dl-journey-visual[data-stage='0'] .dl-product-sidebar { opacity: .35; }
+.dl .dl-journey-visual[data-stage='1'] .dl-product { transform: rotate(-1deg) scale(.97); }
+.dl .dl-journey-visual[data-stage='1'] .dl-product-card { border-radius: 0; background: color-mix(in srgb, var(--surface) 48%, transparent); }
+.dl .dl-journey-visual[data-stage='2'] .dl-product { transform: scale(.99); }
+.dl .dl-journey-visual[data-stage='2'] .dl-product-card { border-radius: 6px; }
+.dl .dl-journey-visual[data-stage='3'] .dl-product { transform: scale(1); box-shadow: 0 32px 60px -36px var(--shadow); }
+.dl .dl-journey-visual[data-stage='3'] .dl-product-card { border-radius: 8px; background: color-mix(in srgb, var(--surface) 68%, transparent); }
+
+/* Time left on the current stage while it plays by itself. */
+.dl .dl-journey-tabs button { position: relative; }
+.dl .dl-journey.is-auto button[aria-selected='true'] { border-bottom-color: var(--border); }
+.dl .dl-journey.is-auto button[aria-selected='true']::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--text); transform-origin: left; animation: journey-time 8.06s linear both; }
+@keyframes journey-time { from { transform: scaleX(0); } }
+
+/* Pointer highlight on the glass. */
+.dl .dl-journey-visual::before { opacity: 1; background: radial-gradient(360px circle at var(--sx, 0%) var(--sy, 0%), color-mix(in srgb, var(--text) 8%, transparent), transparent 70%); }
+
+/* The chart fills in as the product matures; the badge appears when it ships. */
+.dl .dl-product-bars { display: flex; align-items: flex-end; gap: 5px; height: 46px; margin-top: 8px; width: 66%; }
+.dl .dl-product-bars u { flex: 1; height: var(--h); border: 1px dashed var(--dl-muted); border-radius: 2px 2px 0 0; transform-origin: bottom; transform: scaleY(.22); transition: transform 0.85s var(--ease) calc(var(--i) * 42ms), background-color 0.49s ease; }
+.dl [data-stage='1'] .dl-product-bars u { transform: scaleY(.6); border-style: solid; }
+.dl [data-stage='2'] .dl-product-bars u { transform: scaleY(1); border-color: transparent; background: color-mix(in srgb, var(--text) 38%, transparent); }
+.dl [data-stage='3'] .dl-product-bars u { transform: scaleY(1); border-color: transparent; background: var(--text); }
+.dl .dl-product-card b { transition: background-color 0.49s ease, border-color 0.49s ease; }
+.dl [data-stage='2'] .dl-product-card b, .dl [data-stage='3'] .dl-product-card b { background: var(--text); border-color: var(--text); }
+.dl .dl-product-toolbar { align-items: center; }
+.dl .dl-product-toolbar em { margin-right: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 9px; font-style: normal; letter-spacing: .14em; text-transform: uppercase; opacity: 0; transform: translateY(6px); transition: opacity 0.49s ease, transform 0.85s var(--ease); }
+.dl .dl-product-toolbar em::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--text); animation: journey-live 1.73s ease-in-out infinite; }
+.dl [data-stage='3'] .dl-product-toolbar em { opacity: 1; transform: none; }
+@keyframes journey-live { 50% { opacity: .25; } }
+
+@media (max-width: 760px) {
+  .dl .dl-journey { grid-template-columns: 1fr; gap: 38px; }
+  .dl .dl-journey-copy { max-width: 620px; }
+  .dl .dl-journey-controls { margin-top: 30px; }
+  .dl .dl-product { min-height: 260px; }
+}
+@media (max-width: 380px) {
+  .dl .dl-journey { padding-inline: max(var(--gutter), 16px); }
+  .dl .dl-journey-tabs button { font-size: 11px; }
+  .dl .dl-journey-tabs button .mono { font-size: 9px; }
+  .dl .dl-journey-visual { padding: 15px; }
+  .dl .dl-product { grid-template-columns: 34px 1fr; min-height: 230px; }
+  .dl .dl-product-main { padding: 12px 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dl .dl-journey *, .dl .dl-journey *::before, .dl .dl-journey *::after { scroll-behavior: auto !important; transition-duration: 0ms !important; animation-duration: 0ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* Keep the sketch stages readable, and clear of the footnote. */
+.dl .dl-product-main { padding-bottom: 28px; }
+.dl [data-stage='0'] .dl-product, .dl [data-stage='0'] .dl-product-card { border-color: color-mix(in srgb, var(--text) 26%, transparent); }
+.dl [data-stage='0'] .dl-product-card i, .dl [data-stage='0'] .dl-product-heading span:last-child { background: color-mix(in srgb, var(--text) 18%, transparent); }

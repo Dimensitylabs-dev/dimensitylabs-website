@@ -19,7 +19,7 @@ export function PackageCard({ pkg, currency }: PackageCardProps) {
 
   return (
     <div
-      className={`relative flex flex-col justify-between h-full rounded-2xl transition-all duration-500 ${
+      className={`fx-card relative flex flex-col justify-between h-full rounded-2xl transition-all duration-500 ${
         isBusiness
           ? "bg-foreground/[0.03] border border-foreground/40 shadow-2xl z-10 lg:-translate-y-2 ring-1 ring-foreground/20"
           : isProfessional
