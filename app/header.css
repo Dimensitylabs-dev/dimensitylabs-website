@@ -454,3 +454,8 @@ html .site-header .wordmark .tm {
 @media (min-width: 1061px) {
   html body .site-header .nav a.nav-narrow { display: none; }
 }
+
+/* The capsule's top and bottom margins stay inside the header, so a gap remains above it while it sticks. */
+html body .site-header {
+  display: flow-root;
+}

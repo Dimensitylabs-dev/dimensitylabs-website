@@ -48,7 +48,7 @@
   }
 
   /* Invisible bridge so the pointer can travel from the link to the panel. */
-  .mega::before { content: ''; position: absolute; inset: -30px 0 100% 0; }
+  .mega::before { content: ''; position: absolute; inset: -22px 0 100% 0; }
 
   .mega-wrap.is-open .mega {
     translate: -50% 0;

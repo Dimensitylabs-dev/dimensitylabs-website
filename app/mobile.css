@@ -59,7 +59,6 @@
   html .dl[class] .dl-journey h2 { margin-top: 12px; font-size: 31px; line-height: 1.08; }
   html .dl[class] .dl-journey-intro { margin-top: 12px; font-size: 14.5px; line-height: 1.55; }
   html .dl[class] .dl-journey-controls { margin-top: 18px; }
-  html .dl[class] :is(.dl-journey-range, .dl-journey-range-label, .dl-journey-range-ends) { display: none; }
   html .dl[class] .dl-journey-visual { padding: 12px; border-radius: 22px; }
   html .dl[class] .dl-journey-visual[data-stage] .dl-product { zoom: 0.74; }
   html .dl[class] .dl-journey-caption { padding-top: 14px; }
@@ -147,12 +146,7 @@
   html main#main-content.dl:has(> .hero) > * { order: 5; }
   html main#main-content.dl:has(> .hero) > .hero { order: 1; }
   html main#main-content.dl:has(> .hero) > section[aria-labelledby='work-title'] { order: 2; }
-  html main#main-content.dl:has(> .hero) > #capabilities { order: 3; }
-  html main#main-content.dl:has(> .hero) > div:has(> .split) { order: 4; }
 
-  html main#main-content.dl > .ticker,
-  html main#main-content.dl > .dl-journey,
-  html main#main-content.dl > .statement,
   html main#main-content.dl > section:has(> .logo-stage) { display: none; }
 
   html .dl[class] .hero-eyebrow { display: none; }
@@ -162,20 +156,10 @@
   html .dl[class] .hero { padding-bottom: 84px; }
 
   /* Work: no empty screenshot boxes until there are real screenshots. */
-  html .dl[class] section[aria-labelledby='work-title'] .section-head p,
   html .dl[class] .work-media,
   html .dl.pg-work[class] .wk-media { display: none; }
   html .dl[class] section[aria-labelledby='work-title'] .work-grid { gap: 8px; }
   html .dl[class] section[aria-labelledby='work-title'] .work-meta { padding: 14px 16px; border: 1px solid var(--border); border-radius: 18px; }
-
-  /* Services: one tappable row each. */
-  html .dl[class] #capabilities .section-head p,
-  html .dl[class] #capabilities :is(.card-num, .card p) { display: none; }
-  html .dl[class] #capabilities .card-grid { gap: 8px; }
-  html .dl[class] #capabilities .card { position: relative; flex-direction: row; align-items: center; justify-content: space-between; padding: 0 16px; min-height: 58px; border-radius: 18px; }
-  html .dl[class] #capabilities .card h3 { margin: 0; font-size: 15.5px; }
-  html .dl[class] #capabilities .card-link { position: absolute; inset: 0; justify-content: flex-end; margin: 0; padding-right: 16px; font-size: 0; border: 0; }
-  html .dl[class] #capabilities .card-link::after { content: '→'; font-size: 16px; }
 
   html .dl[class] section[aria-labelledby='work-title'] { padding-top: 32px !important; }
   html .dl[class] .split { padding-block: 24px 32px; }
@@ -187,24 +171,20 @@
   html .dl[class]:not(.pg-home) .page-head::before,
   html .dl.pg-contact[class] .contact::before { display: none; }
   html .dl[class] .block-head { gap: 6px; margin-bottom: 16px; }
-  html .dl[class] .block-head p:not(.kicker) { display: none; }
 
   /* Services: no technology wall; process and integrity become short lists. */
   html .dl.pg-services[class] section.wrap[aria-label='Services'] { padding-bottom: 16px !important; }
-  html .dl.pg-services[class] section.block:has(.stack-grid) { display: none; }
   html .dl.pg-services[class] .timeline { gap: 8px; }
   html .dl.pg-services[class] .step { min-height: 0; margin-block: 0; padding-block: 14px; }
   html .dl.pg-services[class] .step h3 { margin: 4px 0 0; font-size: 16px; }
   html .dl.pg-services[class] .step p { margin-top: 4px; font-size: 13.5px; line-height: 1.5; }
-  html .dl.pg-services[class] .step ul { display: none; }
   html .dl.pg-services[class] .integrity { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   html .dl.pg-services[class] .int-card { min-height: 0; padding: 14px; border-radius: 18px; }
-  html .dl.pg-services[class] .int-card :is(p, svg) { display: none; }
+  html .dl.pg-services[class] .int-card svg { display: none; }
+  html .dl.pg-services[class] .int-card p { margin-top: 6px; font-size: 13px; line-height: 1.5; }
   html .dl.pg-services[class] .int-card h3 { margin: 0; font-size: 13.5px; line-height: 1.3; }
 
   /* Work: the name, two lines about it, and the case study link. */
-  html .dl.pg-work[class] .page-head p:not(.kicker),
-  html .dl.pg-work[class] .wk-info .chips { display: none; }
   html .dl.pg-work[class] .work-list { gap: 10px; }
   html .dl.pg-work[class] .work-item .wk-info { padding: 16px 18px 8px; border: 1px solid var(--border); border-radius: 20px; }
   html .dl.pg-work[class] .wk-info h2,
@@ -220,12 +200,10 @@
   html .dl.pg-about[class] .person-photo { display: none; }
   html .dl.pg-about[class] .person h3 { font-size: 15px; }
   html .dl.pg-about[class] .person .role { font-size: 9.5px; }
-  html .dl.pg-about[class] .person > p { display: none; }
 
   /* Contact: email, phone and the form. */
   html .dl.pg-contact[class] .details { gap: 8px; }
   html .dl.pg-contact[class] .detail { margin-block: 0; padding: 12px 16px; }
-  html .dl.pg-contact[class] .detail:nth-child(n + 3) { display: none; }
   html .dl.pg-contact[class] .form-card { padding: 18px; border-radius: 22px; }
 
   /* Careers (utility-class layout). */
@@ -234,16 +212,12 @@
   html main#main-content:not(.dl) :is(#open-positions, #apply-form, section.py-20) { padding-block: 28px; }
   html main#main-content:not(.dl) :is(#open-positions, #apply-form, section.py-20) .mb-16 { margin-bottom: 16px; }
   html main#main-content:not(.dl) :is(#open-positions, #apply-form, section.py-20) h2 { font-size: 27px; line-height: 1.1; }
-  html main#main-content:not(.dl) :is(#open-positions, #apply-form) .mb-16 > p { display: none; }
   html main#main-content:not(.dl) #open-positions .space-y-4 > * + * { margin-top: 8px; }
   html main#main-content:not(.dl) #open-positions h3 { font-size: 17px; }
-  html main#main-content:not(.dl) #open-positions .fx-card button .space-y-1\.5 > :not(:first-child),
-  html main#main-content:not(.dl) #open-positions .fx-card button h3 ~ * { display: none; }
   html main#main-content:not(.dl) #open-positions .fx-card button[data-state] { flex-direction: row; align-items: center; gap: 12px; padding: 14px 16px; }
   html main#main-content:not(.dl) section.py-20 .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   html main#main-content:not(.dl) section.py-20 .grid > div { padding: 14px; }
-  html main#main-content:not(.dl) section.py-20 .grid > div > div:first-child,
-  html main#main-content:not(.dl) section.py-20 .grid p { display: none; }
+  html main#main-content:not(.dl) section.py-20 .grid p { margin-top: 6px; font-size: 13px; line-height: 1.5; }
   html main#main-content:not(.dl) section.py-20 .grid h3 { font-size: 14px; line-height: 1.3; }
   html main#main-content:not(.dl) section.py-20 .grid > div > * + * { margin-top: 0; }
   html main#main-content:not(.dl) #apply-form form { padding: 18px; }
@@ -258,8 +232,8 @@
 
 /* Load speed on phones: first-screen text paints straight away instead of waiting for the entrance animation. */
 @media (max-width: 640px) {
-  html.js .dl[class] :is(.hero, .page-head, .contact-lead) :is([data-reveal], [data-reveal] *),
-  html.js .dl[class] :is(.hero, .page-head, .contact-lead)[data-reveal],
+  html.js .dl[class] :is(.hero, .page-head, .contact-lead) :is([data-reveal], [data-reveal] *):not(.odo):not(.odo *),
+  html.js .dl[class] :is(.hero, .page-head, .contact-lead)[data-reveal]:not(.odo),
   html.js .dl[class] :is(.hero, .page-head, .contact-lead) [data-split] * {
     opacity: 1 !important;
     transform: none !important;
