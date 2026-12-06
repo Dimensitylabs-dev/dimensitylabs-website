@@ -1,0 +1,86 @@
+/* Home hero art: the Dimensity mark as a service menu. */
+/* The padding keeps the coordinates above the art and the Web, Mobile, AI list beside it. */
+html .dl .sculpture.hxm { display: flex; align-items: center; min-width: 0; min-height: 620px; padding: 76px 104px 20px 0; perspective: none; }
+
+.hxm-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  height: 500px;
+  padding: 40px 28px 26px;
+  overflow: hidden;
+  color: #f4f3ef;
+  background: linear-gradient(155deg, #2a2a2d, #050506 72%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 32px;
+  box-shadow: 0 50px 90px -55px rgba(0, 0, 0, 0.6);
+}
+
+.hxm-mark { position: relative; width: min(100%, 360px); aspect-ratio: 290 / 264; margin: 0 auto; container-type: inline-size; }
+.hxm-mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.hxm-piece { fill: #f4f3ef; opacity: 0.5; cursor: pointer; transition: translate 0.45s var(--ease), opacity 0.3s ease; }
+.hxm-piece.is-on { opacity: 1; }
+.hxm-p1.is-on { translate: -7px -7px; }
+.hxm-p2.is-on { translate: 7px -7px; }
+.hxm-p3.is-on { translate: -7px 7px; }
+.hxm-p4.is-on { translate: 7px 7px; }
+.hxm-stop { fill: #f4f3ef; animation: hxm-float 5s ease-in-out infinite; }
+
+/* Labels sit over their pieces and move with them. */
+.hxm-label {
+  position: absolute;
+  padding: 0;
+  color: #101010;
+  font: inherit;
+  font-size: clamp(11px, 4.1cqw, 14.5px);
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: translate 0.45s var(--ease);
+}
+.hxm-label:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.hxm-l1 { left: 6.5%; top: 34%; width: 33%; }
+.hxm-l2 { left: 52%; top: 31%; width: 24%; }
+.hxm-l3 { left: 11%; top: 69%; width: 24%; color: #f4f3ef; text-align: center; }
+.hxm-l4 { left: 52%; top: 56%; width: 26%; }
+.hxm-l1.is-on { translate: -7px -7px; }
+.hxm-l2.is-on { translate: 7px -7px; }
+.hxm-l3.is-on { translate: -7px 7px; }
+.hxm-l4.is-on { translate: 7px 7px; }
+
+.hxm-say { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; min-height: 66px; }
+.hxm-say strong { display: block; font-size: 17px; line-height: 1.35; }
+.hxm-say .hxm-swap span { display: block; margin-top: 4px; color: #bdbdc1; font-size: 13px; }
+.hxm-say a { flex: none; padding: 9px 16px; color: #101010; font-size: 12.5px; font-weight: 600; text-decoration: none; background: #fff; border-radius: 999px; transition: translate 0.25s var(--ease); }
+.hxm-say a:hover { translate: 0 -2px; }
+
+.hxm-swap { animation: hxm-in 0.45s var(--ease); }
+
+@keyframes hxm-in { from { opacity: 0; translate: 0 12px; } }
+@keyframes hxm-float { 50% { translate: 0 8px; } }
+
+/* Narrow screens: leave clear room above the art for the coordinates and plus marks. */
+@media (max-width: 1100px) {
+  html .dl .sculpture.hxm { min-height: 0; padding: 104px 0 0; }
+  html .dl .sculpture.hxm .coords { top: 8px; right: 0; }
+  html .dl .sculpture.hxm .plus-a { top: 56px; bottom: auto; left: 12px; }
+  html .dl .sculpture.hxm .plus-b { top: 68px; right: 8px; bottom: auto; }
+}
+
+@media (max-width: 480px) {
+  .hxm-stage { height: 470px; padding: 30px 18px 18px; border-radius: 26px; }
+  .hxm-mark { width: 94%; }
+  .hxm-say { flex-direction: column; align-items: flex-start; }
+  .hxm-say strong { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hxm-stop, .hxm-swap { animation: none; }
+}

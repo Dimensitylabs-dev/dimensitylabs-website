@@ -16,6 +16,12 @@ const nextConfig = {
         destination: '/projects',
         permanent: true,
       },
+      // Pricing is hidden for now. Remove this entry to bring the page back.
+      {
+        source: '/pricing',
+        destination: '/contact',
+        permanent: false,
+      },
     ]
   },
   async headers() {

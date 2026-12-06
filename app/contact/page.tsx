@@ -68,8 +68,8 @@ export default function ContactPage() {
           <ul className="details" data-reveal>
             <li className="detail">
               <span className="label mono">Email</span>
-              <a href="mailto:business@dimensitylabs.dev">business@dimensitylabs.dev</a>
-              <CopyButton text="business@dimensitylabs.dev" label="Copy email address" />
+              <a href="mailto:contact@dimensitylabs.com">contact@dimensitylabs.com</a>
+              <CopyButton text="contact@dimensitylabs.com" label="Copy email address" />
             </li>
             <li className="detail">
               <span className="label mono">Phone</span>

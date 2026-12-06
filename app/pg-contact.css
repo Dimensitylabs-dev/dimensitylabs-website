@@ -81,7 +81,7 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+  transition: border-color 0.31s ease, background-color 0.31s ease, color 0.31s ease;
 }
 
 .dl.pg-contact .copy:hover{
@@ -159,7 +159,7 @@
   border-radius: 2px;
   font: inherit;
   font-size: 16px;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  transition: border-color 0.31s ease, background-color 0.31s ease;
 }
 
 .dl.pg-contact textarea.control{
@@ -237,7 +237,7 @@
 
 .dl.pg-contact .field.has-error .error{
   display: flex;
-  animation: error-in 0.3s var(--ease);
+  animation: error-in 0.37s var(--ease);
 }
 
 @keyframes error-in{
@@ -299,12 +299,12 @@
 }
 
 .dl.pg-contact .success.is-shown .ring{
-  animation: draw 0.9s var(--ease) forwards;
+  animation: draw 1.11s var(--ease) forwards;
 }
 
 .dl.pg-contact .success.is-shown .tick{
   stroke: var(--violet);
-  animation: draw 0.7s var(--ease) 0.5s forwards;
+  animation: draw 0.85s var(--ease) 0.48s forwards;
 }
 
 @keyframes draw{

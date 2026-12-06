@@ -7,6 +7,18 @@
 @import './pg-about.css';
 @import './pg-contact.css';
 @import './pg-404.css';
+@import './fx.css';
+@import './header.css';
+@import './home-play.css';
+@import './home-journey.css';
+@import './page-fx.css';
+@import './shape.css';
+@import './mega.css';
+@import './smooth.css';
+@import './buttery.css';
+@import './hero-screens.css';
+@import './hero-mark.css';
+@import './mobile.css';
 
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
@@ -19,15 +31,15 @@
   --dl-muted: #6b6b6b; /* small text; #777777 fails 4.5:1 on this background */
   --faint: #777777; /* large decorative text only */
   --border: #dfdfdf;
-  --violet: #9275ff;
-  --blue: #a5b9ff;
-  --link: #6a4fe0;
+  --violet: #8a8a90;
+  --blue: #c2c2c6;
+  --link: #3d3d42;
   --danger: #b3261e;
   --glass: rgba(255, 255, 255, 0.55);
   --glass-edge: rgba(255, 255, 255, 0.95);
-  --shadow: rgba(40, 28, 110, 0.18);
+  --shadow: rgba(0, 0, 0, 0.16);
   --grain: 0.07;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease: cubic-bezier(0.33, 0.12, 0.15, 1);
   --gutter: clamp(20px, 4vw, 56px);
   --maxw: 1360px;
   --header-h: 72px;
@@ -57,7 +69,7 @@
   --chart-3: var(--link);
   --chart-4: var(--dl-muted);
   --chart-5: var(--border);
-  --radius: 0.25rem;
+  --radius: 1rem;
   --sidebar: var(--bg);
   --sidebar-foreground: var(--text);
   --sidebar-primary: var(--text);
@@ -69,21 +81,21 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #0f0e13;
-  --surface: #17161d;
+  --bg: #0f0f0f;
+  --surface: #181818;
   --text: #f3f2ee;
-  --dl-muted: #a3a1ad;
-  --faint: #8b8995;
-  --border: #2a2833;
-  --violet: #a992ff;
-  --blue: #8fa8ff;
-  --link: #b9a8ff;
+  --dl-muted: #a5a5a5;
+  --faint: #8c8c8c;
+  --border: #2c2c2c;
+  --violet: #a8a8ae;
+  --blue: #6e6e74;
+  --link: #d6d6da;
   --danger: #ff8a80;
   --glass: rgba(255, 255, 255, 0.07);
   --glass-edge: rgba(255, 255, 255, 0.24);
   --shadow: rgba(0, 0, 0, 0.6);
   --grain: 0.05;
-  --destructive-foreground: #0f0e13;
+  --destructive-foreground: #0f0f0f;
   color-scheme: dark;
 }
 
@@ -139,6 +151,11 @@
   }
   html {
     scroll-behavior: smooth;
+  }
+
+  /* Lenis does the easing itself; two kinds of smoothing would fight. */
+  html.lenis {
+    scroll-behavior: auto;
   }
   /* WCAG 2.1 — visible focus ring for keyboard navigation */
   :focus-visible {

@@ -26,7 +26,6 @@
   z-index: 20;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   border-block: 1px solid var(--border);
 }
 
@@ -58,7 +57,7 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  transition: color 0.31s ease, border-color 0.31s ease, background-color 0.31s ease;
 }
 
 .dl.pg-work .filter:hover{
@@ -90,7 +89,7 @@
 }
 
 .dl.pg-work .work-item.is-showing{
-  animation: item-in 0.6s var(--ease) both;
+  animation: item-in 0.73s var(--ease) both;
 }
 
 @keyframes item-in{
@@ -136,7 +135,7 @@
 
 .js .dl.pg-work .is-in .wk-media{
   clip-path: inset(0);
-  transition: clip-path 1.1s var(--ease);
+  transition: clip-path 1.36s var(--ease);
 }
 
 .dl.pg-work .wk-art{
@@ -147,8 +146,8 @@
     radial-gradient(40% 48% at var(--x2, 72%) var(--y2, 68%), var(--blue), transparent 70%);
   opacity: 0.6;
   filter: blur(26px);
-  animation: art-drift 14s ease-in-out infinite alternate;
-  transition: transform 1.4s var(--ease);
+  animation: art-drift 24.57s ease-in-out infinite alternate;
+  transition: transform 1.72s var(--ease);
 }
 
 .dl.pg-work .work-item:hover .wk-art{
@@ -268,7 +267,7 @@
   height: 1px;
   background: currentColor;
   transform-origin: left;
-  transition: transform 0.4s var(--ease);
+  transition: transform 0.49s var(--ease);
 }
 
 .dl.pg-work .wk-toggle:hover .label::after{
@@ -277,7 +276,7 @@
 
 .dl.pg-work .wk-toggle .arr{
   display: inline-block;
-  transition: transform 0.5s var(--ease);
+  transition: transform 0.62s var(--ease);
 }
 
 .dl.pg-work .wk-toggle[aria-expanded="true"] .arr{
@@ -287,7 +286,7 @@
 .dl.pg-work .wk-panel{
   display: grid;
   grid-template-rows: 1fr; 
-  transition: grid-template-rows 0.55s var(--ease);
+  transition: grid-template-rows 0.67s var(--ease);
 }
 
 .js .dl.pg-work .wk-panel{

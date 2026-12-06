@@ -1,0 +1,270 @@
+/* Rounded shapes, drawn separators and the animations that go with them.
+   Imported last so it settles the corners for every page. */
+
+/* ---------- Corners ---------- */
+html body :is(.btn, .nav-cta) { border-radius: 999px; }
+html .dl[class] :is(.btn, .filter, .copy, .tier, .wk-tier, .globe-tip) { border-radius: 999px; }
+html .dl[class] .chips li { border-radius: 999px; }
+html .dl[class] .coords { border-radius: 16px; }
+html .dl[class] .control { border-radius: 16px; }
+html .dl[class] textarea.control { border-radius: 22px; }
+html .dl[class] :is(.card, .int-card, .form-card, .work-media, .wk-media, .person-photo) { border-radius: 28px; }
+html .dl[class] .dl-journey-visual { border-radius: 32px; }
+html .dl[class] .dl-journey-visual[data-stage] .dl-product { border-radius: 22px; }
+html .dl[class] .dl-journey-visual[data-stage] .dl-product-card { border-radius: 14px; }
+html .dl[class] :is(.dl-product-card span, .dl-product-card i, .dl-product-heading span) { border-radius: 999px; }
+html .dl[class] .dl-product-card b { border-radius: 999px; }
+html .dl[class] .dl-product-bars u { border-radius: 999px; }
+html .dl[class] .dl-product-sidebar i { border-radius: 50%; }
+
+/* Pricing, careers, legal and detail pages (utility classes). */
+html main:not(.dl) :is(.rounded, .rounded-sm, .rounded-md) { border-radius: 14px; }
+html main:not(.dl) .border:not(.rounded-full, [role='checkbox'], [type='checkbox'], [type='radio'], [role='radio']) { border-radius: 22px; }
+html main:not(.dl) span.rounded-md { border-radius: 999px; }
+html main .fx-card { border-radius: 28px; }
+html main .fx-card > .border-t:last-child { border-radius: 0 0 28px 28px; }
+
+@media (max-width: 1060px) {
+  html .site-header { border-radius: 0 0 24px 24px; }
+  html .site-header .nav a { border-bottom: 0; border-radius: 999px; padding-inline: 16px; }
+  html .site-header .nav { border-radius: 0 0 24px 24px; }
+}
+
+/* ---------- The kicker mark: a shape that morphs, in place of a dash ---------- */
+html .dl[class] .kicker::before {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--text);
+  animation: morph 7.02s var(--ease) infinite;
+}
+
+@keyframes morph {
+  0%, 100% { border-radius: 50%; rotate: 0deg; scale: 1; }
+  35% { border-radius: 4px; rotate: 90deg; scale: 0.9; }
+  70% { border-radius: 50% 50% 4px 50%; rotate: 225deg; scale: 1.1; }
+}
+
+/* ---------- Section separators: a different moving motif on each page ---------- */
+html .dl[class] :is(.block, .split) { position: relative; border-top: 0; }
+
+html .dl[class] :is(.block, .split)::before,
+html main:not(.dl) section:is(.border-t, .border-y)::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: var(--gutter);
+  right: var(--gutter);
+  height: 24px;
+  transform: none;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, var(--text) 50%, transparent) 0 0 / 35% 100% no-repeat,
+    color-mix(in srgb, var(--text) 24%, transparent);
+  -webkit-mask: var(--sep) repeat-x 0 50% / var(--sep-size, 48px) 24px;
+  mask: var(--sep) repeat-x 0 50% / var(--sep-size, 48px) 24px;
+  animation: sep-flow 9.1s linear infinite;
+}
+
+@keyframes sep-flow {
+  from { background-position: -60% 0, 0 0; -webkit-mask-position: 0 50%; mask-position: 0 50%; }
+  to { background-position: 160% 0, 0 0; -webkit-mask-position: var(--sep-size, 48px) 50%; mask-position: var(--sep-size, 48px) 50%; }
+}
+
+/* Home: the logo's own pieces (square, quarter, circle, full stop). */
+html .dl[class] {
+  --sep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='24'%3E%3Crect x='6' y='7' width='10' height='10' rx='2'/%3E%3Cpath d='M30 7a10 10 0 0 1 10 10H30z'/%3E%3Ccircle cx='59' cy='12' r='5'/%3E%3Ccircle cx='83' cy='15' r='2.5'/%3E%3C/svg%3E");
+  --sep-size: 96px;
+}
+
+/* Services: a flowing wave. */
+html .dl.pg-services {
+  --sep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='M0 12C8 3 16 3 24 12S40 21 48 12' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --sep-size: 48px;
+}
+
+/* About: beads that swell and shrink. */
+html .dl.pg-about {
+  --sep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='24'%3E%3Ccircle cx='6' cy='12' r='1.5'/%3E%3Ccircle cx='20' cy='12' r='3'/%3E%3Ccircle cx='37' cy='12' r='5'/%3E%3Ccircle cx='54' cy='12' r='3'/%3E%3Ccircle cx='66' cy='12' r='1.5'/%3E%3C/svg%3E");
+  --sep-size: 72px;
+}
+
+/* Utility-class pages: sound-bar pills. */
+html main:not(.dl) {
+  --sep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='24'%3E%3Crect x='3' y='8' width='4' height='8' rx='2'/%3E%3Crect x='13' y='3' width='4' height='18' rx='2'/%3E%3Crect x='23' y='6' width='4' height='12' rx='2'/%3E%3Crect x='33' y='10' width='4' height='4' rx='2'/%3E%3C/svg%3E");
+  --sep-size: 40px;
+}
+
+html main:not(.dl) section:is(.border-t, .border-y, .border-b) { position: relative; border-block-width: 0; }
+
+/* Closing calls to action become rounded panels with a light running round the edge. */
+@property --beam {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+html .dl[class] :is(.cta-block, .cta, .form-card) {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    conic-gradient(from var(--beam), var(--border) 0 68%, var(--text) 84%, var(--border) 96%) border-box;
+  animation: beam 9.1s linear infinite;
+}
+
+html .dl[class] :is(.cta-block, .cta) {
+  margin-block: 56px 24px;
+  padding: clamp(36px, 6vw, 80px) clamp(22px, 5vw, 72px);
+  border-radius: 40px;
+}
+
+/* .wrap and the panel can be the same element, so keep it off the screen edges. */
+html .dl[class] .wrap:is(.cta-block, .cta) { width: min(100% - 2 * var(--gutter), var(--maxw)); margin-inline: auto; }
+
+@keyframes beam {
+  to { --beam: 360deg; }
+}
+
+/* Footer: a raised rounded sheet. */
+html .site-footer {
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 44px 44px 0 0;
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
+}
+
+html .site-footer::before {
+  top: -3px;
+  left: 50%;
+  width: 72px;
+  height: 6px;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: var(--text);
+  animation: grab 4.68s var(--ease) infinite;
+}
+
+@keyframes grab {
+  50% { width: 150px; }
+}
+
+html .site-footer .footer-bottom { border-top: 0; }
+
+html .ticker { border-block: 0; }
+html .ticker-track { padding-block: 4px; }
+
+/* ---------- Line-separated lists become rounded rows ---------- */
+html .dl[class] :is(.points li, .rules li, .facts li, .detail, .acc-item, .covers li, .step li),
+html .dl[class] :is(.points li, .rules li, .facts li, .detail, .covers li, .step li):last-child {
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+}
+
+html .dl[class] .points li { padding: 22px 24px 22px 72px; }
+html .dl[class] .points li::before { left: 26px; }
+html .dl.pg-about .rules li { padding: 22px 24px 22px 76px; }
+html .dl.pg-about .rules li::before { left: 26px; top: 28px; }
+html .dl.pg-about .rules li::after { display: none; }
+html .dl.pg-about .facts li { padding: 14px 22px; }
+html .dl.pg-contact .detail { padding: 14px 20px; }
+html .dl.pg-services .acc { border-bottom: 0; }
+html .dl.pg-services .acc-item { overflow: hidden; margin-bottom: 16px; border-radius: 28px; }
+html .dl.pg-services .acc-item.is-open { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+html .dl.pg-services .acc-trigger { padding-inline: 28px; }
+html .dl.pg-services .acc-trigger:hover .title { translate: 10px 0; }
+html .dl.pg-services .acc-body { padding-inline: 28px; }
+html .dl.pg-services :is(.covers li, .step li) { margin-bottom: 8px; padding: 11px 18px; border-radius: 16px; }
+html .dl.pg-work .wk-panel dl { padding: 22px; border: 1px solid var(--border); border-radius: 22px; }
+html .dl.pg-404 .nf-links { border-top: 0; }
+html .dl.pg-404 .nf-links a { padding: 16px 20px; border: 1px solid var(--border); border-radius: 22px; }
+
+/* Technology grid: separate rounded tiles instead of ruled cells. */
+html .dl.pg-services .stack-grid { gap: 14px; border: 0; background: none; }
+html .dl.pg-services .stack-cell { border: 1px solid var(--border); border-radius: 26px; }
+html .dl.pg-services .stack-cell::after { display: none; }
+
+/* Work filters and the journey tabs: floating pills. */
+html .dl.pg-work .filters { border-block: 0; background: none; backdrop-filter: none; }
+html .dl.pg-work .filters-inner {
+  min-height: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 34px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+html .dl[class] .dl-journey-tabs { gap: 4px; padding: 5px; border: 1px solid var(--border); border-radius: 26px; }
+html .dl[class] .dl-journey-tabs button { justify-items: center; padding: 9px 4px 12px; border: 0; border-radius: 20px; transition: background-color 0.49s var(--ease), color 0.49s var(--ease); }
+html .dl[class] .dl-journey-tabs button[aria-selected='true'] { background: color-mix(in srgb, var(--text) 9%, transparent); }
+html .dl[class] .dl-journey.is-auto button[aria-selected='true']::after { left: 16px; right: 16px; bottom: 5px; border-radius: 999px; }
+
+/* ---------- More kinds of movement ---------- */
+/* Dashed lines march round the capability drawings on hover. */
+html .dl[class] .card:hover .art-stroke { stroke-dasharray: 7 6; animation: march 1.27s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -26; } }
+
+html .dl[class] .int-card:hover svg { animation: wobble 1s var(--ease); }
+@keyframes wobble {
+  25% { rotate: -7deg; }
+  55% { rotate: 5deg; }
+  80% { rotate: -2deg; }
+}
+
+html .dl.pg-about .person-photo::before { animation: drift 11.7s ease-in-out infinite alternate; }
+@keyframes drift { to { translate: 7% -6%; scale: 1.15; } }
+
+@keyframes swing { from { rotate: x 28deg; scale: 0.92; } }
+@keyframes pop { from { scale: 0.6; rotate: -6deg; opacity: 0.3; } }
+@keyframes from-left { from { translate: -48px 0; opacity: 0.35; } }
+@keyframes from-right { from { translate: 48px 0; opacity: 0.35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html .dl[class] .kicker::before,
+  html .dl[class] :is(.block, .split)::before,
+  html main:not(.dl) section::before,
+  html .dl[class] :is(.cta-block, .cta, .form-card),
+  html .site-footer::before,
+  html .dl[class] .person-photo::before {
+    animation: none;
+  }
+}
+
+/* Keep the running edge light alongside the rise-in on inner pages. */
+/* Smaller laptops: a little more air between the menu words. */
+@media (min-width: 1061px) and (max-width: 1280px) {
+  html body .site-header .nav { gap: 26px; padding-inline: 12px; }
+}
+
+html .dl[class].pg-work .filters-inner { width: min(100% - 2 * var(--gutter), var(--maxw)); margin-inline: auto; padding-inline: 14px; }
+
+/* Utility-class pages: ruled columns and panels become rounded boxes. */
+html main:not(.dl) div.border-t.group { padding: 24px; border-width: 1px; border-radius: 24px; }
+
+html body kbd { border-radius: 999px; }
+
+/* Contact rows: leave the address room to stay on one line. */
+html .dl[class].pg-contact .detail { grid-template-columns: 58px minmax(0, 1fr) auto; gap: 10px; padding-inline: 18px; }
+html .dl[class].pg-contact .detail a { font-size: 17px; }
+@media (max-width: 640px) {
+  html .dl[class].pg-contact .detail { grid-template-columns: minmax(0, 1fr) auto; }
+  html .dl[class].pg-contact .detail a { font-size: 15px; }
+}
+
+/* Smaller dividers inside panels turn into dotted trails. */
+html main:not(.dl) :is(div.border-t:not(.group), h3.border-b) {
+  border-style: dotted;
+  border-color: color-mix(in srgb, var(--text) 22%, transparent);
+}
+html main:not(.dl) div.border-t:not(.group) { border-width: 3px 0 0; }
+html main:not(.dl) h3.border-b { border-width: 0 0 3px; }
+
+/* The price sits in its own rounded well instead of between two rules. */
+html main:not(.dl) .fx-card div.border-y { padding-inline: 20px; border: 1px solid color-mix(in srgb, var(--text) 12%, transparent); border-radius: 22px; }
+html main:not(.dl) .fx-card div.border-y > div:first-child { flex-wrap: wrap; row-gap: 4px; }
+html main:not(.dl) .fx-card div.border-y span.text-5xl { font-size: clamp(38px, 3.7vw, 56px); }
+
+/* Rows that slide in from the side must never widen the page on phones. */
+html main { overflow-x: clip; }

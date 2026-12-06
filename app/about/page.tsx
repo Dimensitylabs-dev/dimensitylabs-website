@@ -99,14 +99,14 @@ export default function AboutPage() {
         <ul className="people" aria-label="Team">
           {PEOPLE.map((p, i) => (
             <li key={p.name} className="person" data-reveal style={delay(i, 0.07)}>
-              <div className="person-photo" role="img" aria-label={`Photo of ${p.name} to be added`}>
+              <div className="person-photo" data-tilt role="img" aria-label={`Photo of ${p.name} to be added`}>
                 <span className="mono">[Team photo]</span>
               </div>
               <div>
                 <h3>{p.name}</h3>
                 <p className="role mono">{p.role}</p>
               </div>
-              <p>{p.bio}</p>
+              {p.bio && <p>{p.bio}</p>}
             </li>
           ))}
         </ul>

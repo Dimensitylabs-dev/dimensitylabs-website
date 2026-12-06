@@ -1,0 +1,104 @@
+/* Home hero art: a sample product on two screens. */
+/* The padding keeps the coordinates above the art and the Web, Mobile, AI list beside it. */
+html .dl .sculpture.hxs { display: flex; align-items: center; min-width: 0; min-height: 620px; padding: 76px 104px 20px 0; perspective: none; }
+
+.hxs-stage {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+  color: #101010;
+  background: linear-gradient(155deg, #2a2a2d, #050506 72%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 32px;
+  box-shadow: 0 50px 90px -55px rgba(0, 0, 0, 0.6);
+}
+
+.hxs-orb,
+.hxs-moon { position: absolute; border-radius: 50%; background: #f4f3ef; }
+.hxs-orb { top: 40px; left: 14px; width: 84px; height: 84px; animation: hxs-float 5s ease-in-out infinite; }
+.hxs-moon { top: -130px; right: -120px; width: 300px; height: 300px; opacity: 0.13; }
+.hxs-tag { position: absolute; top: 20px; right: 24px; z-index: 1; color: #cfcfd2; font-size: 11px; }
+
+.hxs-window {
+  position: relative;
+  width: 86%;
+  margin: 56px 0 0 30px;
+  overflow: hidden;
+  background: #f7f6f2;
+  border-radius: 18px;
+  box-shadow: 0 30px 60px -30px #000;
+}
+
+.hxs-bar { display: flex; align-items: center; gap: 6px; padding: 11px 14px; color: #6d6d70; font-size: 11px; border-bottom: 1px solid #e2e1dc; }
+.hxs-bar i { width: 8px; height: 8px; border-radius: 50%; background: #cdccc7; }
+.hxs-bar span { margin-left: 6px; padding: 2px 12px; background: #ecebe6; border-radius: 999px; }
+.hxs-page { height: 300px; padding: 22px; }
+.hxs-title { max-width: 11em; margin: 20px 0 8px; font-size: 29px; font-weight: 800; line-height: 1.08; letter-spacing: -0.03em; }
+.hxs-note { color: #66666a; font-size: 12px; }
+.hxs-pill { display: inline-block; margin-top: 14px; padding: 8px 16px; color: #fff; background: #101010; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+.hxs-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 22px; }
+.hxs-tiles em { height: 44px; background: #e6e5df; border-radius: 10px; }
+
+.hxs-phone {
+  position: absolute;
+  right: 24px;
+  bottom: 74px;
+  width: 140px;
+  padding: 14px 11px;
+  font-size: 11px;
+  background: #f7f6f2;
+  border: 5px solid #0b0b0c;
+  border-radius: 26px;
+  box-shadow: 0 30px 50px -20px #000;
+}
+
+.hxs-art { height: 82px; margin: 9px 0; background: radial-gradient(circle at 82% 94%, #101010 32%, #dcdbd5 33%); border-radius: 12px; }
+.hxs-small { font-size: 13px; font-weight: 800; line-height: 1.18; }
+.hxs-phone .hxs-pill { margin-top: 8px; padding: 5px 10px; font-size: 9px; }
+
+.hxs-picks { position: absolute; bottom: 22px; left: 24px; display: flex; flex-wrap: wrap; gap: 6px; }
+.hxs-picks button {
+  padding: 6px 13px;
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.hxs-picks button[aria-pressed='true'] { color: #101010; background: #fff; }
+
+.hxs-swap { animation: hxs-in 0.5s var(--ease); }
+
+@keyframes hxs-in { from { opacity: 0; translate: 0 18px; } }
+@keyframes hxs-float { 50% { translate: 0 14px; } }
+
+@media (max-width: 1100px) {
+  html .dl .sculpture.hxs { min-height: 0; padding: 76px 0 0; }
+}
+
+@media (max-width: 480px) {
+  .hxs-stage { height: 470px; border-radius: 26px; }
+  .hxs-window { width: auto; margin: 50px 14px 0; }
+  .hxs-page { padding: 16px; }
+  .hxs-title { max-width: 8em; font-size: 20px; }
+  .hxs-tiles { width: 55%; }
+  .hxs-phone { right: 12px; bottom: 88px; width: 112px; }
+  .hxs-picks { right: 14px; bottom: 14px; left: 14px; }
+  .hxs-picks button { padding: 5px 10px; font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hxs-orb, .hxs-swap { animation: none; }
+}
+
+/* Narrow screens: leave clear room above the art for the coordinates and plus marks. */
+@media (max-width: 1100px) {
+  html .dl .sculpture.hxs { padding-top: 104px; }
+  html .dl .sculpture.hxs .coords { top: 8px; right: 0; }
+  html .dl .sculpture.hxs .plus-a { top: 56px; bottom: auto; left: 12px; }
+  html .dl .sculpture.hxs .plus-b { top: 68px; right: 8px; bottom: auto; }
+}

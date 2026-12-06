@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Navigation } from "@/components/landing/navigation";
-import { FooterSection } from "@/components/landing/footer-section";
 import { LegalPage } from "@/components/pages/legal-page";
 
 export const metadata: Metadata = {
@@ -53,7 +51,7 @@ const sections = [
     title: "6. Your Rights",
     content: [
       "Depending on your jurisdiction, you may have the right to access, correct, or delete your personal information, object to or restrict processing, data portability, and withdraw consent where processing is based on consent.",
-      "To exercise any of these rights, please contact us at business@dimensitylabs.dev. We will respond to your request within 30 days (or 45 days for CCPA requests, with the option to extend by an additional 45 days with notice).",
+      "To exercise any of these rights, please contact us at contact@dimensitylabs.com. We will respond to your request within 30 days (or 45 days for CCPA requests, with the option to extend by an additional 45 days with notice).",
     ],
   },
   {
@@ -64,7 +62,7 @@ const sections = [
       "Right to Delete: You have the right to request deletion of personal information we have collected from you, subject to certain exceptions.",
       "Right to Opt-Out of Sale: We do not sell your personal information. If this changes, we will provide a 'Do Not Sell My Personal Information' link.",
       "Right to Non-Discrimination: We will not discriminate against you for exercising any of your CCPA rights. We will not deny you services, charge different prices, or provide a different quality of service.",
-      "To submit a verifiable consumer request, please contact us at business@dimensitylabs.dev. You may also designate an authorized agent to make a request on your behalf.",
+      "To submit a verifiable consumer request, please contact us at contact@dimensitylabs.com. You may also designate an authorized agent to make a request on your behalf.",
     ],
   },
   {
@@ -91,7 +89,6 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <Navigation />
       <LegalPage
         eyebrow="Legal"
         title="Privacy Policy"
@@ -99,7 +96,6 @@ export default function PrivacyPage() {
         lastUpdated="May 2026"
         sections={sections}
       />
-      <FooterSection />
     </>
   );
 }

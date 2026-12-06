@@ -1,0 +1,57 @@
+/* Keeps motion smooth: nothing blurred moves, and nothing loops over a large area. Imported last. */
+
+/* Floating glass in the hero: the gradient gives the glass look without re-blurring every frame. */
+html .dl .glass { backdrop-filter: none; }
+html .dl .sc-float { will-change: transform; }
+html .dl .glow { animation: none; }
+
+/* Soft gradients need no blur filter on top. */
+html .dl.pg-work .wk-art,
+html .dl .work-media::before,
+html .dl.pg-about .person-photo::before { filter: none; animation: none; }
+
+/* The light round a call to action runs only while you are on it. */
+html .dl[class] :is(.cta-block, .cta, .form-card) { animation-play-state: paused; }
+html .dl[class] :is(.cta-block, .cta, .form-card):is(:hover, :focus-within) { animation-play-state: running; }
+
+/* Pictures rise with their card instead of being wiped in by a clip. */
+html.js .dl.pg-work .wk-media,
+html.js .dl.pg-work .is-in .wk-media { clip-path: none; }
+
+@media (min-width: 1061px) {
+  html .site-header .header-inner { backdrop-filter: blur(14px) saturate(1.6); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html .dl.pg-services .acc-trigger .title { transition: translate 0.63s var(--ease), color 0.35s ease; }
+
+  html.js .dl.pg-work .work-item[data-reveal]:not(.is-in) { transform: translateY(48px) scale(0.97); }
+
+  html.js .dl.pg-work .wk-art { scale: 1.16; transition: scale 1.82s var(--ease), transform 1.26s var(--ease); }
+  html.js .dl.pg-work .is-in .wk-art { scale: 1; }
+  html.js .dl.pg-work .is-in .wk-media { transition: translate 0.7s var(--ease), box-shadow 0.7s var(--ease); }
+
+  /* Shorter waits before text and lists follow, so a click answers straight away. */
+  html.js .dl.pg-services .is-open .acc-body :is(p, .covers li) { transition-delay: 0.1s; }
+  html.js .dl.pg-services .is-open .covers li:nth-child(2) { transition-delay: 0.14s; }
+  html.js .dl.pg-services .is-open .covers li:nth-child(3) { transition-delay: 0.18s; }
+  html.js .dl.pg-services .is-open .covers li:nth-child(4) { transition-delay: 0.22s; }
+  html.js .dl.pg-services .is-open .covers li:nth-child(n + 5) { transition-delay: 0.27s; }
+  html.js .dl.pg-work .wk-panel.is-open dl > * { transition-delay: 0.11s; }
+  html.js .dl.pg-work .wk-panel.is-open dl > :nth-child(2) { transition-delay: 0.15s; }
+  html.js .dl.pg-work .wk-panel.is-open dl > :nth-child(3) { transition-delay: 0.2s; }
+  html.js .dl.pg-work .wk-panel.is-open dl > :nth-child(n + 4) { transition-delay: 0.24s; }
+
+  /* The Services menu moves on transform and opacity only. */
+  @media (min-width: 1061px) {
+    html body .site-header .mega,
+    html body .site-header .mega-wrap.is-open .mega { clip-path: none; }
+  }
+}
+
+/* ---------- Home: smaller selected-work cards ---------- */
+html .dl .work-grid { width: 100%; max-width: 880px; margin-inline: auto; }
+html .dl .work-media { aspect-ratio: 16 / 9; }
+html .dl .work-meta { padding-top: 14px; }
+html .dl .work-meta h3 { font-size: 20px; }
+html .dl .work-meta p { font-size: 14px; }

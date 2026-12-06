@@ -28,7 +28,7 @@ export const TEAM_POINTS = [
 export const PEOPLE = [
   {
     name: 'Suraj Phirke',
-    role: 'Founder',
+    role: 'Founder & CTO',
     bio: 'Experienced in product strategy, architecture decisions, and what actually matters to users.',
   },
   {
@@ -37,18 +37,13 @@ export const PEOPLE = [
     bio: 'Drives business growth and client relationships. Ensures every engagement delivers real value and long-term partnership.',
   },
   {
-    name: 'Bhavesh Varma',
-    role: 'Co-founder & CTO',
-    bio: "Full-stack engineer. Deep expertise in scalable architecture, database design, and shipping products that don't break.",
+    name: 'Deep Godhani',
+    role: 'Co-founder & CFO',
+    bio: '',
   },
   {
     name: 'Soham Sawant',
     role: 'Developer',
     bio: 'Works across frontend, backend, and infrastructure, with a no-nonsense approach to code quality and performance.',
-  },
-  {
-    name: 'Jhanvi Chitre',
-    role: 'Project Manager',
-    bio: 'Handles projects and clients, and makes sure everything runs smoothly.',
   },
 ]

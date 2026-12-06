@@ -1,0 +1,305 @@
+/* Slower, clearer motion for Services and Work, and the arrow cursor. Imported last. */
+
+/* ---------- Cursor: rounded arrow, a trailing full stop, an inverting lens ---------- */
+html .cursor-dot {
+  z-index: 122;
+  width: 0;
+  height: 0;
+  margin: 0;
+  background: none;
+  box-shadow: none;
+}
+
+html .cursor-dot::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 26px;
+  height: 26px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3.5L19.5 10.2Q21.2 11.1 19.4 11.8L13.6 13.7L11.6 19.5Q10.8 21.4 10 19.5L3.6 5Q2.9 2.8 5 3.5Z' fill='%23111' stroke='%23fff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.22));
+  transform-origin: 4px 4px;
+  transition: scale 0.41s var(--ease), rotate 0.41s var(--ease);
+}
+
+html[data-theme='dark'] .cursor-dot::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3.5L19.5 10.2Q21.2 11.1 19.4 11.8L13.6 13.7L11.6 19.5Q10.8 21.4 10 19.5L3.6 5Q2.9 2.8 5 3.5Z' fill='%23fff' stroke='%23111' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+html .cursor-dot.is-hover::before {
+  scale: 0.82;
+  rotate: -14deg;
+}
+
+html .cursor-ring {
+  width: 10px;
+  height: 10px;
+  margin: 17px 0 0 15px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--text);
+  box-shadow: none;
+  backdrop-filter: none;
+  transition: opacity 0.36s ease, width 0.45s var(--ease), height 0.45s var(--ease), margin 0.45s var(--ease),
+    background-color 0.32s ease;
+}
+
+html .cursor-ring.is-hover {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  background: #fff;
+  box-shadow: none;
+  backdrop-filter: none;
+  mix-blend-mode: difference;
+}
+
+html .cursor-ring.has-label {
+  width: 76px;
+  height: 34px;
+  margin: 20px 0 0 14px;
+  color: var(--bg);
+  background: var(--text);
+  box-shadow: 0 12px 28px -12px var(--shadow);
+  backdrop-filter: none;
+}
+
+html .cursor-ring.is-down {
+  width: 7px;
+  height: 7px;
+}
+
+html .cursor-ring.is-hover.is-down {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+}
+
+html .cursor-ring.has-label.is-down {
+  width: 68px;
+  height: 30px;
+  margin: 20px 0 0 14px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- Services menu: unrolls from the header ---------- */
+  @media (min-width: 1061px) {
+    html body .site-header .mega {
+      translate: -50% -22px;
+      scale: 0.96;
+      clip-path: inset(0 0 100% 0 round 32px);
+      transition: opacity 0.45s ease, translate 0.73s var(--ease), scale 0.73s var(--ease),
+        clip-path 0.64s cubic-bezier(0.65, 0, 0.25, 1), visibility 0s linear 0.64s;
+    }
+
+    html body .site-header .mega-wrap.is-open .mega {
+      translate: -50% 0;
+      scale: 1;
+      clip-path: inset(-90px -90px -90px -90px round 32px);
+      transition: opacity 0.41s ease, translate 0.86s var(--ease), scale 0.86s var(--ease),
+        clip-path 0.86s var(--ease), visibility 0s;
+    }
+
+    html body .site-header .mega-wrap.is-open .mega-tile {
+      animation: menu-rise 0.91s var(--ease) calc(0.1s + var(--i) * 0.06s) backwards;
+    }
+
+    html body .site-header .mega-wrap.is-open .mega-feature {
+      animation: menu-side 1s var(--ease) 0.18s backwards;
+    }
+
+    html body .site-header .mega-wrap.is-open .mega-foot {
+      animation: menu-rise 0.91s var(--ease) 0.36s backwards;
+    }
+
+    html body .site-header .nav .mega .mega-tile {
+      transition: translate 0.59s var(--ease), background-color 0.41s ease, border-color 0.41s ease;
+    }
+
+    html body .site-header .nav .mega .mega-tile:hover {
+      translate: 0 -5px;
+    }
+  }
+
+  /* ---------- Services list: rows arrive one after another, then open gently ---------- */
+  html .dl.pg-services .acc .acc-item:nth-child(n) {
+    animation: row-rise 1.13s var(--ease) backwards;
+    animation-timeline: auto;
+    animation-range: normal;
+  }
+
+  html .dl.pg-services .acc .acc-item:nth-child(1) { animation-delay: 0.17s; }
+  html .dl.pg-services .acc .acc-item:nth-child(2) { animation-delay: 0.28s; }
+  html .dl.pg-services .acc .acc-item:nth-child(3) { animation-delay: 0.39s; }
+  html .dl.pg-services .acc .acc-item:nth-child(4) { animation-delay: 0.49s; }
+
+  html .dl.pg-services .acc-item {
+    transition: background-color 0.55s ease, border-color 0.45s ease, box-shadow 0.73s var(--ease);
+  }
+
+  html .dl.pg-services .acc-item.is-open {
+    box-shadow: 0 34px 70px -52px var(--shadow);
+  }
+
+  html.js .dl.pg-services .acc-panel {
+    transition: grid-template-rows 0.86s cubic-bezier(0.65, 0, 0.25, 1);
+  }
+
+  html.js .dl.pg-services .acc-body :is(p, .covers li) {
+    opacity: 0;
+    translate: 0 22px;
+    transition: opacity 0.32s ease, translate 0.45s var(--ease);
+  }
+
+  html.js .dl.pg-services .is-open .acc-body :is(p, .covers li) {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity 0.69s ease 0.21s, translate 0.91s var(--ease) 0.21s;
+  }
+
+  html.js .dl.pg-services .is-open .covers li:nth-child(2) { transition-delay: 0.27s; }
+  html.js .dl.pg-services .is-open .covers li:nth-child(3) { transition-delay: 0.32s; }
+  html.js .dl.pg-services .is-open .covers li:nth-child(4) { transition-delay: 0.38s; }
+  html.js .dl.pg-services .is-open .covers li:nth-child(n + 5) { transition-delay: 0.43s; }
+
+  /* ---------- Work: projects rise, pictures settle, details follow ---------- */
+  html.js .dl.pg-work .work-item[data-reveal] {
+    transition: opacity 1s ease, transform 1.27s var(--ease);
+  }
+
+  html.js .dl.pg-work .work-item[data-reveal]:not(.is-in) {
+    transform: translateY(84px) scale(0.95);
+  }
+
+  html.js .dl.pg-work .work-item:nth-child(even) {
+    --delay: 0.18s !important;
+  }
+
+  html.js .dl.pg-work .wk-art {
+    scale: 1.45;
+    transition: scale 2s var(--ease), transform 1.27s var(--ease);
+  }
+
+  html.js .dl.pg-work .is-in .wk-art {
+    scale: 1;
+  }
+
+  html.js .dl.pg-work .wk-info > :is(.wk-meta, h3, .wk-sub, .wk-desc, .chips, .wk-toggle) {
+    opacity: 0;
+    translate: 0 26px;
+  }
+
+  html.js .dl.pg-work .is-in .wk-info > :is(.wk-meta, h3, .wk-sub, .wk-desc, .chips, .wk-toggle) {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity 0.77s ease var(--step), translate 1.04s var(--ease) var(--step);
+  }
+
+  .dl.pg-work .wk-meta { --step: 0.28s; }
+  .dl.pg-work .wk-info h3 { --step: 0.37s; }
+  .dl.pg-work .wk-sub { --step: 0.46s; }
+  .dl.pg-work .wk-desc { --step: 0.55s; }
+  .dl.pg-work .chips { --step: 0.64s; }
+  .dl.pg-work .wk-toggle { --step: 0.73s; }
+
+  /* After a filter change the cards are new, so they use keyframes. */
+  html .dl.pg-work .work-item.is-showing {
+    animation: work-rise 1.09s var(--ease) both;
+  }
+
+  html .dl.pg-work .work-item.is-showing:nth-child(2) { animation-delay: 0.08s; }
+  html .dl.pg-work .work-item.is-showing:nth-child(3) { animation-delay: 0.17s; }
+  html .dl.pg-work .work-item.is-showing:nth-child(n + 4) { animation-delay: 0.25s; }
+
+  html.js .dl.pg-work .work-item.is-showing :is(.wk-art, .wk-info > *) {
+    animation: menu-rise 1s var(--ease) 0.17s backwards;
+  }
+
+  html .dl.pg-work .wk-media {
+    translate: 0 0;
+  }
+
+  html.js .dl.pg-work .is-in .wk-media {
+    transition: clip-path 1.36s var(--ease), translate 0.73s var(--ease), box-shadow 0.73s var(--ease);
+  }
+
+  html .dl.pg-work .work-item:hover .wk-media {
+    translate: 0 -8px;
+    box-shadow: 0 40px 70px -46px var(--shadow);
+  }
+
+  html .dl.pg-work .work-item:hover .wk-art {
+    transform: scale(1.2) rotate(3deg);
+  }
+
+  html.js .dl.pg-work .wk-panel {
+    transition: grid-template-rows 0.86s cubic-bezier(0.65, 0, 0.25, 1);
+  }
+
+  html.js .dl.pg-work .wk-panel dl > * {
+    opacity: 0;
+    translate: 0 20px;
+    transition: opacity 0.32s ease, translate 0.45s var(--ease);
+  }
+
+  html.js .dl.pg-work .wk-panel.is-open dl > * {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity 0.69s ease 0.22s, translate 0.91s var(--ease) 0.22s;
+  }
+
+  html.js .dl.pg-work .wk-panel.is-open dl > :nth-child(2) { transition-delay: 0.28s; }
+  html.js .dl.pg-work .wk-panel.is-open dl > :nth-child(3) { transition-delay: 0.34s; }
+  html.js .dl.pg-work .wk-panel.is-open dl > :nth-child(n + 4) { transition-delay: 0.39s; }
+}
+
+@keyframes menu-rise {
+  from { opacity: 0; translate: 0 24px; }
+}
+
+@keyframes menu-side {
+  from { opacity: 0; translate: 36px 0; scale: 0.96; }
+}
+
+@keyframes row-rise {
+  from { opacity: 0; translate: 0 64px; scale: 0.95; }
+}
+
+@keyframes work-rise {
+  from { opacity: 0; transform: translateY(64px) scale(0.95); }
+}
+
+/* The featured picture stays put while its case study opens beside it. */
+html .dl.pg-work .is-featured .wk {
+  align-items: start;
+}
+
+/* Five people: one row on wide screens, centred rows on smaller ones. */
+html .dl.pg-about .people {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+html .dl.pg-about .person {
+  flex: 0 0 calc((100% - 64px) / 5);
+}
+
+@media (max-width: 1180px) {
+  html .dl.pg-about .person {
+    flex-basis: calc((100% - 32px) / 3);
+  }
+}
+
+@media (max-width: 760px) {
+  html .dl.pg-about .person {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+}
+
+/* ---------- Only the arrow ---------- */
+/* Nothing trails under the pointer. The element still shows as a pill where a control names its action. */
+html .cursor-ring:not(.has-label) {
+  opacity: 0;
+}

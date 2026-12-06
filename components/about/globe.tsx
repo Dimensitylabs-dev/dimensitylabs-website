@@ -54,7 +54,7 @@ export function Globe() {
               </g>
             </g>
             <circle cx="260" cy="260" r="220" fill="none" stroke="var(--text)" strokeOpacity=".5"/>
-            <g className="arcs" id="globe-arcs" tabIndex={0} onPointerEnter={show} onPointerLeave={hide} onFocus={show} onBlur={hide} aria-label="Connection lines. Overlap by agreement.">
+            <g className="arcs" id="globe-arcs" role="group" tabIndex={0} onPointerEnter={show} onPointerLeave={hide} onFocus={show} onBlur={hide} aria-label="Connection lines. Overlap by agreement.">
           <path className="arc" d="M318 246 Q234 150 150 190"/>
           <path className="arc" d="M318 246 Q259 228 200 330"/>
           <path className="arc" d="M318 246 Q219 190 120 270"/>

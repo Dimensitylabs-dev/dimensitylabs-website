@@ -1,0 +1,604 @@
+/* Liquid glass and micro effects layered over the redesign. */
+
+:root {
+  --lg-fill: rgba(255, 255, 255, 0.48);
+  --lg-edge: rgba(255, 255, 255, 0.9);
+  --lg-line: rgba(0, 0, 0, 0.1);
+  --lg-shine: rgba(140, 140, 146, 0.11);
+}
+
+:root[data-theme='dark'] {
+  --lg-fill: rgba(255, 255, 255, 0.07);
+  --lg-edge: rgba(255, 255, 255, 0.2);
+  --lg-line: rgba(255, 255, 255, 0.1);
+  --lg-shine: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Custom cursor replaces the system pointer (mouse users only) ---------- */
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+
+/* Text fields keep the I-beam so the caret can be placed precisely. */
+.has-cursor :is(input:not([type='checkbox'], [type='radio']), textarea) {
+  cursor: text !important;
+}
+
+.cursor-dot {
+  box-shadow: 0 0 0 1.5px var(--bg);
+}
+
+.cursor-ring {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cursor-ring.is-hover,
+.cursor-ring.has-label {
+  backdrop-filter: blur(3px) saturate(1.8);
+  box-shadow: inset 0 1px 1px var(--lg-edge), 0 8px 24px -10px var(--shadow);
+}
+
+.cursor-ring.has-label {
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+}
+
+/* A smaller hover ring than the base style. */
+.cursor-ring.is-hover {
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+}
+
+.cursor-ring.is-down {
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+}
+
+.cursor-ring.has-label.is-down {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+}
+
+.cursor-out .cursor-dot,
+.cursor-out .cursor-ring {
+  opacity: 0;
+}
+
+/* ---------- Liquid glass header and navigation ---------- */
+.site-header {
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  backdrop-filter: blur(20px) saturate(1.8);
+  box-shadow: inset 0 -1px 0 var(--lg-edge), 0 10px 30px -26px var(--shadow);
+}
+
+/* Desktop only: on narrow screens the nav is the absolutely positioned slide-down menu. */
+@media (min-width: 1061px) {
+  .nav {
+    position: relative;
+  }
+}
+
+.nav-pill {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  height: 40px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--lg-fill), transparent), var(--lg-shine);
+  border: 1px solid var(--lg-line);
+  box-shadow: inset 0 1px 0 var(--lg-edge), 0 8px 20px -12px var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.62s var(--ease), width 0.55s var(--ease), opacity 0.24s ease;
+}
+
+.nav a:not(.nav-cta) {
+  z-index: 1;
+}
+
+.search-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: var(--text);
+  background: var(--lg-fill);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.43s var(--ease), border-color 0.31s ease;
+}
+
+.search-toggle:hover {
+  border-color: var(--text);
+  transform: scale(1.03);
+}
+
+.search-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.theme-toggle {
+  background: var(--lg-fill);
+  box-shadow: inset 0 1px 0 var(--lg-edge);
+}
+
+.brand .logo-tile {
+  transition: transform 0.62s cubic-bezier(0.34, 1.5, 0.5, 1);
+}
+
+.brand:hover .logo-tile {
+  transform: scale(1.04);
+}
+
+@media (max-width: 1060px) {
+  .nav-pill {
+    display: none;
+  }
+
+  /* A blurred ancestor would trap the slide-down menu, so the blur moves to a layer behind. */
+  .site-header {
+    backdrop-filter: none;
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+  }
+
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    backdrop-filter: blur(20px) saturate(1.8);
+  }
+}
+
+/* ---------- Buttons: sheen sweep and liquid ripple ---------- */
+.btn,
+.dl .filter,
+.dl .copy,
+.dock-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.16) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.85s var(--ease);
+}
+
+.btn:hover::before {
+  transform: translateX(120%);
+}
+
+.ripple {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.18;
+  pointer-events: none;
+  animation: ripple 0.8s var(--ease) forwards;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(16);
+    opacity: 0;
+  }
+}
+
+/* ---------- Glass highlight that follows the pointer ---------- */
+.dl .int-card,
+.dl .form-card {
+  position: relative;
+}
+
+.dl :is(.card, .int-card, .form-card, .work-media, .person-photo)::after,
+.glass-dock::after,
+.cmdk-panel::after,
+.ticker li::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 0%), var(--lg-shine), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.43s ease;
+}
+
+.dl :is(.card, .int-card, .form-card, .work-media, .person-photo):hover::after,
+.glass-dock:hover::after,
+.cmdk-panel:hover::after,
+.ticker li:hover::after {
+  opacity: 1;
+}
+
+.dl .card {
+  background: linear-gradient(160deg, var(--lg-fill), transparent 70%), var(--surface);
+  box-shadow: inset 0 1px 0 var(--lg-edge);
+}
+
+.dl .work-media,
+.dl .person-photo {
+  transform: perspective(900px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+  transition: transform 0.49s var(--ease);
+}
+
+/* Glass labels over artwork. */
+.dl .work-media span,
+.dl .person-photo span,
+.dl .wk-label,
+.dl.pg-work .wk-tier {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--lg-fill);
+  border: 1px solid var(--lg-edge);
+  backdrop-filter: blur(12px) saturate(1.6);
+}
+
+.dl .link-underline:hover {
+  color: var(--link);
+}
+
+.footer-grid a {
+  transition: transform 0.37s var(--ease), color 0.24s ease;
+}
+
+.footer-grid a:hover {
+  transform: translateX(2px);
+}
+
+.dl .chips li {
+  transition: transform 0.37s var(--ease), border-color 0.24s ease, color 0.24s ease;
+}
+
+.dl .chips li:hover {
+  transform: translateY(-1px);
+  border-color: var(--violet);
+  color: var(--text);
+}
+
+/* ---------- Scroll progress ---------- */
+.progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 70;
+  height: 2px;
+  background: linear-gradient(90deg, var(--violet), var(--blue));
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* ---------- Floating glass dock ---------- */
+.glass-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 52%, transparent);
+  border: 1px solid var(--lg-line);
+  box-shadow: inset 0 1px 0 var(--lg-edge), inset 0 -1px 0 var(--lg-line), 0 22px 50px -22px var(--shadow);
+  backdrop-filter: blur(22px) saturate(1.9);
+  opacity: 0;
+  transform: translate(-50%, 140%) scale(0.9);
+  transition: transform 0.55s var(--ease), opacity 0.37s ease;
+}
+
+.glass-dock.is-shown {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.glass-dock .btn {
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 48px;
+  min-height: 48px;
+  color: var(--text);
+  background: var(--lg-fill);
+  border: 1px solid var(--lg-line);
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dock-search {
+  padding: 0 16px;
+}
+
+.dock-search kbd {
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.dock-top {
+  width: 48px;
+  padding: 0;
+}
+
+.dock-top svg {
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.dock-top .track {
+  stroke: var(--border);
+}
+
+.dock-top .fill {
+  stroke: var(--violet);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+@media (max-width: 560px) {
+  .dock-search kbd {
+    display: none;
+  }
+
+  .dock-search {
+    padding: 0 12px;
+  }
+
+  .glass-dock .btn {
+    padding: 0 16px;
+    font-size: 14px;
+  }
+
+  .header-actions .search-toggle {
+    display: none;
+  }
+}
+
+/* ---------- Quick menu ---------- */
+.cmdk {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: 14vh 16px 16px;
+  background: rgba(0, 0, 0, 0.35);
+  animation: fade-in 0.24s ease;
+}
+
+.cmdk-panel {
+  position: relative;
+  width: min(100%, 560px);
+  overflow: hidden;
+  border-radius: 24px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 68%, transparent);
+  border: 1px solid var(--lg-edge);
+  box-shadow: inset 0 1px 0 var(--lg-edge), 0 40px 90px -30px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(30px) saturate(1.9);
+  animation: pop-in 0.37s var(--ease);
+}
+
+.cmdk-input {
+  width: 100%;
+  min-height: 64px;
+  padding: 0 24px;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  border-bottom: 1px solid var(--lg-line);
+  font-size: 18px;
+  outline: none;
+}
+
+.cmdk-list {
+  max-height: 50vh;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.cmdk-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.cmdk-list li[aria-selected='true'] {
+  background: var(--lg-shine);
+  box-shadow: inset 0 1px 0 var(--lg-edge);
+}
+
+.cmdk-list .mono,
+.cmdk-empty {
+  color: var(--dl-muted);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.95);
+  }
+}
+
+/* ---------- Stack ticker ---------- */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 0;
+  border-block: 1px solid var(--border);
+}
+
+.ticker::before {
+  content: '';
+  position: absolute;
+  inset: -40% 20%;
+  background: radial-gradient(35% 60% at 30% 50%, var(--violet), transparent 70%),
+    radial-gradient(35% 60% at 70% 50%, var(--blue), transparent 70%);
+  opacity: 0.16;
+  filter: blur(30px);
+}
+
+.ticker-track {
+  position: relative;
+  display: flex;
+  width: max-content;
+  animation: ticker 140.4s linear infinite;
+}
+
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker ul {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 0 14px 0 0;
+  list-style: none;
+}
+
+.ticker li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 14px 26px;
+  border-radius: 18px;
+  background: var(--lg-fill);
+  border: 1px solid var(--lg-edge);
+  box-shadow: inset 0 1px 0 var(--lg-edge), 0 14px 30px -20px var(--shadow);
+  backdrop-filter: blur(14px) saturate(1.7);
+  white-space: nowrap;
+  transition: transform 0.43s var(--ease);
+}
+
+.ticker li:hover {
+  transform: translateY(-2px);
+}
+
+.ticker .mono {
+  color: var(--dl-muted);
+}
+
+.ticker strong {
+  font-size: 19px;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Scroll-lit statement ---------- */
+.dl .statement {
+  padding-block: 40px 120px;
+}
+
+.dl .statement p {
+  max-width: 24ch;
+  font-family: var(--font-inter-tight), 'Inter Tight', sans-serif;
+  font-size: clamp(28px, 3.6vw, 50px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.dl .statement span {
+  transition: opacity 0.43s ease;
+}
+
+.dl .statement span.is-dim {
+  opacity: 0.46;
+}
+
+/* ---------- Theme change: the Dimensity mark appears in the new colour, then you pass through it ---------- */
+.theme-switching::view-transition-old(root),
+.theme-switching::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* The mask starts at nothing; components/site/theme-toggle.tsx grows it. */
+.theme-switching::view-transition-new(root) {
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%2755%2068%20290%20264%27%3E%3Cpath%20d%3D%27M87%2077H180V187H63V101Q63%2077%2087%2077Z%27%2F%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M63%20205H180V323H63ZM123%20205a58%2058%200%201%200%20.1%200Z%27%2F%3E%3Cpath%20d%3D%27M196%2079C248%2084%20286%20130%20287%20187H196Z%27%2F%3E%3Cpath%20d%3D%27M196%20205H287C286%20267%20248%20316%20196%20322Z%27%2F%3E%3Ccircle%20cx%3D%27308%27%20cy%3D%27294%27%20r%3D%2728%27%2F%3E%3C%2Fsvg%3E");
+  mask-repeat: no-repeat;
+  mask-size: 0 0;
+}
+
+/* Hold other motion still while the mark grows, so every frame goes to the mark. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    width: auto;
+    animation: none;
+  }
+
+  .ticker ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .ticker ul[aria-hidden] {
+    display: none;
+  }
+}

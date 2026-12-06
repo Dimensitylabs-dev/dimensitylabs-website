@@ -29,12 +29,18 @@ export function CookieConsent() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-[100] p-4 md:p-6">
-      <div className="max-w-4xl mx-auto bg-card border border-foreground/10 rounded-xl p-6 shadow-2xl backdrop-blur-xl">
-        <div className="flex flex-col md:flex-row items-start md:items-center gap-4">
+    <div className="fixed bottom-0 left-0 right-0 z-[100] p-3 md:p-6">
+      <div className="max-w-4xl mx-auto bg-card border border-foreground/10 rounded-xl p-4 md:p-6 shadow-2xl backdrop-blur-xl">
+        <div className="flex flex-col md:flex-row items-start md:items-center gap-3 md:gap-4">
           <div className="flex-1">
-            <h3 className="font-medium text-foreground mb-1">We value your privacy</h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <p className="hidden md:block font-medium text-foreground mb-1">We value your privacy</p>
+            <p className="md:hidden text-xs text-muted-foreground">
+              We use cookies for analytics.{' '}
+              <Link href="/privacy" className="underline">
+                Privacy Policy
+              </Link>
+            </p>
+            <p className="hidden md:block text-sm text-muted-foreground leading-relaxed">
               We use cookies and analytics to improve your experience. By accepting, you agree to our use of cookies for analytics purposes. 
               You can opt out at any time. See our{' '}
               <Link href="/privacy" className="underline hover:text-foreground transition-colors">

@@ -1,0 +1,143 @@
+/* Home page only: logo playground and rolling numbers. */
+
+/* ---------- Logo playground: a black gradient band ---------- */
+.dl .logo-stage {
+  --px: 0;
+  --py: 0;
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  margin-block: 24px 96px;
+  padding: clamp(48px, 7vw, 88px) 20px;
+  overflow: hidden;
+  border-radius: 32px;
+  color: #fff;
+  background: radial-gradient(60% 90% at 15% 0%, rgba(255, 255, 255, 0.16), transparent 70%),
+    linear-gradient(160deg, #2b2b2f 0%, #121214 48%, #000 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 40px 80px -50px rgba(0, 0, 0, 0.8);
+  user-select: none;
+}
+
+.logo-stage .mark {
+  width: min(240px, 55%);
+}
+
+.logo-stage .m1 {
+  transform: translate(calc(var(--px) * -26px), calc(var(--py) * 22px)) rotate(calc(var(--px) * 14deg));
+}
+
+.logo-stage .m2 {
+  transform: translate(calc(var(--py) * 24px), calc(var(--px) * -20px)) rotate(calc(var(--py) * 90deg));
+}
+
+.logo-stage .m3 {
+  transform: translate(calc(var(--px) * 34px), calc(var(--py) * -26px)) rotate(calc(var(--py) * -18deg));
+}
+
+.logo-stage .m4 {
+  transform: translate(calc(var(--py) * -22px), calc(var(--px) * 30px)) rotate(calc(var(--px) * -14deg));
+}
+
+.logo-stage .m-dot {
+  transform: translate(calc(var(--px) * 90px), calc(var(--py) * 60px));
+}
+
+.logo-stage:active .m {
+  transform: scale(0.7) rotate(90deg);
+}
+
+.dl .stage-name {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.28em;
+  font-family: var(--font-inter-tight), 'Inter Tight', sans-serif;
+  font-size: clamp(42px, 8.4vw, 124px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stage-word {
+  display: inline-flex;
+}
+
+.stage-word + .stage-word {
+  font-weight: 300;
+}
+
+.stage-word > span {
+  display: inline-block;
+  transition: translate 0.45s var(--ease), color 0.27s ease;
+}
+
+.stage-word > span:hover {
+  translate: 0 -0.12em;
+  color: #9a9aa2;
+}
+
+.js .logo-stage:not(.is-in) .stage-word > span {
+  transform: translateY(0.6em) rotate(8deg);
+}
+
+.js .logo-stage .stage-word > span {
+  transition: transform 0.82s cubic-bezier(0.34, 1.4, 0.5, 1) calc(var(--i) * 38ms),
+    translate 0.45s var(--ease), color 0.27s ease;
+}
+
+/* ---------- Rolling numbers ---------- */
+.dl .metric .odo {
+  display: flex;
+  height: 1em;
+  overflow: hidden;
+}
+
+/* The generic reveal fade is not wanted here; only the digits move. */
+.js .dl .metric .odo {
+  opacity: 1;
+  transform: none;
+}
+
+.dl .metric .odo span {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.dl .metric .odo-col > span {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--d) * -1em));
+  transition: transform 1.73s var(--ease) calc(var(--i) * 77ms);
+}
+
+.dl .metric .odo-col > span {
+  align-items: center;
+}
+
+.dl .metric .odo-col > span > span {
+  height: 1em;
+  line-height: 1;
+}
+
+/* A "1" is much narrower than the other digits; close the gap around it. */
+.dl .metric .odo-col[data-digit='1'] {
+  margin-inline: -0.07em;
+}
+
+.js .dl .metric .odo:not(.is-in) .odo-col > span {
+  transform: translateY(0);
+}
+
+.stage-tm {
+  align-self: flex-start;
+  margin-left: -0.85em;
+  margin-top: 0.85em;
+  font-size: 0.26em;
+  font-weight: 500;
+  line-height: 1;
+  vertical-align: top;
+}

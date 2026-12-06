@@ -1,0 +1,129 @@
+/* Services mega menu (desktop). */
+.mega-wrap { display: contents; }
+.mega-toggle, .mega { display: none; }
+
+@media (min-width: 1061px) {
+  .mega-wrap { display: flex; align-items: center; }
+
+  .mega-toggle {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 32px;
+    margin-inline: -2px -8px;
+    padding: 0;
+    color: var(--dl-muted);
+    background: none;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .mega-toggle svg { width: 12px; height: 12px; transition: rotate 0.49s var(--ease); }
+  .mega-wrap.is-open .mega-toggle { color: var(--text); }
+  .mega-wrap.is-open .mega-toggle svg { rotate: 180deg; }
+
+  .mega {
+    position: absolute;
+    top: calc(100% + 22px);
+    left: 50%;
+    z-index: 70;
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 12px;
+    width: min(820px, 100vw - 40px);
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 32px;
+    box-shadow: 0 40px 80px -40px var(--shadow);
+    translate: -50% -10px;
+    scale: 0.98;
+    transform-origin: top;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.36s ease, translate 0.55s var(--ease), scale 0.55s var(--ease), visibility 0s linear 0.36s;
+  }
+
+  /* Invisible bridge so the pointer can travel from the link to the panel. */
+  .mega::before { content: ''; position: absolute; inset: -30px 0 100% 0; }
+
+  .mega-wrap.is-open .mega {
+    translate: -50% 0;
+    scale: 1;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.36s ease, translate 0.55s var(--ease), scale 0.55s var(--ease), visibility 0s;
+  }
+
+  .mega-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  html body .site-header .nav .mega a {
+    min-height: 0;
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font-inter), 'Inter', system-ui, sans-serif;
+    font-size: 14px;
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+    white-space: normal;
+  }
+
+  html body .site-header .nav .mega a::after { display: none; }
+
+  html body .site-header .nav .mega .mega-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    line-height: 1.35;
+    transition: translate 0.45s var(--ease), background-color 0.32s ease, border-color 0.32s ease;
+  }
+
+  html body .site-header .nav .mega .mega-tile:hover {
+    translate: 0 -3px;
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    border-color: color-mix(in srgb, var(--text) 30%, transparent);
+  }
+
+  .mega-wrap.is-open .mega-tile { animation: mega-in 0.64s var(--ease) calc(var(--i) * 38ms) backwards; }
+  .mega-tile strong { font-size: 14px; font-weight: 600; }
+  .mega-tile span { color: var(--dl-muted); font-size: 12.5px; }
+
+  html body .site-header .nav .mega .mega-feature {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 22px;
+    color: #fff;
+    border-radius: 22px;
+    background: radial-gradient(80% 90% at 15% 0%, rgba(255, 255, 255, 0.28), transparent 70%), linear-gradient(160deg, #333, #000);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .mega-feature strong { font-family: var(--font-inter-tight), 'Inter Tight', system-ui, sans-serif; font-size: 30px; font-weight: 800; }
+  .mega-feature span { font-size: 12px; opacity: 0.72; }
+
+  .mega-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; padding: 6px 14px 2px; }
+  html body .site-header .nav .mega .mega-foot a { display: inline-flex; align-items: center; min-height: 36px; font-weight: 500; font-size: 13px; }
+  html body .site-header .nav .mega .mega-foot a:hover { text-decoration: underline; }
+}
+
+@keyframes mega-in {
+  from { opacity: 0; translate: 0 10px; }
+}
+
+.dl.pg-services .acc-trigger { scroll-margin-top: calc(var(--header-h) + 40px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .mega, .mega-tile, .mega-toggle svg { transition: none !important; animation: none !important; }
+}

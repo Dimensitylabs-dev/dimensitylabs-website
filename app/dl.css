@@ -23,7 +23,7 @@
   border: 1px solid var(--border);
   border-radius: 6px;
   transform: perspective(900px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
-  transition: transform 0.4s var(--ease), border-color 0.3s ease, box-shadow 0.4s ease;
+  transition: transform 0.49s var(--ease), border-color 0.37s ease, box-shadow 0.49s ease;
   will-change: transform;
 }
 
@@ -84,7 +84,7 @@
 }
 
 .dl .card .a-front,.dl .card .a-node,.dl .card .a-handle,.dl .card .a-layer{
-  transition: transform 0.7s var(--ease);
+  transition: transform 0.85s var(--ease);
 }
 
 .dl .card:hover .a-front{
@@ -92,7 +92,7 @@
 }
 
 .dl .card:hover .a-node{
-  animation: node-pulse 1.4s ease-in-out infinite;
+  animation: node-pulse 1.72s ease-in-out infinite;
 }
 
 .dl .card:hover .a-handle{
@@ -201,16 +201,16 @@
 .dl .signal i{
   width: 3px;
   background: var(--text);
-  animation: signal 1.8s ease-in-out infinite;
+  animation: signal 2.21s ease-in-out infinite;
 }
 
 .dl .signal i:nth-child(1){ height: 4px; }
 
-.dl .signal i:nth-child(2){ height: 7px; animation-delay: 0.15s; }
+.dl .signal i:nth-child(2){ height: 7px; animation-delay: 0.14s; }
 
-.dl .signal i:nth-child(3){ height: 10px; animation-delay: 0.3s; }
+.dl .signal i:nth-child(3){ height: 10px; animation-delay: 0.29s; }
 
-.dl .signal i:nth-child(4){ height: 14px; animation-delay: 0.45s; }
+.dl .signal i:nth-child(4){ height: 14px; animation-delay: 0.43s; }
 
 @keyframes signal{
   50% {
@@ -291,7 +291,7 @@
 .dl .sc-float{
   position: absolute;
   inset: 6% 8% 6% 4%;
-  animation: float 9s ease-in-out infinite;
+  animation: float 15.8s ease-in-out infinite;
 }
 
 .dl .sc-stage{
@@ -299,7 +299,7 @@
   inset: 0;
   transform-style: preserve-3d;
   transform: rotateX(calc(var(--ry) * -1deg)) rotateY(calc(var(--rx) * 1deg));
-  transition: transform 0.2s linear;
+  transition: transform 0.24s linear;
 }
 
 .dl .glass{
@@ -313,7 +313,6 @@
     0 40px 70px -30px var(--shadow),
     inset 0 1px 0 var(--glass-edge);
   backdrop-filter: blur(16px) saturate(1.2);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
   overflow: hidden;
 }
 
@@ -349,7 +348,7 @@
     radial-gradient(60% 60% at 35% 75%, var(--blue), transparent 72%);
   filter: blur(28px);
   opacity: 0.8;
-  animation: glow-drift 8s ease-in-out infinite alternate;
+  animation: glow-drift 14.04s ease-in-out infinite alternate;
 }
 
 .dl .orbit{
@@ -372,7 +371,7 @@
 
 .dl .orbit g{
   transform-origin: 300px 300px;
-  animation: orbit-turn 60s linear infinite;
+  animation: orbit-turn 105.3s linear infinite;
 }
 
 .dl .plus{
@@ -597,7 +596,7 @@
     radial-gradient(40% 50% at 72% 66%, var(--blue), transparent 70%);
   opacity: 0.55;
   filter: blur(30px);
-  transition: transform 1.2s var(--ease);
+  transition: transform 1.48s var(--ease);
 }
 
 .dl .work-card:hover .work-media::before{

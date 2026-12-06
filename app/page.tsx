@@ -1,11 +1,16 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Capabilities } from '@/components/home/capabilities'
+import { Journey } from '@/components/home/journey'
+import { LogoStage } from '@/components/home/logo-stage'
+import { Odometer } from '@/components/home/odometer'
 import { Sculpture } from '@/components/home/sculpture'
+import { Statement } from '@/components/home/statement'
+import { Ticker } from '@/components/home/ticker'
 import { Words, wordCount } from '@/components/home/split-text'
 
-const LINE_1 = 'Production Web, Mobile & AI —'
-const LINE_2 = 'Without Agency Theater.'
+const LINE_1 = 'We Build Digital Products'
+const LINE_2 = 'That Move Business Forward.'
 
 export default function Home() {
   return (
@@ -85,31 +90,33 @@ export default function Home() {
             </span>
           </div>
           <div className="metric">
-            <strong data-count="10" data-suffix="+">
-              10+
-            </strong>
+            <Odometer value="10" suffix="+" />
             <span>Founding clients</span>
           </div>
           <div className="metric">
-            <strong data-count="0">0</strong>
+            <Odometer value="0" />
             <span>Agency layers</span>
           </div>
           <div className="metric">
-            <strong data-count="2025" data-from="2000">
-              2025
-            </strong>
+            <Odometer value="2025" />
             <span>Founded</span>
           </div>
         </div>
       </section>
 
+      <Ticker />
+
       <Capabilities />
+
+      <Journey />
+
+      <Statement />
 
       {/* Agency theater */}
       <div className="wrap">
         <section className="split" aria-labelledby="theater-title">
           <div>
-            <p className="kicker mono">Why Dimensity Labs</p>
+            <p className="kicker mono">Why Dimensity Labs™</p>
             <h2 className="display" id="theater-title" data-split>
               <span className="light">
                 <Words text="Tired of" />
@@ -145,7 +152,7 @@ export default function Home() {
         </div>
         <div className="work-grid">
           <Link className="work-card" href="/projects" data-reveal>
-            <div className="work-media">
+            <div className="work-media" data-tilt data-cursor="View">
               <span className="mono">[Screenshot]</span>
             </div>
             <div className="work-meta">
@@ -157,19 +164,21 @@ export default function Home() {
             </div>
           </Link>
           <Link className="work-card" href="/projects" data-reveal style={{ ['--delay' as string]: '0.1s' }}>
-            <div className="work-media">
+            <div className="work-media" data-tilt data-cursor="View">
               <span className="mono">[Screenshot]</span>
             </div>
             <div className="work-meta">
               <div>
-                <h3>Dhimahi Banquet Hall</h3>
-                <p>Hospitality booking platform · 2025</p>
+                <h3>Chronos Workflow</h3>
+                <p>SaaS productivity suite · 2026</p>
               </div>
-              <span className="tier mono">Live client</span>
+              <span className="tier mono">Reference build</span>
             </div>
           </Link>
         </div>
       </section>
+
+      <LogoStage />
 
       {/* Closing CTA */}
       <div className="wrap">

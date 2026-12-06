@@ -72,7 +72,7 @@ export function SiteFooter() {
           ))}
         </div>
         <div className="footer-bottom mono">
-          <span>© {new Date().getFullYear()} Dimensity Labs. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Dimensity Labs™. All rights reserved.</span>
           <span>Mumbai, India</span>
         </div>
       </div>

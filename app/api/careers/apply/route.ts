@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
+// Where job applications are delivered.
+const CAREERS_INBOX = 'hr@dimensitylabs.com';
+
 // Simple in-memory rate limiter
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
 const RATE_LIMIT_WINDOW = 60 * 1000; // 1 minute
@@ -38,7 +41,7 @@ const ALLOWED_MIME_TYPES = [
   'application/msword',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
 ];
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
+const MAX_FILE_SIZE = 4 * 1024 * 1024; // 4MB: serverless hosts reject request bodies over 4.5MB
 
 export async function POST(request: Request) {
   try {
@@ -104,7 +107,7 @@ export async function POST(request: Request) {
 
     if (resume.size > MAX_FILE_SIZE) {
       return NextResponse.json(
-        { error: 'Resume file size exceeds the 10MB limit.' },
+        { error: 'Resume file size exceeds the 4MB limit.' },
         { status: 400 }
       );
     }
@@ -120,31 +123,29 @@ export async function POST(request: Request) {
       );
     }
 
-    // Optional email forwarding if SMTP is configured
     const host = process.env.SMTP_HOST;
     const user = process.env.SMTP_USER;
     const pass = process.env.SMTP_PASS;
+    const unsent = `We could not submit your application right now. Please email your resume to ${CAREERS_INBOX}.`;
 
-    if (host && user && pass) {
-      try {
+    if (!host || !user || !pass) {
+      console.error('Careers form misconfigured: missing SMTP env');
+      return NextResponse.json({ error: unsent }, { status: 503 });
+    }
+
+    try {
         const fileBuffer = Buffer.from(await resume.arrayBuffer());
 
         const transporter = nodemailer.createTransport({
           host,
           port: Number(process.env.SMTP_PORT) || 587,
-          secure: process.env.SMTP_SECURE === 'true',
+          secure: process.env.SMTP_SECURE === 'true' || Number(process.env.SMTP_PORT) === 465,
           auth: { user, pass },
         });
 
-        const toEmail =
-          process.env.CAREERS_EMAIL ||
-          process.env.CONTACT_TO_EMAIL ||
-          process.env.CONTACT_EMAIL ||
-          user;
-
         await transporter.sendMail({
           from: `"Dimensity Labs Careers" <${user}>`,
-          to: toEmail,
+          to: CAREERS_INBOX,
           replyTo: email,
           subject: `[Internship Application] ${escapeHtml(position)}: ${escapeHtml(name)}`,
           html: `
@@ -172,20 +173,12 @@ export async function POST(request: Request) {
             },
           ],
         });
-      } catch (mailError) {
-        console.warn('[Careers Apply] SMTP notification failed, logging application instead:', mailError);
-      }
-    } else {
-      console.warn(
-        `[Careers Apply] SMTP not configured. Application accepted but not emailed: ${name} (${position}): ${resume.name}. Set SMTP_HOST, SMTP_USER, SMTP_PASS, and CONTACT_TO_EMAIL (or CAREERS_EMAIL) to enable delivery.`
-      );
+    } catch (mailError) {
+      console.error('[Careers Apply] SMTP delivery failed:', mailError);
+      return NextResponse.json({ error: unsent }, { status: 502 });
     }
 
-    return NextResponse.json({
-      success: true,
-      message: 'Application received successfully.',
-      emailed: Boolean(host && user && pass),
-    });
+    return NextResponse.json({ success: true, message: 'Application received successfully.' });
   } catch (error) {
     console.error('Careers Application API error:', error);
     return NextResponse.json(
