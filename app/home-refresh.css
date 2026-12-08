@@ -103,3 +103,13 @@ html .dl .metrics { padding-left: 0; }
   /* Three numbers side by side under the hero. */
   html body .dl[class] .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Over text fields only the system I-beam shows (see motion.tsx). */
+html .cursor-dot.is-text { opacity: 0; }
+
+/* Theme switch: images look the same in both themes, so the logo reveal was invisible over them and
+   seemed to run underneath. The new theme is captured with images hidden, so the mark sweeps over them,
+   and they fade back in once it has passed (components/site/theme-toggle.tsx). */
+.theme-swap main img { opacity: 0 !important; }
+.theme-settle main img { animation: theme-img-in 0.45s ease both; }
+@keyframes theme-img-in { from { opacity: 0; } }
