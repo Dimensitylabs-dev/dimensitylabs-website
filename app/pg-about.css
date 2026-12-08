@@ -259,9 +259,9 @@
 
 .dl.pg-about .team-intro{
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(32px, 6vw, 96px);
-  margin-bottom: 64px;
+  margin-bottom: 8px;
 }
 
 .dl.pg-about .people{
@@ -365,3 +365,182 @@
 }
 
 
+
+/* ---------- Core convictions ---------- */
+.dl.pg-about .convictions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dl.pg-about .conviction {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 340px;
+  padding: 28px 26px 30px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  transition: background-color 0.5s var(--ease), color 0.5s var(--ease), border-color 0.5s var(--ease),
+    translate 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+
+.dl.pg-about .conviction::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--sx, 50%) var(--sy, 0%), rgba(255, 255, 255, 0.16), transparent 70%);
+  transition: opacity 0.5s ease;
+}
+
+.dl.pg-about .conviction-num { color: var(--dl-muted); font-size: 12px; letter-spacing: 0.12em; transition: color 0.5s ease; }
+.dl.pg-about .conviction-label { margin: 0; color: var(--dl-muted); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; transition: color 0.5s ease; }
+.dl.pg-about .conviction h3 { font-size: clamp(21px, 1.9vw, 26px); line-height: 1.14; letter-spacing: -0.01em; }
+.dl.pg-about .conviction-body { margin: 0; color: var(--dl-muted); font-size: 15px; line-height: 1.62; transition: color 0.5s ease; }
+
+.dl.pg-about .conviction-line {
+  position: absolute;
+  left: 26px;
+  bottom: 0;
+  width: 0;
+  height: 4px;
+  background: currentColor;
+  border-radius: 99px 99px 0 0;
+  transition: width 0.7s var(--ease);
+}
+
+@media (hover: hover) {
+  .dl.pg-about .conviction:hover {
+    translate: 0 -8px;
+    color: var(--bg);
+    background: var(--text);
+    border-color: var(--text);
+    box-shadow: 0 40px 70px -40px var(--shadow);
+  }
+  .dl.pg-about .conviction:hover::before { opacity: 1; }
+  .dl.pg-about .conviction:hover :is(.conviction-num, .conviction-label, .conviction-body) { color: color-mix(in srgb, var(--bg) 72%, transparent); }
+  .dl.pg-about .conviction:hover h3 { color: var(--bg); }
+  .dl.pg-about .conviction:hover .conviction-line { width: calc(100% - 52px); }
+}
+
+/* ---------- Testimonials ---------- */
+.dl.pg-about .voices { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 36px 0 0; padding: 0; list-style: none; }
+.dl.pg-about .voice { display: flex; flex-direction: column; gap: 20px; padding: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 26px; transition: translate 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.5s ease; }
+.dl.pg-about .voice blockquote { margin: 0; font-size: 18px; line-height: 1.55; }
+.dl.pg-about .voice-by { display: grid; gap: 2px; margin: auto 0 0; font-size: 14px; }
+.dl.pg-about .voice-by span { color: var(--dl-muted); }
+@media (hover: hover) {
+  .dl.pg-about .voice:hover { translate: 0 -6px; border-color: var(--text); box-shadow: 0 30px 60px -38px var(--shadow); }
+}
+
+@media (max-width: 900px) {
+  .dl.pg-about .convictions { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .dl.pg-about .conviction { min-height: 0; padding: 22px 20px 26px; border-radius: 22px; }
+}
+
+/* ---------- Team roll ---------- */
+.dl.pg-about .team-roll { margin-top: 40px; }
+
+.dl.pg-about .roll-window {
+  overflow: hidden;
+  padding-block: 10px;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.dl.pg-about .roll-track { display: flex; width: max-content; animation: team-roll 62s linear infinite; will-change: transform; }
+.dl.pg-about .roll-group { display: flex; flex: none; gap: 12px; margin: 0; padding: 0 6px; list-style: none; }
+
+@keyframes team-roll { to { transform: translateX(-50%); } }
+
+.dl.pg-about .roll-item {
+  display: block;
+  flex: none;
+  width: 232px;
+  height: 330px;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  perspective: 1100px;
+}
+
+.dl.pg-about .roll-flip { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.8s var(--ease), translate 0.5s var(--ease); }
+.dl.pg-about .roll-item.is-open .roll-flip { transform: rotateY(180deg); }
+
+.dl.pg-about .roll-front,
+.dl.pg-about .roll-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.dl.pg-about .roll-front { display: block; background: linear-gradient(160deg, #2b2b2f, #0d0d0e); }
+.dl.pg-about .roll-front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; filter: grayscale(1) contrast(1.05); transition: filter 0.6s var(--ease), scale 0.8s var(--ease); }
+.dl.pg-about .roll-initials { position: absolute; inset: 0 0 90px; display: grid; place-items: center; color: rgba(255, 255, 255, 0.16); font-family: var(--font-inter-tight), sans-serif; font-size: 92px; font-weight: 800; letter-spacing: -0.02em; }
+.dl.pg-about .roll-front::after { content: ''; position: absolute; inset: 42% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.86)); pointer-events: none; }
+.dl.pg-about .roll-label { position: absolute; z-index: 1; left: 20px; right: 16px; bottom: 20px; display: grid; gap: 3px; }
+.dl.pg-about .roll-label strong { font-size: 19px; line-height: 1.15; }
+.dl.pg-about .roll-label span { color: rgba(255, 255, 255, 0.78); font-size: 13px; line-height: 1.3; }
+
+.dl.pg-about .roll-item.is-lead, .dl.pg-about .roll-item.is-link { cursor: pointer; text-decoration: none; }
+.dl.pg-about .roll-item.is-link .roll-front::before { content: 'Open profile ↗'; position: absolute; z-index: 2; top: 14px; right: 14px; padding: 6px 11px; color: #111; font-size: 11px; font-weight: 700; background: #f7f6f2; border-radius: 99px; opacity: 0; translate: 0 -6px; transition: opacity 0.4s ease, translate 0.4s var(--ease); }
+@media (hover: hover) { .dl.pg-about .roll-item.is-link:hover .roll-front::before { opacity: 1; translate: 0; } .dl.pg-about .roll-item.is-link:hover .roll-flip { translate: 0 -8px; } }
+.dl.pg-about .roll-item.is-lead .roll-front::before { content: 'View details'; position: absolute; z-index: 2; top: 14px; right: 14px; padding: 6px 11px; color: #111; font-size: 11px; font-weight: 700; background: #f7f6f2; border-radius: 99px; opacity: 0; translate: 0 -6px; transition: opacity 0.4s ease, translate 0.4s var(--ease); }
+@media (hover: hover) {
+  .dl.pg-about .roll-item.is-lead:hover .roll-flip { translate: 0 -8px; }
+  .dl.pg-about .roll-item:hover .roll-front img { filter: grayscale(0); scale: 1.04; }
+  .dl.pg-about .roll-item.is-lead:hover .roll-front::before { opacity: 1; translate: 0; }
+}
+
+.dl.pg-about .roll-back {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+  padding: 24px 22px;
+  color: var(--bg);
+  background: var(--text);
+  border-color: var(--text);
+  transform: rotateY(180deg);
+}
+.dl.pg-about .roll-back strong { font-size: 22px; line-height: 1.12; }
+.dl.pg-about .roll-back em { margin: 0 0 6px; color: color-mix(in srgb, var(--bg) 62%, transparent); font-size: 11px; font-style: normal; letter-spacing: 0.12em; text-transform: uppercase; }
+.dl.pg-about .roll-back > span { font-size: 14px; line-height: 1.55; color: color-mix(in srgb, var(--bg) 88%, transparent); }
+
+@media (max-width: 640px) {
+  .dl.pg-about .roll-item { width: 200px; height: 310px; }
+  .dl.pg-about .roll-front, .dl.pg-about .roll-back { border-radius: 22px; }
+  .dl.pg-about .roll-back { padding: 18px 16px; }
+  .dl.pg-about .roll-back > span { font-size: 13px; line-height: 1.5; }
+  .dl.pg-about .roll-label strong { font-size: 16px; }
+  .dl.pg-about .roll-initials { font-size: 72px; }
+  .dl.pg-about .roll-detail { padding: 20px; border-radius: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl.pg-about .roll-window { overflow-x: auto; -webkit-mask: none; mask: none; }
+  .dl.pg-about .roll-track { animation: none; }
+  .dl.pg-about .roll-group[aria-hidden='true'] { display: none; }
+  .dl.pg-about .roll-detail { animation: none; }
+}
+
+/* pause the roll while the cursor is on a profile */
+@media (hover: hover) {
+  .dl.pg-about .roll-track:has(.roll-item:hover) { animation-play-state: paused; }
+}

@@ -40,13 +40,6 @@ const DEFAULT_MEMBERS: TeamMember[] = [
     image: '/images/teammembers/bhavesh.jpeg',
     social: { linkedin: '#' },
   },
-  {
-    id: '4',
-    name: 'Soham Sawant',
-    role: 'DEVELOPER',
-    image: '/images/teammembers/soham sawant.jpeg',
-    social: { linkedin: '#' },
-  },
   // {
   //   id: '5',
   //   name: 'Priyanshi Saparia',

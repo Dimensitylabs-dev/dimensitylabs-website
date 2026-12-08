@@ -396,3 +396,23 @@
 }
 
 
+
+/* real project screenshot as the cover */
+.dl.pg-work .wk-media { position: relative; overflow: hidden; }
+.dl.pg-work .wk-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; z-index: 1; transition: scale 0.8s var(--ease); }
+.dl.pg-work .wk-media:has(.wk-shot) .wk-tier { z-index: 2; }
+@media (hover: hover) { .dl.pg-work .wk-item:hover .wk-shot { scale: 1.04; } }
+
+.dl.pg-work .wk-visit { display: inline-flex; gap: 6px; align-items: center; margin: 4px 22px 4px 0; font-size: 14px; font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; width: fit-content; }
+.dl.pg-work .wk-visit span { transition: translate 0.3s var(--ease); }
+@media (hover: hover) { .dl.pg-work .wk-visit:hover span { translate: 3px -3px; } }
+
+/* tier badge sits on top of screenshots: keep it readable on light and dark covers, in both themes */
+html body .dl.pg-work .wk-media:has(.wk-shot) .wk-tier {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--text) 28%, transparent);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(10px);
+  font-weight: 600;
+}

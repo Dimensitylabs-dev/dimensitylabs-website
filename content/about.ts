@@ -1,19 +1,19 @@
 export const PHILOSOPHY = [
-  'Founders and engineering leads work directly on projects.',
-  'No unnecessary account-manager layers.',
-  'No outsourcing or junior-only delivery.',
-  'Honest timelines and transparent communication.',
-  'Production-focused AI and product engineering.',
-  'Quality over artificial speed.',
+  { t: 'Founders and engineering leads work directly on projects.', n: 'The people who scope your product are the people who build it, so nothing gets lost in translation.' },
+  { t: 'No unnecessary account-manager layers.', n: 'You talk to the engineers shipping your product, not a relay of go-betweens.' },
+  { t: 'No outsourcing or junior-only delivery.', n: 'Experienced engineers own every project from the first call through to launch.' },
+  { t: 'Honest timelines and transparent communication.', n: 'We share clear estimates, name the trade-offs early, and tell you straight away when something slips.' },
+  { t: 'Production-focused AI and product engineering.', n: 'We build for real users and real operations: tested, monitored, and ready to run beyond the demo.' },
+  { t: 'Quality over artificial speed.', n: 'We would rather ship it right than rush a fragile release that costs more to fix later.' },
 ]
 
 export const FACTS = [
-  'India-based engineering studio.',
-  'Remote-first delivery.',
-  'Direct founder and lead access.',
-  'Asynchronous written updates.',
-  'Client timezone overlap by agreement.',
-  'Product and AI engagements across international markets.',
+  { t: 'India-based engineering studio.', n: 'Our team is based in India, with Mumbai as home.' },
+  { t: 'Remote-first delivery.', n: 'We work as a distributed team, so the best people can work on your product from wherever they are.' },
+  { t: 'Direct founder and lead access.', n: 'Reach the people leading your project whenever you need an answer.' },
+  { t: 'Asynchronous written updates.', n: 'Clear written progress notes keep everyone aligned without extra meetings.' },
+  { t: 'Client timezone overlap by agreement.', n: 'We agree shared working hours that suit your timezone at the start of the engagement.' },
+  { t: 'Product and AI engagements across international markets.', n: 'We build for clients beyond India, with delivery shaped around how they operate.' },
 ]
 
 export const TEAM_POINTS = [
@@ -38,12 +38,41 @@ export const PEOPLE = [
   },
   {
     name: 'Deep Godhani',
-    role: 'Co-founder & CFO',
-    bio: '',
+    role: 'CFO',
+    bio: 'Looks after the finances behind every project: budgets, pricing, contracts and invoicing, so clients know where they stand and the numbers stay honest.',
+  },
+]
+
+export const CONVICTIONS = [
+  {
+    label: 'Our Thesis',
+    title: 'Build production-ready web, mobile, and AI systems without agency theater.',
+    body: 'We connect founders and enterprises directly with the senior engineers shipping their product, backed by transparent timelines, clear trade-offs, and full intellectual property ownership.',
   },
   {
-    name: 'Soham Sawant',
-    role: 'Developer',
-    bio: 'Works across frontend, backend, and infrastructure, with a no-nonsense approach to code quality and performance.',
+    label: 'Our Craft',
+    title: 'Replace sales handoffs and fragile demos with disciplined engineering.',
+    body: 'We work asynchronously across time zones with senior-led execution, building AI workflows around verifiable citations, systematic evaluations, and strict operational guardrails.',
   },
+  {
+    label: 'Our Permanence',
+    title: 'Deliver resilient software that teams can own, trust, and scale.',
+    body: 'We help growing businesses and industrial operations eliminate manual bottlenecks, avoid vendor lock-in, and move seamlessly from initial architecture to reliable production.',
+  },
+]
+
+/* Everyone on the team, in the order they roll across the About page. Only leaders carry a bio. */
+export const TEAM: readonly { name: string; role: string; lead?: boolean; photo?: string; href?: string }[] = [
+  { name: 'Suraj Phirke', role: 'Founder & CTO', lead: true, photo: '/images/team/suraj-phirke.jpg' },
+  { name: 'James Lewis', role: 'Co-founder & CEO', lead: true, photo: '/images/team/james-lewis.jpg' },
+  { name: 'Deep Godhani', role: 'CFO', lead: true, photo: '/images/team/deep-godhani.jpg' },
+  { name: 'Pratham Mewada', role: 'Developer', photo: '/images/team/pratham-mewada.jpg' },
+  { name: 'Chinmay Namase', role: 'Business Analyst', photo: '/images/team/chinmay-namase.jpg' },
+  { name: 'Mahi Suthar', role: 'Content Associate', photo: '/images/team/mahi-suthar.jpg' },
+  { name: 'Mihika Mhatre', role: 'HR Manager', photo: '/images/team/mihika-mhatre.jpg' },
+  { name: 'Maitreyee Bhavsar', role: 'Content Associate', photo: '/images/team/maitreyee-bhavsar.jpg' },
+  { name: 'Rajvi Joshi', role: 'Operations Manager', photo: '/images/team/rajvi-joshi.jpg' },
+  { name: 'Soham Sawant', role: 'Automation Engineer', photo: '/images/team/soham-sawant.jpg' },
+  { name: 'Anushka Mali', role: 'Business Development Associate', photo: '/images/team/anushka-mali.jpg' },
+  { name: 'Siddhi Tiwari', role: 'Content Creation', photo: '/images/team/siddhi-tiwari.jpg' },
 ]

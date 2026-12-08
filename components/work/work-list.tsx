@@ -77,7 +77,11 @@ export function WorkList() {
                         ['--y2' as string]: `${w.art[3]}%`,
                       }}
                     />
-                    <span className="wk-label mono">[Screenshot]</span>
+                    {w.image ? (
+                      <img className="wk-shot" src={w.image} alt={`${w.title} home page`} loading="lazy" decoding="async" />
+                    ) : (
+                      <span className="wk-label mono">[Screenshot]</span>
+                    )}
                     <span className="wk-tier mono">{w.tierLabel}</span>
                   </div>
                   <div className="wk-info">
@@ -90,6 +94,11 @@ export function WorkList() {
                         <li key={c}>{c}</li>
                       ))}
                     </ul>
+                    {w.url && (
+                      <a className="wk-visit" href={w.url} target="_blank" rel="noopener noreferrer">
+                        Visit {w.url.replace(/^https?:\/\//, '').replace(/\/$/, '')} <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
                     <button
                       className="wk-toggle"
                       type="button"

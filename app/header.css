@@ -459,3 +459,10 @@ html .site-header .wordmark .tm {
 html body .site-header {
   display: flow-root;
 }
+
+/* Footer social links: logo beside the name. */
+html .site-footer .social-link { display: inline-flex; align-items: center; gap: 10px; }
+html .site-footer .social-link svg { flex: none; opacity: 0.85; }
+
+/* Footer: plain, no bar or divider row along the top. */
+html body .site-footer::before { content: none; display: none; }

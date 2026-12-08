@@ -1,0 +1,10 @@
+/* Type: Manrope for text, Satoshi for headings, Neue Montreal for small labels and numbers. */
+html body {
+  /* The label font. Neue Montreal is a licensed font; until its files are added it falls back to Manrope. */
+  --font-jetbrains: 'Neue Montreal', var(--font-inter), 'Manrope', system-ui, sans-serif;
+  font-family: var(--font-inter), 'Manrope', system-ui, sans-serif;
+}
+
+html body :is(h1, h2, h3) {
+  font-family: var(--font-inter-tight), 'Satoshi', system-ui, sans-serif;
+}
