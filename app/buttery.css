@@ -55,3 +55,10 @@ html .dl .work-media { aspect-ratio: 16 / 9; }
 html .dl .work-meta { padding-top: 14px; }
 html .dl .work-meta h3 { font-size: 20px; }
 html .dl .work-meta p { font-size: 14px; }
+
+/* Home selected work: three screenshot cards */
+html .dl .work-grid { max-width: 1120px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html .dl .work-media:has(.work-shot)::before { display: none; }
+html .dl .work-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: scale 0.8s var(--ease); }
+@media (hover: hover) { html .dl .work-card:hover .work-shot { scale: 1.05; } }
+@media (max-width: 860px) { html .dl .work-grid { grid-template-columns: 1fr; } }

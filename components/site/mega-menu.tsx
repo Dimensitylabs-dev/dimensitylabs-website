@@ -94,7 +94,6 @@ export function ServicesMenu({ children }: { children: ReactNode }) {
         </Link>
         <div className="mega-foot">
           <Link href="/services" onClick={() => show(false)}>All services →</Link>
-          <Link href="/contact" onClick={() => show(false)}>Start a project →</Link>
         </div>
       </div>
     </span>

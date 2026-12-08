@@ -8,7 +8,7 @@ import { useEffect } from 'react'
    event delegation so they survive client-side navigation. */
 
 /* Surfaces that catch a moving glass highlight. */
-const GLOW = '.card, .int-card, .form-card, .work-media, .person-photo, .glass-dock, .cmdk-panel, .ticker li, .page-head, .cta-block, .fx-card, .contact, .dl-journey-visual'
+const GLOW = '.card, .int-card, .form-card, .work-media, .person-photo, .glass-dock, .cmdk-panel, .ticker li, .page-head, .cta-block, .fx-card, .contact, .dl-journey-visual, .conviction'
 
 function whenReady(fn: () => void) {
   const root = document.documentElement

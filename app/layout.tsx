@@ -1,6 +1,7 @@
 import React from "react"
 import type { Metadata, Viewport } from 'next'
-import { Inter, Inter_Tight, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
+import { Manrope, Instrument_Serif } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Analytics } from '@vercel/analytics/next'
 import { CookieConsent } from '@/components/cookie-consent'
 import { ThemeProvider } from '@/components/theme-provider'
@@ -14,27 +15,30 @@ import 'lenis/dist/lenis.css'
 import { CommandMenu } from '@/components/site/command-menu'
 import { Dock } from '@/components/site/dock'
 import './globals.css'
+import './typography.css'
 
-const inter = Inter({
+/* Body: Manrope. Headings: Satoshi (Fontshare, free for commercial use).
+   They keep the old variable names so every existing rule picks them up. */
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: '--font-inter'
+  variable: '--font-inter',
 });
 
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  variable: '--font-inter-tight'
+const satoshi = localFont({
+  src: [
+    { path: './fonts/satoshi-400.woff2', weight: '400' },
+    { path: './fonts/satoshi-500.woff2', weight: '500' },
+    { path: './fonts/satoshi-700.woff2', weight: '700' },
+    { path: './fonts/satoshi-900.woff2', weight: '900' },
+  ],
+  variable: '--font-inter-tight',
+  display: 'swap',
 });
 
 const instrumentSerif = Instrument_Serif({ 
   subsets: ["latin"],
   weight: "400",
   variable: '--font-instrument-serif',
-  preload: false,
-});
-
-const jetbrainsMono = JetBrains_Mono({ 
-  subsets: ["latin"],
-  variable: '--font-jetbrains',
   preload: false,
 });
 
@@ -106,7 +110,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${interTight.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+      <body className={`${manrope.variable} ${satoshi.variable} ${instrumentSerif.variable} font-sans antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -129,6 +133,7 @@ export default function RootLayout({
                     'https://twitter.com/dimensitylabs',
                     'https://github.com/dimensitylabs',
                     'https://linkedin.com/company/dimensitylabs',
+                    'https://www.instagram.com/dimensitylabs/',
                   ],
                   foundingDate: '2025',
                   description:

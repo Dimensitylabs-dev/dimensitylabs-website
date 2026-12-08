@@ -84,6 +84,8 @@ export function SiteHeader() {
     return () => window.clearTimeout(t)
   }, [scrolled, movePill])
 
+  const onContact = pathname === '/contact'
+
   const current = (href: string) =>
     (href === '/' ? pathname === '/' : pathname.startsWith(href)) ? 'page' : undefined
 
@@ -108,20 +110,16 @@ export function SiteHeader() {
             )
             return l.href === '/services' ? <ServicesMenu key={l.href}>{link}</ServicesMenu> : link
           })}
-          <Link className="nav-cta" href="/contact" aria-current={current('/contact')}>
-            Contact
-          </Link>
-          <Link className="nav-cta nav-cta-solid" href="/contact">
-            Start a Project
+          <Link className="nav-cta nav-cta-solid" href="/contact" aria-current={current('/contact')}>
+            {onContact ? 'Contact' : 'Start a Project'}
           </Link>
         </nav>
         <div className="header-actions">
-          <Link className="btn btn-outline" href="/contact" data-magnetic>
-            Contact <span aria-hidden="true">↗</span>
-          </Link>
-          <Link className="btn btn-solid" href="/contact" data-magnetic>
-            Start a Project
-          </Link>
+          {!onContact && (
+            <Link className="btn btn-solid" href="/contact" data-magnetic>
+              Start a Project
+            </Link>
+          )}
           <button className="search-toggle" type="button" aria-label="Open quick menu" onClick={openCommandMenu}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" strokeWidth="1.5" />

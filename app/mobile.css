@@ -147,7 +147,6 @@
   html main#main-content.dl:has(> .hero) > .hero { order: 1; }
   html main#main-content.dl:has(> .hero) > section[aria-labelledby='work-title'] { order: 2; }
 
-  html main#main-content.dl > section:has(> .logo-stage) { display: none; }
 
   html .dl[class] .hero-eyebrow { display: none; }
   html .dl[class] .hero-title { margin-top: 0; }
@@ -156,8 +155,6 @@
   html .dl[class] .hero { padding-bottom: 84px; }
 
   /* Work: no empty screenshot boxes until there are real screenshots. */
-  html .dl[class] .work-media,
-  html .dl.pg-work[class] .wk-media { display: none; }
   html .dl[class] section[aria-labelledby='work-title'] .work-grid { gap: 8px; }
   html .dl[class] section[aria-labelledby='work-title'] .work-meta { padding: 14px 16px; border: 1px solid var(--border); border-radius: 18px; }
 

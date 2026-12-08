@@ -13,6 +13,8 @@ export interface WorkItem {
   chips: string[]
   services: string
   label: string
+  image?: string
+  url?: string
 }
 
 export const WORK: WorkItem[] = [
@@ -38,7 +40,9 @@ export const WORK: WorkItem[] = [
       "PostgreSQL"
     ],
     "services": "AI Integration & Automation, Web & Mobile Development",
-    "label": "Reference build. Built to demonstrate capability. Not a client engagement."
+    "label": "Reference build. Built to demonstrate capability. Not a client engagement.",
+    "url": "https://mend-x.dimensitylabs.dev/",
+    "image": "/images/projects/mend-x.jpg"
   },
   {
     "id": "hugs-and-mugs",
@@ -61,7 +65,9 @@ export const WORK: WorkItem[] = [
       "Tailwind CSS"
     ],
     "services": "Web & Mobile Development, Design & UX Strategy",
-    "label": "Live client. Built and shipped for a client."
+    "label": "Live client. Built and shipped for a client.",
+    "url": "https://cafe-demo.dimensitylabs.dev/",
+    "image": "/images/projects/hugs-and-mugs.jpg"
   },
   {
     "id": "dhimahi",
@@ -85,7 +91,35 @@ export const WORK: WorkItem[] = [
       "Framer Motion"
     ],
     "services": "Web & Mobile Development, Design & UX Strategy",
-    "label": "Live client. Built and shipped for a client."
+    "label": "Live client. Built and shipped for a client.",
+    "image": "/images/projects/dhimahi.jpg",
+    "url": "https://dhimahi-banquet-demo.vercel.app/"
+  },
+  {
+    "id": "up-n-roll",
+    "tier": "live",
+    "featured": false,
+    "tierLabel": "Live client",
+    "art": [
+      30,
+      32,
+      72,
+      66
+    ],
+    "meta": "Sports platform · 2026",
+    "title": "Up 'n Roll",
+    "sub": "Grappling tournament platform",
+    "desc": "A tournament platform for a no-gi grappling series: athlete registration with division and weight-class selection, live brackets, rankings and event listings, with payment confirmation handled by event admins.",
+    "chips": [
+      "Event registration",
+      "Live brackets",
+      "Rankings",
+      "Payments"
+    ],
+    "services": "Web & Mobile Development, Design & UX Strategy",
+    "label": "Live client. Built and shipped for a client. Live at upnroll.in.",
+    "url": "https://upnroll.in/",
+    "image": "/images/projects/up-n-roll.jpg"
   },
   {
     "id": "chronos",
@@ -109,7 +143,9 @@ export const WORK: WorkItem[] = [
       "Zustand"
     ],
     "services": "Web & Mobile Development",
-    "label": "Reference build. Built to demonstrate capability. Not a client engagement."
+    "label": "Reference build. Built to demonstrate capability. Not a client engagement.",
+    "url": "https://chronosworkflows.dimensitylabs.dev/",
+    "image": "/images/projects/chronos.jpg"
   },
   {
     "id": "aperio",
@@ -133,7 +169,9 @@ export const WORK: WorkItem[] = [
       "Tailwind CSS"
     ],
     "services": "AI Integration & Automation, Web & Mobile Development",
-    "label": "Reference build. Built to demonstrate capability. Not a client engagement."
+    "label": "Reference build. Built to demonstrate capability. Not a client engagement.",
+    "url": "https://aperio.dimensitylabs.dev/",
+    "image": "/images/projects/aperio.jpg"
   },
   {
     "id": "procureai",
@@ -157,6 +195,8 @@ export const WORK: WorkItem[] = [
       "WebSockets"
     ],
     "services": "AI Integration & Automation",
-    "label": "Internal R&D. Internal research and development. Not a client engagement."
+    "label": "Internal R&D. Internal research and development. Not a client engagement.",
+    "url": "https://brutalist-ai-saas-landing-page-steel.vercel.app/",
+    "image": "/images/projects/procure.jpg"
   }
 ]

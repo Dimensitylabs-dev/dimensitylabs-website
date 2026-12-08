@@ -2,7 +2,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Capabilities } from '@/components/home/capabilities'
 import { Journey } from '@/components/home/journey'
-import { LogoStage } from '@/components/home/logo-stage'
+import { ExpandNote } from '@/components/site/expand-note'
+import { ProductBuilder } from '@/components/home/product-builder'
 import { Odometer } from '@/components/home/odometer'
 import { Sculpture } from '@/components/home/sculpture'
 import { Statement } from '@/components/home/statement'
@@ -126,10 +127,14 @@ export default function Home() {
           </div>
           <div data-reveal>
             <ul className="points">
-              <li data-n="01">Founders and engineering leads work directly on your project.</li>
-              <li data-n="02">No account-manager layers, no outsourcing, no junior-only delivery.</li>
+              <li data-n="01">
+                <ExpandNote title="Founders and engineering leads work directly on your project." note="The people who scope your product are the people who build it." />
+              </li>
+              <li data-n="02">
+                <ExpandNote title="No account-manager layers, no outsourcing, no junior-only delivery." note="You deal with the engineers, not a chain of go-betweens." />
+              </li>
               <li data-n="03">
-                Honest timelines and transparent communication, with quality over artificial speed.
+                <ExpandNote title="Honest timelines and transparent communication, with quality over artificial speed." note="Clear estimates, trade-offs named early, and no rushed releases." />
               </li>
             </ul>
             <Link className="link-underline split-link" href="/about">
@@ -153,7 +158,19 @@ export default function Home() {
         <div className="work-grid">
           <Link className="work-card" href="/projects" data-reveal>
             <div className="work-media" data-tilt data-cursor="View">
-              <span className="mono">[Screenshot]</span>
+              <img className="work-shot" src="/images/projects/up-n-roll.jpg" alt="Up &apos;n Roll home page" loading="lazy" decoding="async" />
+            </div>
+            <div className="work-meta">
+              <div>
+                <h3>Up &apos;n Roll</h3>
+                <p>Grappling tournament platform · 2026</p>
+              </div>
+              <span className="tier mono">Live client</span>
+            </div>
+          </Link>
+          <Link className="work-card" href="/projects" data-reveal style={{ ['--delay' as string]: '0.1s' }}>
+            <div className="work-media" data-tilt data-cursor="View">
+              <img className="work-shot" src="/images/projects/mend-x.jpg" alt="MEND-X home page" loading="lazy" decoding="async" />
             </div>
             <div className="work-meta">
               <div>
@@ -163,9 +180,9 @@ export default function Home() {
               <span className="tier mono">Reference build</span>
             </div>
           </Link>
-          <Link className="work-card" href="/projects" data-reveal style={{ ['--delay' as string]: '0.1s' }}>
+          <Link className="work-card" href="/projects" data-reveal style={{ ['--delay' as string]: '0.2s' }}>
             <div className="work-media" data-tilt data-cursor="View">
-              <span className="mono">[Screenshot]</span>
+              <img className="work-shot" src="/images/projects/chronos.jpg" alt="Chronos Workflow home page" loading="lazy" decoding="async" />
             </div>
             <div className="work-meta">
               <div>
@@ -178,7 +195,7 @@ export default function Home() {
         </div>
       </section>
 
-      <LogoStage />
+      <ProductBuilder />
 
       {/* Closing CTA */}
       <div className="wrap">
