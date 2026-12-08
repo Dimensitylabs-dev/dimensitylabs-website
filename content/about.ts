@@ -62,9 +62,9 @@ export const CONVICTIONS = [
 ]
 
 /* Everyone on the team, in the order they roll across the About page. Only leaders carry a bio. */
-export const TEAM: readonly { name: string; role: string; lead?: boolean; photo?: string; href?: string }[] = [
+export const TEAM: readonly { name: string; role: string; lead?: boolean; photo?: string; href?: string; exact?: boolean }[] = [
   { name: 'Suraj Phirke', role: 'Founder & CTO', lead: true, photo: '/images/team/suraj-phirke.jpg' },
-  { name: 'James Lewis', role: 'Co-founder & CEO', lead: true, photo: '/images/team/james-lewis.jpg' },
+  { name: 'James Lewis', role: 'Co-founder & CEO', lead: true, exact: true, photo: '/images/team/james-lewis-2.jpg' },
   { name: 'Deep Godhani', role: 'CFO', lead: true, photo: '/images/team/deep-godhani.jpg' },
   { name: 'Pratham Mewada', role: 'Developer', photo: '/images/team/pratham-mewada.jpg' },
   { name: 'Chinmay Namase', role: 'Business Analyst', photo: '/images/team/chinmay-namase.jpg' },
@@ -89,7 +89,7 @@ export const FOUNDER_NOTES: { name: string; role: string; photo: string; thought
   {
     name: 'James Lewis',
     role: 'Co-founder & CEO',
-    photo: '/images/team/james-lewis.jpg',
+    photo: '/images/team/james-lewis-2.jpg',
     thought:
       'Honest timelines and long relationships, built on real value.',
   },

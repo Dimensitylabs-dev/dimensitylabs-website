@@ -2,15 +2,16 @@
 
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
+import { AppScreen, AssistantScreen, BookingScreen, WorkspaceScreen } from './builder-screens'
 
 const IDEAS = [
-  { name: 'Booking website', title: 'Book a table', parts: ['Gallery', 'Availability', 'Enquiries'], note: 'A fast site where guests see free slots and book in two taps.' },
-  { name: 'Mobile app', title: 'Your app', parts: ['iOS', 'Android', 'Notifications'], note: 'One product on both platforms, with messages that bring people back.' },
-  { name: 'AI assistant', title: 'Ask your documents', parts: ['Your documents', 'Cited answers', 'Guardrails'], note: 'Answers from your own files, with sources shown and limits you set.' },
-  { name: 'Team workspace', title: 'Team hub', parts: ['Boards', 'Chat', 'Documents'], note: 'Tasks, talk and files in one place instead of five tools.' },
+  { name: 'Booking website', Screen: BookingScreen, note: 'A fast site where guests see free slots and book in two taps.' },
+  { name: 'Mobile app', Screen: AppScreen, note: 'One product on iOS and Android, with notifications that bring people back.' },
+  { name: 'AI assistant', Screen: AssistantScreen, note: 'Answers from your own files, with sources shown and limits you set.' },
+  { name: 'Team workspace', Screen: WorkspaceScreen, note: 'Tasks, talk and files in one place instead of five tools.' },
 ]
 
-/* Home page toy: pick what you want built and watch a small product put itself together. */
+/* Home page toy: pick what you want built and watch a short demo of that kind of product in use. */
 export function ProductBuilder() {
   const [i, setI] = useState(0)
   const idea = IDEAS[i]
@@ -18,7 +19,7 @@ export function ProductBuilder() {
   const [run, setRun] = useState(0)
   const [on, setOn] = useState(false)
 
-  // Start building when the card scrolls into view, then rebuild every few seconds while it stays visible.
+  // Play when the card scrolls into view, then replay every few seconds while it stays visible.
   useEffect(() => {
     const el = stageRef.current
     if (!el) return
@@ -39,7 +40,8 @@ export function ProductBuilder() {
       io.disconnect()
       window.clearInterval(timer)
     }
-  }, [])
+    // Picking another product restarts the cycle, so each demo plays in full.
+  }, [i])
 
   return (
     <section className="wrap" aria-labelledby="builder-title">
@@ -60,22 +62,7 @@ export function ProductBuilder() {
         </div>
 
         <div className={`builder-stage${on ? ' is-on' : ''}`} key={`${i}-${run}`} aria-hidden="true">
-          <div className="bs-bar">
-            <i />
-            <i />
-            <i />
-            <span>{idea.title}</span>
-          </div>
-          <div className="bs-body">
-            {idea.parts.map((p, n) => (
-              <div key={p} className="bs-part" style={{ ['--n' as string]: n }}>
-                <b>{n + 1}</b>
-                <span>{p}</span>
-                <em />
-              </div>
-            ))}
-          </div>
-          <div className="bs-done">Ready to launch</div>
+          <idea.Screen />
         </div>
 
         <Link className="builder-cta" href="/services">

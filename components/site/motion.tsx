@@ -140,7 +140,9 @@ function usePointerEffects() {
         })
       }
 
-      const hot = target?.closest('a, button, [data-tilt], input, textarea, select, summary')
+      const hot = target?.closest(
+        'a[href], button:not(:disabled), [role="button"], [role="link"], [role="tab"], [role="option"], [role="menuitem"], label, select, summary, [onclick], input[type="checkbox"], input[type="radio"], input[type="submit"], input[type="range"]',
+      )
       const label = target?.closest<HTMLElement>('[data-cursor]')?.dataset.cursor ?? ''
       dot?.classList.toggle('is-hover', !!hot)
       if (ring) {

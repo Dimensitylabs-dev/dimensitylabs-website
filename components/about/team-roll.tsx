@@ -1,7 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { useDrift } from '@/components/site/use-drift'
 import { PEOPLE, TEAM } from '@/content/about'
 
 const BIOS = Object.fromEntries(PEOPLE.map((p) => [p.name, p.bio]))
@@ -10,6 +11,9 @@ const BIOS = Object.fromEntries(PEOPLE.map((p) => [p.name, p.bio]))
    details when clicked; everyone else is a name and title only. */
 export function TeamRoll() {
   const [open, setOpen] = useState<string | null>(null)
+  const win = useRef<HTMLDivElement>(null)
+
+  useDrift(win)
 
   const row = (copy: number) =>
     TEAM.map((m) => {
@@ -62,7 +66,7 @@ export function TeamRoll() {
         <li key={m.name + copy}>
           <button
             type="button"
-            className={`roll-item is-lead${flipped ? ' is-open' : ''}`}
+            className={`roll-item is-lead${m.exact ? ' is-exact' : ''}${flipped ? ' is-open' : ''}`}
             aria-pressed={flipped}
             tabIndex={hidden ? -1 : 0}
             onClick={() => setOpen(flipped ? null : m.name)}
@@ -82,7 +86,7 @@ export function TeamRoll() {
 
   return (
     <div className="team-roll">
-      <div className="roll-window">
+      <div className="roll-window" ref={win}>
         <div className="roll-track">
           <ul className="roll-group" aria-label="Team">
             {row(0)}

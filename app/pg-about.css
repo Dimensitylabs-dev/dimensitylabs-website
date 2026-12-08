@@ -544,3 +544,26 @@
 @media (hover: hover) {
   .dl.pg-about .roll-track:has(.roll-item:hover) { animation-play-state: paused; }
 }
+
+/* Team strip drifts by itself (see team-roll.tsx) and can also be scrolled by hand. */
+.dl.pg-about .roll-window {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -webkit-mask: none;
+  mask: none;
+}
+.dl.pg-about .roll-track { animation: none; will-change: auto; }
+
+.dl.pg-about .roll-window::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .dl.pg-about .roll-group[aria-hidden='true'] { display: none; }
+}
+
+/* Photo shown exactly as supplied: full 3:4 frame, no darkening overlay; the name sits on a small chip. */
+.dl.pg-about .roll-item.is-exact { width: 248px; }
+.dl.pg-about .roll-item.is-exact .roll-front { background: #fff; }
+.dl.pg-about .roll-item.is-exact .roll-front img { object-position: center top; }
+@media (max-width: 640px) { .dl.pg-about .roll-item.is-exact { width: 233px; } }

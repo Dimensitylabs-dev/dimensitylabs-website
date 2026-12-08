@@ -55,8 +55,8 @@ export function Sculpture() {
   }, [])
 
   return (
-    <div className="sculpture" id="sculpture" aria-hidden="true" ref={ref}>
-      <div className="sc-float">
+    <div className="sculpture" id="sculpture" ref={ref}>
+      <div className="sc-float" aria-hidden="true">
         <div className="sc-stage">
           <div className="glass glass-3" />
           <div className="glass glass-2" />
@@ -70,12 +70,18 @@ export function Sculpture() {
           </svg>
         </div>
       </div>
-      <span className="plus plus-a">+</span>
-      <span className="plus plus-b">+</span>
-      <div className="coords mono">
-        19.0760° N
+      <p className="hero-fact hero-fact-a">
+        <i aria-hidden="true" />
+        Founders on every project
+      </p>
+      <p className="hero-fact hero-fact-b">
+        <i aria-hidden="true" />
+        India-based · Remote-first
+      </p>
+      <div className="coords mono" aria-hidden="true">
+        Mumbai, India
         <br />
-        72.8777° E
+        19.0760° N · 72.8777° E
       </div>
     </div>
   )

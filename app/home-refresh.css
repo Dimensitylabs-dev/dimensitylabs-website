@@ -1,0 +1,105 @@
+/* Home page feedback round (2026-12-09): hero facts, statement contrast, draggable ticker,
+   hand cursor on anything clickable, and the capability illustrations. */
+
+/* ---------- Hero: plain facts where the decorative + signs were. Text only, nothing to click. ---------- */
+html .dl .hero-copy { padding-left: 0; }
+html .dl .hero-fact {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--dl-muted);
+  font-family: var(--font-jetbrains), 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+html .dl .hero-fact i {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: var(--text);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--text) 12%, transparent);
+}
+html .dl .hero-fact-a { left: 6%; top: 10%; }
+html .dl .hero-fact-b { left: 4%; bottom: 14%; }
+html .dl .coords { pointer-events: none; text-align: right; }
+@media (max-width: 640px) {
+  html .dl[class] .sculpture .hero-fact { display: none; }
+}
+
+/* ---------- Scroll-lit statement: unlit words much fainter, so the effect reads clearly ---------- */
+html .dl .statement span { transition: opacity 0.35s ease, color 0.35s ease; }
+html .dl .statement span.is-dim { opacity: 0.14; }
+
+/* ---------- Skills ticker: script-driven (components/site/use-drift.ts), so it can be dragged ---------- */
+html .ticker-track {
+  width: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  animation: none;
+  touch-action: pan-x pan-y;
+}
+html .ticker-track::-webkit-scrollbar { display: none; }
+html .ticker-track > ul { flex: none; }
+html .ticker-track.is-dragging { user-select: none; }
+html .ticker-track.is-dragging li { pointer-events: none; }
+.dl.pg-about .roll-window.is-dragging { user-select: none; }
+
+/* ---------- Cursor: the arrow becomes a pointing hand over anything clickable ---------- */
+html .cursor-dot.is-hover::before {
+  left: -9px;
+  top: -2px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 2.9Q6.6 1.4 8.1 1.4Q9.6 1.4 9.6 2.9V9.2Q9.7 8.1 11 8.1Q12.4 8.1 12.4 9.5V10.2Q12.5 9.1 13.8 9.1Q15.2 9.1 15.2 10.5V11.2Q15.3 10.1 16.6 10.1Q18 10.1 18 11.6V15.6Q18 21.6 12.2 21.6H11.3Q8.6 21.6 6.8 19.7L3.4 16Q2.4 14.8 3.5 13.9Q4.6 13.1 5.7 14.1L6.6 15Z' fill='%23111' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+  transform-origin: 9px 2px;
+  rotate: 0deg;
+  scale: 1;
+}
+html[data-theme='dark'] .cursor-dot.is-hover::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 2.9Q6.6 1.4 8.1 1.4Q9.6 1.4 9.6 2.9V9.2Q9.7 8.1 11 8.1Q12.4 8.1 12.4 9.5V10.2Q12.5 9.1 13.8 9.1Q15.2 9.1 15.2 10.5V11.2Q15.3 10.1 16.6 10.1Q18 10.1 18 11.6V15.6Q18 21.6 12.2 21.6H11.3Q8.6 21.6 6.8 19.7L3.4 16Q2.4 14.8 3.5 13.9Q4.6 13.1 5.7 14.1L6.6 15Z' fill='%23fff' stroke='%23111' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ---------- Capability illustrations: one stroke weight, one dot size, one hover idea each ---------- */
+html .dl .card-art .art-stroke { stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+html .dl .card-art .art-fill { fill: currentColor; }
+html .dl .card-art .art-solid { fill: var(--surface, var(--bg)); }
+html .dl .card-art .art-text {
+  fill: currentColor;
+  font-family: var(--font-inter-tight), 'Inter Tight', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+html .dl .card .a-move,
+html .dl .card .a-pick { transition: transform 0.85s var(--ease); transform-box: fill-box; transform-origin: center; }
+html .dl .card:hover .a-move { animation: art-move 1.8s var(--ease) infinite; }
+html .dl .card:hover .a-pick { transform: translateY(-4px) scale(1.06); }
+@keyframes art-move {
+  0% { transform: translateX(0); opacity: 0; }
+  15%, 80% { opacity: 1; }
+  100% { transform: translateX(44px); opacity: 0; }
+}
+/* Dots in the AI answer are a typing indicator, so they only bob, not travel. */
+html .dl #capabilities .card:nth-child(2):hover .a-move { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  html .dl .card:hover :is(.a-move, .a-node) { animation: none; }
+}
+html .dl .metrics { padding-left: 0; }
+
+@media (max-width: 640px) {
+  html .dl .bk { padding-bottom: 96px; }
+  html .dl .bs-toast { font-size: 12px; }
+  html .dl .tm { padding-bottom: 88px; }
+  html .dl .tm-cols { gap: 6px; }
+  html .dl .tm-card { padding: 8px; font-size: 11px; }
+  html .dl .ph-wrap { gap: 16px; }
+  html .dl .ph-side { font-size: 12px; }
+  /* Three numbers side by side under the hero. */
+  html body .dl[class] .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
