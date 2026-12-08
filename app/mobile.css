@@ -241,3 +241,52 @@
     animation: none !important;
   }
 }
+
+/* ---------- Phones: readable labels, 44px touch targets, no zoom-on-focus ---------- */
+@media (max-width: 820px) {
+  /* smallest text bumped to a readable size */
+  html body .dl .metric > span:not(.odo) { font-size: 11px; }
+  html body .ticker .mono { font-size: 11px; }
+  html body .dl .dl-journey-topline, html body .dl .dl-journey-caption > .mono, html body .dl .dl-journey-tabs button .mono { font-size: 10.5px; }
+  html body .dl .hero-eyebrow { font-size: 11px; }
+  html body .dl .work-meta .tier { font-size: 10.5px; }
+  html body .dl .dl-journey-range { height: 36px; }
+  html body .dl .kicker.mono { font-size: 11.5px; }
+  html body .dl .tier { font-size: 10.5px; }
+  html body .dl .dl-journey-range-label, html body .dl .dl-journey-range-ends span { font-size: 11px; }
+  html body .site-footer h2 { font-size: 11.5px; }
+  html body .site-footer .footer-bottom, html body .site-footer .footer-bottom span { font-size: 11px; }
+}
+
+@media (max-width: 820px), (pointer: coarse) {
+  /* links and buttons you tap must be at least 44px tall */
+  html body .dl .card-link,
+  html body .dl.pg-work .wk-visit,
+  html body .dl.pg-work .wk-toggle,
+  html body .dl.pg-work .filter,
+  html body .dl .rule-toggle,
+  html body .dl .link-underline,
+  html body .dl .builder-cta { min-height: 44px !important; display: inline-flex; align-items: center; }
+  html body .dl .card-link, html body .dl.pg-work .wk-toggle { min-height: 44px !important; }
+  html body .dl .dl-journey-range { height: 44px; }
+  html body main input:not([type='checkbox']):not([type='radio']), html body main select { min-height: 44px; }
+  html body .dl .rule-toggle { display: flex; width: 100%; }
+  html body .dl.pg-work .wk-visit { border-bottom: 0; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* 16px fields stop iOS from zooming the page when a field is focused */
+  html body main input:not([type='checkbox']):not([type='radio']),
+  html body main textarea,
+  html body main select { font-size: 16px; }
+  html body main button[role='combobox'] { min-height: 48px; font-size: 16px; }
+  html body main button[type='submit'] { min-height: 48px; }
+  /* larger hit area around small checkboxes without changing how they look */
+  html body main button[role='checkbox'], html body main input[type='checkbox'] { position: relative; }
+  html body main button[role='checkbox']::after, html body main input[type='checkbox']::after { content: ''; position: absolute; inset: -14px; }
+}
+
+@media (max-width: 820px) {
+  html body .dl[class] .metric > span:not(.odo) { font-size: 11px; }
+  html body .dl[class] .work-meta .tier { font-size: 10.5px; }
+  html body .dl[class] .dl-product-toolbar em, html body .dl[class] .dl-journey-caption > .mono { font-size: 10.5px; }
+  html body footer.site-footer h2, html body .site-footer .footer-col h2 { font-size: 11.5px; }
+}
