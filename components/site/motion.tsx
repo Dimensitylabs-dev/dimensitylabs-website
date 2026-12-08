@@ -144,7 +144,12 @@ function usePointerEffects() {
         'a[href], button:not(:disabled), [role="button"], [role="link"], [role="tab"], [role="option"], [role="menuitem"], label, select, summary, [onclick], input[type="checkbox"], input[type="radio"], input[type="submit"], input[type="range"]',
       )
       const label = target?.closest<HTMLElement>('[data-cursor]')?.dataset.cursor ?? ''
-      dot?.classList.toggle('is-hover', !!hot)
+      // Text fields keep the system I-beam, so hide the arrow there instead of showing two cursors.
+      const typing = target?.closest(
+        'input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="range"], [type="file"]), textarea, [contenteditable="true"]',
+      )
+      dot?.classList.toggle('is-text', !!typing)
+      dot?.classList.toggle('is-hover', !!hot && !typing)
       if (ring) {
         if (ring.textContent !== label) ring.textContent = label
         ring.classList.toggle('has-label', !!label)

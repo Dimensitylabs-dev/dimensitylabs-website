@@ -58,6 +58,8 @@ export function revealTheme(apply: () => void) {
   root.classList.add('theme-switching')
   const transition = doc.startViewTransition(() => {
     const applied = themeApplied()
+    // Captured without images, so the mark visibly passes over photos and screenshots too.
+    root.classList.add('theme-swap')
     apply()
     return applied
   })
@@ -66,7 +68,9 @@ export function revealTheme(apply: () => void) {
   transition.finished.finally(() => {
     // A filled animation would otherwise stay attached and affect the next switch.
     mark?.cancel()
-    root.classList.remove('theme-switching')
+    root.classList.remove('theme-switching', 'theme-swap')
+    root.classList.add('theme-settle')
+    window.setTimeout(() => root.classList.remove('theme-settle'), 500)
   })
 }
 
