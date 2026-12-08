@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useState } from 'react'
 import { PEOPLE, TEAM } from '@/content/about'
 
@@ -16,8 +17,7 @@ export function TeamRoll() {
       const front = (
         <span className="roll-front">
           {m.photo ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={m.photo} alt="" loading="lazy" decoding="async" />
+            <Image src={m.photo} alt="" fill sizes="(max-width: 700px) 200px, 232px" quality={70} />
           ) : (
             <span className="roll-initials" aria-hidden="true">
               {m.name.split(' ').map((w) => w[0]).join('')}
@@ -64,7 +64,6 @@ export function TeamRoll() {
             type="button"
             className={`roll-item is-lead${flipped ? ' is-open' : ''}`}
             aria-pressed={flipped}
-            aria-label={`${m.name}, ${m.role}. Show details`}
             tabIndex={hidden ? -1 : 0}
             onClick={() => setOpen(flipped ? null : m.name)}
           >

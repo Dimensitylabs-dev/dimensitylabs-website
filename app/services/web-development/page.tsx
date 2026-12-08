@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ServiceDetailPage } from "@/components/pages/service-detail-page";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dimensitylabs.dev";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dimensitylabs.com";
 
 export const metadata: Metadata = {
   title: "Web Development: Production Web Apps & Platforms",

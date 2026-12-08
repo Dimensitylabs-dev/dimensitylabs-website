@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { Capabilities } from '@/components/home/capabilities'
+import { FoundersNote } from '@/components/home/founders-note'
+import { Testimonials } from '@/components/home/testimonials'
 import { Journey } from '@/components/home/journey'
 import { ExpandNote } from '@/components/site/expand-note'
 import { ProductBuilder } from '@/components/home/product-builder'
@@ -95,10 +97,6 @@ export default function Home() {
             <span>Founding clients</span>
           </div>
           <div className="metric">
-            <Odometer value="0" />
-            <span>Agency layers</span>
-          </div>
-          <div className="metric">
             <Odometer value="2025" />
             <span>Founded</span>
           </div>
@@ -112,6 +110,8 @@ export default function Home() {
       <Journey />
 
       <Statement />
+
+      <FoundersNote />
 
       {/* Agency theater */}
       <div className="wrap">
@@ -158,7 +158,7 @@ export default function Home() {
         <div className="work-grid">
           <Link className="work-card" href="/projects" data-reveal>
             <div className="work-media" data-tilt data-cursor="View">
-              <img className="work-shot" src="/images/projects/up-n-roll.jpg" alt="Up &apos;n Roll home page" loading="lazy" decoding="async" />
+              <Image className="work-shot" src="/images/projects/up-n-roll.jpg" alt="Up &apos;n Roll home page" fill sizes="(max-width: 860px) 100vw, 380px" quality={72} />
             </div>
             <div className="work-meta">
               <div>
@@ -170,7 +170,7 @@ export default function Home() {
           </Link>
           <Link className="work-card" href="/projects" data-reveal style={{ ['--delay' as string]: '0.1s' }}>
             <div className="work-media" data-tilt data-cursor="View">
-              <img className="work-shot" src="/images/projects/mend-x.jpg" alt="MEND-X home page" loading="lazy" decoding="async" />
+              <Image className="work-shot" src="/images/projects/mend-x.jpg" alt="MEND-X home page" fill sizes="(max-width: 860px) 100vw, 380px" quality={72} />
             </div>
             <div className="work-meta">
               <div>
@@ -182,7 +182,7 @@ export default function Home() {
           </Link>
           <Link className="work-card" href="/projects" data-reveal style={{ ['--delay' as string]: '0.2s' }}>
             <div className="work-media" data-tilt data-cursor="View">
-              <img className="work-shot" src="/images/projects/chronos.jpg" alt="Chronos Workflow home page" loading="lazy" decoding="async" />
+              <Image className="work-shot" src="/images/projects/chronos.jpg" alt="Chronos Workflow home page" fill sizes="(max-width: 860px) 100vw, 380px" quality={72} />
             </div>
             <div className="work-meta">
               <div>
@@ -194,6 +194,8 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <Testimonials />
 
       <ProductBuilder />
 

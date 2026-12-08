@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { projects } from '@/lib/projects-data'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dimensitylabs.dev'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dimensitylabs.com'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projectEntries: MetadataRoute.Sitemap = projects.map((project) => ({

@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { useState } from 'react'
 import { WORK, type Tier } from '@/content/work'
 
@@ -78,7 +79,15 @@ export function WorkList() {
                       }}
                     />
                     {w.image ? (
-                      <img className="wk-shot" src={w.image} alt={`${w.title} home page`} loading="lazy" decoding="async" />
+                      <Image
+                        className="wk-shot"
+                        src={w.image}
+                        alt={`${w.title} home page`}
+                        fill
+                        sizes="(max-width: 860px) 100vw, 640px"
+                        quality={72}
+                        priority={i < 2}
+                      />
                     ) : (
                       <span className="wk-label mono">[Screenshot]</span>
                     )}

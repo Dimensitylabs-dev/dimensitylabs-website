@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { IndustryDetailPage } from "@/components/pages/industry-detail-page";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dimensitylabs.dev";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dimensitylabs.com";
 
 export const metadata: Metadata = {
   title: "Industrial AI: RAG for Manufacturing & Procurement",

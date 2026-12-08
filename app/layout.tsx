@@ -42,7 +42,7 @@ const instrumentSerif = Instrument_Serif({
   preload: false,
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dimensitylabs.dev'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dimensitylabs.com'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
