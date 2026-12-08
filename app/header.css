@@ -466,3 +466,27 @@ html .site-footer .social-link svg { flex: none; opacity: 0.85; }
 
 /* Footer: plain, no bar or divider row along the top. */
 html body .site-footer::before { content: none; display: none; }
+
+/* ---------- Phones and small tablets: the logo gives way so the buttons never leave the capsule ---------- */
+@media (max-width: 1060px) {
+  html body .site-header .header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+  html body .site-header .brand { min-width: 0; }
+  html body .site-header .header-actions { gap: 8px; flex: none; }
+}
+@media (max-width: 560px) {
+  html body .site-header .brand { gap: 10px; }
+  html body .site-header .brand-mark { width: 40px; height: 36px; }
+  html body .site-header .wordmark { font-size: 19px; white-space: nowrap; }
+  html body .site-header .wordmark span { font-size: 12.5px; }
+}
+@media (max-width: 380px) {
+  html body .site-header .brand { gap: 8px; }
+  html body .site-header .brand-mark { width: 34px; height: 31px; }
+  html body .site-header .wordmark { font-size: 16.5px; }
+  html body .site-header .wordmark span { font-size: 11px; letter-spacing: 0.12em; }
+}
+@media (max-width: 340px) {
+  html body .site-header .brand-mark { width: 29px; height: 26px; }
+  html body .site-header .wordmark { font-size: 14.5px; }
+  html body .site-header .wordmark span { font-size: 10px; letter-spacing: 0.08em; }
+}
