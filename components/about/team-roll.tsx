@@ -1,7 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
+import { useDrift } from '@/components/site/use-drift'
 import { PEOPLE, TEAM } from '@/content/about'
 
 const BIOS = Object.fromEntries(PEOPLE.map((p) => [p.name, p.bio]))
@@ -12,69 +13,7 @@ export function TeamRoll() {
   const [open, setOpen] = useState<string | null>(null)
   const win = useRef<HTMLDivElement>(null)
 
-  /* Drifts on its own, can be scrolled by hand, pauses while touched/hovered/flipped, then resumes. */
-  useEffect(() => {
-    const el = win.current
-    if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let paused = false
-    let visible = true
-    let raf = 0
-    let last = 0
-    let pos = el.scrollLeft
-    let resume: ReturnType<typeof setTimeout> | undefined
-    const half = () => el.scrollWidth / 2
-
-    const step = (t: number) => {
-      const dt = Math.min(t - last, 64)
-      last = t
-      if (!paused && visible) {
-        pos = el.scrollLeft + dt * 0.045
-        if (pos >= half()) pos -= half()
-        el.scrollLeft = pos
-      }
-      raf = requestAnimationFrame(step)
-    }
-    const hold = () => {
-      paused = true
-      clearTimeout(resume)
-    }
-    const release = (delay = 1800) => {
-      clearTimeout(resume)
-      resume = setTimeout(() => (paused = false), delay)
-    }
-    const onScroll = () => {
-      const h = half()
-      if (el.scrollLeft <= 0) el.scrollLeft += h
-      else if (el.scrollLeft >= h * 2 - el.clientWidth - 1) el.scrollLeft -= h
-    }
-    const onEnter = (e: PointerEvent) => e.pointerType === 'mouse' && hold()
-    const onLeave = (e: PointerEvent) => e.pointerType === 'mouse' && release(400)
-    const onWheel = () => { hold(); release() }
-
-    el.scrollLeft = 1
-    raf = requestAnimationFrame(step)
-    el.addEventListener('pointerenter', onEnter)
-    el.addEventListener('pointerleave', onLeave)
-    el.addEventListener('pointerdown', hold)
-    el.addEventListener('pointerup', () => release())
-    el.addEventListener('touchstart', hold, { passive: true })
-    el.addEventListener('touchend', () => release(), { passive: true })
-    el.addEventListener('wheel', onWheel, { passive: true })
-    el.addEventListener('scroll', onScroll, { passive: true })
-    const io = new IntersectionObserver((e) => (visible = e[0].isIntersecting))
-    io.observe(el)
-    return () => {
-      cancelAnimationFrame(raf)
-      clearTimeout(resume)
-      io.disconnect()
-      el.removeEventListener('pointerenter', onEnter)
-      el.removeEventListener('pointerleave', onLeave)
-      el.removeEventListener('pointerdown', hold)
-      el.removeEventListener('wheel', onWheel)
-      el.removeEventListener('scroll', onScroll)
-    }
-  }, [])
+  useDrift(win)
 
   const row = (copy: number) =>
     TEAM.map((m) => {

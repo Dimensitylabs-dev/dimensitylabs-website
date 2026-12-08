@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { Words } from './split-text'
 
+/* Every illustration follows one style: outlined product UI, plus small filled dots for the live parts.
+   Hovering a card animates the part that matters (.a-front, .a-node, .a-move, .a-pick). */
 const CARDS = [
   {
     n: '01',
@@ -8,11 +10,21 @@ const CARDS = [
     body: 'Native iOS, Android, and responsive web apps, from local hospitality websites to complete product platforms with clean architecture.',
     art: (
       <>
-        <rect className="art-stroke" x="20" y="18" width="140" height="88" rx="6" />
-        <path className="art-stroke" d="M20 36h140" />
+        {/* Browser window */}
+        <rect className="art-stroke" x="18" y="14" width="150" height="94" rx="9" />
+        <path className="art-stroke" d="M18 30h150" />
+        <circle className="art-fill" cx="29" cy="22" r="2.6" />
+        <circle className="art-fill" cx="38" cy="22" r="2.6" />
+        <circle className="art-fill" cx="47" cy="22" r="2.6" />
+        <rect className="art-stroke" x="30" y="42" width="64" height="26" rx="5" />
+        <path className="art-stroke" d="M104 46h46M104 56h34M30 80h84M30 90h56" />
+        {/* Phone in front */}
         <g className="a-front">
-          <rect className="art-stroke" x="124" y="30" width="50" height="84" rx="9" style={{ fill: 'var(--surface)' }} />
-          <circle className="art-fill" cx="149" cy="104" r="3" />
+          <rect className="art-stroke art-solid" x="156" y="30" width="56" height="86" rx="11" />
+          <path className="art-stroke" d="M176 38h16" />
+          <rect className="art-stroke" x="164" y="48" width="40" height="22" rx="4" />
+          <path className="art-stroke" d="M164 80h40M164 89h26" />
+          <circle className="art-fill" cx="184" cy="105" r="3" />
         </g>
       </>
     ),
@@ -23,16 +35,23 @@ const CARDS = [
     body: 'Production RAG systems, AI agents and intelligent automation with guardrails, citations, refusal behaviour and evaluations.',
     art: (
       <>
-        <path className="art-stroke" d="M40 60L100 24M40 60L100 96M100 24L170 60M100 96L170 60M170 60L214 60" />
-        {[
-          [40, 60],
-          [100, 24],
-          [100, 96],
-          [170, 60],
-          [214, 60],
-        ].map(([x, y]) => (
-          <circle key={`${x}${y}`} className="a-node art-fill" cx={x} cy={y} r="6" />
-        ))}
+        {/* Question */}
+        <rect className="art-stroke" x="116" y="10" width="106" height="24" rx="12" />
+        <path className="art-stroke" d="M130 22h60" />
+        {/* Answer with sources */}
+        <rect className="art-stroke" x="18" y="42" width="160" height="46" rx="14" />
+        <path className="art-stroke" d="M32 57h118M32 69h84" />
+        <g className="a-move">
+          <circle className="art-fill a-node" cx="128" cy="69" r="2.6" />
+          <circle className="art-fill a-node" cx="138" cy="69" r="2.6" style={{ animationDelay: '0.15s' }} />
+          <circle className="art-fill a-node" cx="148" cy="69" r="2.6" style={{ animationDelay: '0.3s' }} />
+        </g>
+        <rect className="art-stroke" x="18" y="96" width="58" height="18" rx="9" />
+        <circle className="art-fill" cx="30" cy="105" r="3" />
+        <path className="art-stroke" d="M38 105h28" />
+        <rect className="art-stroke" x="84" y="96" width="58" height="18" rx="9" />
+        <circle className="art-fill" cx="96" cy="105" r="3" />
+        <path className="art-stroke" d="M104 105h28" />
       </>
     ),
   },
@@ -42,11 +61,20 @@ const CARDS = [
     body: 'User research, prototypes and design systems connected to conversion, clarity and engineering.',
     art: (
       <>
-        <path className="art-stroke" opacity=".3" d="M20 108h200M20 84h200M20 60h200M20 36h200" />
-        <path className="art-stroke" d="M20 96C70 96 70 24 120 24S170 96 220 40" />
-        <g className="a-handle">
-          <circle className="art-fill" cx="120" cy="24" r="6" />
+        {/* Wireframe */}
+        <rect className="art-stroke" x="18" y="14" width="124" height="94" rx="9" />
+        <rect className="art-stroke" x="30" y="26" width="100" height="34" rx="5" />
+        <path className="art-stroke" opacity=".4" d="M30 26l100 34M130 26L30 60" />
+        <path className="art-stroke" d="M30 74h64M30 84h44" />
+        <g className="a-pick">
+          <rect className="art-stroke art-solid" x="92" y="86" width="38" height="14" rx="7" />
         </g>
+        {/* Design system: swatches and type */}
+        <circle className="art-stroke" cx="166" cy="30" r="10" />
+        <circle className="art-fill" cx="192" cy="30" r="10" />
+        <circle className="art-stroke" cx="218" cy="30" r="10" />
+        <text className="art-text" x="158" y="80">Aa</text>
+        <path className="art-stroke" d="M158 94h62M158 104h40" />
       </>
     ),
   },
@@ -56,15 +84,28 @@ const CARDS = [
     body: 'Legacy modernisation, cloud migration, API architecture and platform modernisation.',
     art: (
       <>
-        <g className="a-layer a-layer-1">
-          <path className="art-stroke" d="M120 10l86 26-86 26-86-26z" />
+        {/* Legacy servers */}
+        <rect className="art-stroke" x="18" y="22" width="64" height="22" rx="6" />
+        <rect className="art-stroke" x="18" y="50" width="64" height="22" rx="6" />
+        <rect className="art-stroke" x="18" y="78" width="64" height="22" rx="6" />
+        <circle className="art-fill" cx="30" cy="33" r="3" />
+        <circle className="art-fill" cx="30" cy="61" r="3" />
+        <circle className="art-fill" cx="30" cy="89" r="3" />
+        <path className="art-stroke" d="M40 33h30M40 61h30M40 89h30" />
+        {/* Migration path */}
+        <path className="art-stroke" strokeDasharray="4 5" d="M90 61h58" />
+        <path className="art-stroke" d="M142 55l7 6-7 6" />
+        <g className="a-move">
+          <circle className="art-fill" cx="96" cy="61" r="3.4" />
         </g>
-        <g className="a-layer a-layer-2">
-          <path className="art-stroke" d="M34 56l86 26 86-26" />
-        </g>
-        <g className="a-layer a-layer-3">
-          <path className="art-stroke" d="M34 76l86 26 86-26" />
-        </g>
+        {/* Cloud platform */}
+        <path
+          className="art-stroke"
+          d="M172 92h38a16 16 0 0 0 1-32 22 22 0 0 0-42-6 16 16 0 0 0 3 38z"
+        />
+        <circle className="art-fill" cx="180" cy="76" r="3" />
+        <circle className="art-fill" cx="192" cy="76" r="3" />
+        <circle className="art-fill" cx="204" cy="76" r="3" />
       </>
     ),
   },

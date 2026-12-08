@@ -20,24 +20,10 @@ export default function Home() {
     <main id="main-content" className="dl">
       {/* Hero */}
       <section className="wrap hero" aria-labelledby="hero-title">
-        <div className="scale mono" aria-hidden="true">
-          <span>01</span>
-          <span className="scale-line" />
-          <span className="scale-ticks">
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="scale-line" />
-          <span>04</span>
-        </div>
-
         <div className="hero-copy">
           <p className="hero-eyebrow mono">
             <span>
-              <strong>Step 01</strong> / Digital product studio
+              <strong>Dimensity Labs</strong> / Digital product &amp; AI studio
             </span>
             <span className="signal" aria-hidden="true">
               <i />
@@ -97,8 +83,12 @@ export default function Home() {
             <span>Founding clients</span>
           </div>
           <div className="metric">
-            <Odometer value="2025" />
-            <span>Founded</span>
+            <Odometer value="7" />
+            <span>Products built</span>
+          </div>
+          <div className="metric">
+            <Odometer value="3" />
+            <span>Live client launches</span>
           </div>
         </div>
       </section>

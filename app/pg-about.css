@@ -562,7 +562,8 @@
   .dl.pg-about .roll-group[aria-hidden='true'] { display: none; }
 }
 
-/* Photos shown exactly as supplied: full frame (3:4), natural colour. */
+/* Photo shown exactly as supplied: full 3:4 frame, no darkening overlay; the name sits on a small chip. */
 .dl.pg-about .roll-item.is-exact { width: 248px; }
-.dl.pg-about .roll-item.is-exact .roll-front img { object-position: center top; filter: none; }
+.dl.pg-about .roll-item.is-exact .roll-front { background: #fff; }
+.dl.pg-about .roll-item.is-exact .roll-front img { object-position: center top; }
 @media (max-width: 640px) { .dl.pg-about .roll-item.is-exact { width: 233px; } }
