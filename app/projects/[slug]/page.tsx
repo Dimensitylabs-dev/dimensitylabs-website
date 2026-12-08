@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Calendar, Clock, Sparkles, User, ExternalLink } from 'lucide-react';
 import { ENGAGEMENT_TIER_LABELS, projects } from '@/lib/projects-data';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dimensitylabs.dev';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dimensitylabs.com';
 
 interface PageProps {
   params: Promise<{ slug: string }>;

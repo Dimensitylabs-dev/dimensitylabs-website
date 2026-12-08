@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const IDEAS = [
   { name: 'Booking website', title: 'Book a table', parts: ['Gallery', 'Availability', 'Enquiries'], note: 'A fast site where guests see free slots and book in two taps.' },
@@ -14,10 +14,36 @@ const IDEAS = [
 export function ProductBuilder() {
   const [i, setI] = useState(0)
   const idea = IDEAS[i]
+  const stageRef = useRef<HTMLDivElement>(null)
+  const [run, setRun] = useState(0)
+  const [on, setOn] = useState(false)
+
+  // Start building when the card scrolls into view, then rebuild every few seconds while it stays visible.
+  useEffect(() => {
+    const el = stageRef.current
+    if (!el) return
+    let timer = 0
+    const io = new IntersectionObserver(
+      ([e]) => {
+        window.clearInterval(timer)
+        setOn(e.isIntersecting)
+        if (e.isIntersecting) {
+          setRun((r) => r + 1)
+          timer = window.setInterval(() => setRun((r) => r + 1), 6500)
+        }
+      },
+      { threshold: 0.5 },
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      window.clearInterval(timer)
+    }
+  }, [])
 
   return (
     <section className="wrap" aria-labelledby="builder-title">
-      <div className="builder" data-reveal>
+      <div className="builder" data-reveal ref={stageRef}>
         <div className="builder-copy">
           <p className="mono builder-kicker">Try it</p>
           <h2 id="builder-title">What would you like built?</h2>
@@ -33,7 +59,7 @@ export function ProductBuilder() {
           </p>
         </div>
 
-        <div className="builder-stage" key={i} aria-hidden="true">
+        <div className={`builder-stage${on ? ' is-on' : ''}`} key={`${i}-${run}`} aria-hidden="true">
           <div className="bs-bar">
             <i />
             <i />

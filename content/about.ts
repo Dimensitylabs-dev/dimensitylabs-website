@@ -70,9 +70,33 @@ export const TEAM: readonly { name: string; role: string; lead?: boolean; photo?
   { name: 'Chinmay Namase', role: 'Business Analyst', photo: '/images/team/chinmay-namase.jpg' },
   { name: 'Mahi Suthar', role: 'Content Associate', photo: '/images/team/mahi-suthar.jpg' },
   { name: 'Mihika Mhatre', role: 'HR Manager', photo: '/images/team/mihika-mhatre.jpg' },
-  { name: 'Maitreyee Bhavsar', role: 'Content Associate', photo: '/images/team/maitreyee-bhavsar.jpg' },
+  { name: 'Maitri Bhavsar', role: 'Content Associate', photo: '/images/team/maitri-bhavsar.jpg' },
   { name: 'Rajvi Joshi', role: 'Operations Manager', photo: '/images/team/rajvi-joshi.jpg' },
   { name: 'Soham Sawant', role: 'Automation Engineer', photo: '/images/team/soham-sawant.jpg' },
   { name: 'Anushka Mali', role: 'Business Development Associate', photo: '/images/team/anushka-mali.jpg' },
   { name: 'Siddhi Tiwari', role: 'Content Creation', photo: '/images/team/siddhi-tiwari.jpg' },
+]
+
+/* Leadership thoughts shown on the home page. Drafted from what the site already says about how we work: edit the wording freely. */
+export const FOUNDER_NOTES: { name: string; role: string; photo: string; thought: string }[] = [
+  {
+    name: 'Suraj Phirke',
+    role: 'Founder & CTO',
+    photo: '/images/team/suraj-phirke.jpg',
+    thought:
+      'Clear decisions early, simple systems your team can own.',
+  },
+  {
+    name: 'James Lewis',
+    role: 'Co-founder & CEO',
+    photo: '/images/team/james-lewis.jpg',
+    thought:
+      'Honest timelines and long relationships, built on real value.',
+  },
+  {
+    name: 'Deep Godhani',
+    role: 'CFO',
+    photo: '/images/team/deep-godhani.jpg',
+    thought: 'Business is about more than money. Money is how it tells the truth.',
+  },
 ]

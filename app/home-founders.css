@@ -1,0 +1,11 @@
+.dl .founder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 36px 0 0; padding: 0; list-style: none; }
+.dl .founder { display: flex; flex-direction: column; gap: 28px; padding: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 28px; transition: translate 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.5s ease; }
+.dl .founder blockquote { margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; letter-spacing: -0.01em; }
+.dl .founder blockquote::before { content: '\201C'; display: block; font-size: 54px; line-height: 0.6; margin-bottom: 14px; color: var(--dl-muted); }
+.dl .founder-by { display: flex; align-items: center; gap: 14px; margin-top: auto; }
+.dl .founder-by img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: center 18%; background: #fff; border: 1px solid var(--border); }
+.dl .founder-by p, .dl .founder-by-text { display: grid; gap: 2px; margin: 0; font-size: 15px; }
+.dl .founder-by-text { margin-top: auto; }
+.dl .founder-by span, .dl .founder-by-text span { color: var(--dl-muted); font-size: 13px; }
+@media (hover: hover) { .dl .founder:hover { translate: 0 -6px; border-color: var(--text); box-shadow: 0 30px 60px -38px var(--shadow); } }
+.dl .founders .founder blockquote { font-size: clamp(20px, 2vw, 26px); line-height: 1.3; }

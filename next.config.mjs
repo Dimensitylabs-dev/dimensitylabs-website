@@ -11,6 +11,13 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // The .com site is the main address: send the old .dev host there (permanent, keeps the path).
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '(www\\.)?dimensitylabs\\.dev' }],
+        destination: 'https://www.dimensitylabs.com/:path*',
+        permanent: true,
+      },
       {
         source: '/work',
         destination: '/projects',
