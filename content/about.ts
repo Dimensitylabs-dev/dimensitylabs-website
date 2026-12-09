@@ -100,3 +100,61 @@ export const FOUNDER_NOTES: { name: string; role: string; photo: string; thought
     thought: 'Business is about more than money. Money is how it tells the truth.',
   },
 ]
+
+/* One line from each team member, rolling on the home page. Shortened from their own words. */
+export const TEAM_VOICES: { name: string; role: string; photo: string; quote: string }[] = [
+  {
+    name: 'Chinmay Namase',
+    role: 'Business Analyst',
+    photo: '/images/team/chinmay-namase.jpg',
+    quote: "Don't compete to be noticed. Build something that cannot be ignored.",
+  },
+  {
+    name: 'Pratham Mewada',
+    role: 'Developer',
+    photo: '/images/team/pratham-mewada.jpg',
+    quote: 'Empty states, loading skeletons, keyboard support: here the last ten percent is part of the job, not optional polish.',
+  },
+  {
+    name: 'Soham Sawant',
+    role: 'Automation Engineer',
+    photo: '/images/team/soham-sawant.jpg',
+    quote: 'Honest timelines give us room to test the edge cases, so issues get caught before a client ever sees them.',
+  },
+  {
+    name: 'Maitri Bhavsar',
+    role: 'Content Associate',
+    photo: '/images/team/maitri-bhavsar.jpg',
+    quote: 'Design and content sit with engineering from the first wireframe, so what we plan is what ships.',
+  },
+  {
+    name: 'Anushka Mali',
+    role: 'Business Development Associate',
+    photo: '/images/team/anushka-mali.jpg',
+    quote: 'We never over-promise to close a deal. When we commit to a timeline, engineering backs it up.',
+  },
+  {
+    name: 'Mihika Mhatre',
+    role: 'HR Manager',
+    photo: '/images/team/mihika-mhatre.jpg',
+    quote: 'Remote-first and async by default: fewer status meetings, more deep work and real ownership.',
+  },
+  {
+    name: 'Rajvi Joshi',
+    role: 'Operations Manager',
+    photo: '/images/team/rajvi-joshi.jpg',
+    quote: 'Our agreements are plain: clear IP ownership, clear deliverables, and terms a founder can sign without a translator.',
+  },
+  {
+    name: 'Mahi Suthar',
+    role: 'Content Associate',
+    photo: '/images/team/mahi-suthar.jpg',
+    quote: 'We cut the buzzwords until a busy founder can see in ten seconds what a system does and where its limits are.',
+  },
+  {
+    name: 'Siddhi Tiwari',
+    role: 'Content Creation',
+    photo: '/images/team/siddhi-tiwari.jpg',
+    quote: 'Our case studies tell what broke, how we fixed it, and what changed for the client. No dressed-up numbers.',
+  },
+]

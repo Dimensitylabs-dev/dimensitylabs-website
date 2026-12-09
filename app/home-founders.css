@@ -9,3 +9,28 @@
 .dl .founder-by span, .dl .founder-by-text span { color: var(--dl-muted); font-size: 13px; }
 @media (hover: hover) { .dl .founder:hover { translate: 0 -6px; border-color: var(--text); box-shadow: 0 30px 60px -38px var(--shadow); } }
 .dl .founders .founder blockquote { font-size: clamp(20px, 2vw, 26px); line-height: 1.3; }
+
+/* Team voices: a rolling strip (components/home/testimonials.tsx). */
+.dl .voices .section-head { grid-template-columns: minmax(0, 1fr); margin-bottom: 0; }
+.dl .voices-strip {
+  display: flex;
+  margin-top: 36px;
+  padding-block: 10px 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.dl .voices-strip::-webkit-scrollbar { display: none; }
+.dl .voices-strip.is-dragging { user-select: none; }
+.dl .voices-row { display: flex; flex: none; gap: 16px; margin: 0; padding: 0 8px; list-style: none; }
+.dl .voices .voice { flex: none; width: 380px; gap: 22px; padding: 28px; }
+.dl .voices .voice blockquote { font-size: 19px; line-height: 1.4; }
+.dl .voices .voice blockquote::before { font-size: 44px; margin-bottom: 10px; }
+@media (max-width: 640px) {
+  .dl .voices .voice { width: 290px; padding: 22px; }
+  .dl .voices .voice blockquote { font-size: 16.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dl .voices-row[aria-hidden] { display: none; }
+}
