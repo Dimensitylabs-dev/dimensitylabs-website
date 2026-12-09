@@ -31,6 +31,8 @@ interface ApplicationFormProps {
   onPositionChange?: (pos: string) => void;
 }
 
+const CAREERS_INBOX = 'hr@dimensitylabs.com';
+
 export function ApplicationForm({
   selectedPosition,
   onPositionChange,
@@ -58,6 +60,14 @@ export function ApplicationForm({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // FormSubmit sends applicants back to /careers?applied=1 after delivering the application.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('applied') === '1') {
+      setIsSubmitted(true);
+      window.history.replaceState(null, '', '/careers#apply-form');
+    }
+  }, []);
 
   // Sync incoming selectedPosition prop if changed externally (e.g. from clicking accordion "Apply")
   useEffect(() => {
@@ -215,45 +225,61 @@ export function ApplicationForm({
     setIsSubmitting(true);
 
     try {
-      const payload = new FormData();
-      payload.append('fullName', formData.fullName);
-      payload.append('email', formData.email);
-      payload.append('phone', formData.phone);
-      payload.append('city', formData.city);
-      payload.append('college', formData.college);
-      payload.append('degree', formData.degree);
-      payload.append('graduationYear', formData.graduationYear);
-      payload.append('position', formData.position);
-      payload.append('linkedin', formData.linkedin);
-      payload.append('portfolioUrl', formData.portfolioUrl);
-      payload.append('skills', formData.skills);
-      payload.append('introduction', formData.introduction);
-      payload.append('whyJoin', formData.whyJoin);
-      payload.append('consent', String(formData.consent));
+      // Applications go straight to the HR inbox through FormSubmit (formsubmit.co), as a normal
+      // multipart form post so the resume is attached. FormSubmit then sends the applicant back here.
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = `https://formsubmit.co/${CAREERS_INBOX}`;
+      form.enctype = 'multipart/form-data';
+      form.acceptCharset = 'UTF-8';
+      form.style.display = 'none';
+
+      const add = (name: string, value: string) => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        input.value = value;
+        form.appendChild(input);
+      };
+
+      add('_subject', `[Internship Application] ${formData.position}: ${formData.fullName}`);
+      add('_template', 'table');
+      add('_captcha', 'false');
+      add('_next', `${window.location.origin}/careers?applied=1#apply-form`);
+      add('_honey', '');
+      add('Position', formData.position);
+      add('Full name', formData.fullName);
+      add('email', formData.email);
+      add('Phone', formData.phone);
+      add('City / Location', formData.city || 'Not provided');
+      add('College / University', formData.college || 'Not provided');
+      add('Degree / Course', formData.degree || 'Not provided');
+      add('Graduation / Current year', formData.graduationYear || 'Not provided');
+      add('LinkedIn', formData.linkedin || 'Not provided');
+      add('Portfolio / Work URL', formData.portfolioUrl || 'Not provided');
+      add('Skills', formData.skills || 'Not provided');
+      add('Short introduction', formData.introduction || 'Not provided');
+      add('Why join us', formData.whyJoin || 'Not provided');
+      add('Consent', formData.consent ? 'Yes' : 'No');
 
       if (resumeFile) {
-        payload.append('resume', resumeFile);
+        const file = document.createElement('input');
+        file.type = 'file';
+        file.name = 'attachment';
+        const transfer = new DataTransfer();
+        transfer.items.add(resumeFile);
+        file.files = transfer.files;
+        form.appendChild(file);
       }
 
-      const res = await fetch('/api/careers/apply', {
-        method: 'POST',
-        body: payload,
-      });
-
-      const data = await res.json().catch(() => ({}));
-
-      if (!res.ok) {
-        throw new Error(data.error || 'Failed to submit application.');
-      }
-
-      setIsSubmitted(true);
-    } catch (err) {
+      document.body.appendChild(form);
+      form.submit();
+    } catch {
+      setIsSubmitting(false);
       setErrors((prev) => ({
         ...prev,
-        form: err instanceof Error ? err.message : 'Something went wrong. Please try again.',
+        form: `Something went wrong. Please email your resume to ${CAREERS_INBOX}.`,
       }));
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
