@@ -5,6 +5,8 @@ import { Integrity } from '@/components/services/integrity'
 import { StackGrid } from '@/components/services/stack-grid'
 import { Timeline } from '@/components/services/timeline'
 import { Words } from '@/components/home/split-text'
+import { OG_IMAGES, breadcrumbJsonLd } from '@/lib/site'
+import { JsonLd } from '@/components/seo/json-ld'
 
 export const metadata: Metadata = {
   title: 'Services: Web, Mobile, AI & Design Solutions',
@@ -16,6 +18,7 @@ export const metadata: Metadata = {
     description:
       'Full-spectrum digital product services: web development, mobile apps, AI integration, UX design, and digital transformation.',
     url: '/services',
+    images: OG_IMAGES,
   },
 }
 
@@ -36,6 +39,7 @@ function Head({ kicker, id, title, note }: { kicker: string; id: string; title: 
 export default function ServicesPage() {
   return (
     <main id="main-content" className="dl pg-services">
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Services', path: '/services' }])} />
       <section className="wrap page-head" aria-labelledby="page-title">
         <p className="kicker mono">Services</p>
         <h1 id="page-title" data-split>

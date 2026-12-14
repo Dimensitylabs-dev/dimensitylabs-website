@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { FaqSection, type Faq } from "@/components/seo/faq-section";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbJsonLd } from "@/lib/site";
 import { ArrowRight } from "lucide-react";
 import { PageCtaBand } from "@/components/pages/page-cta-band";
 
@@ -9,6 +12,7 @@ export interface IndustryDetailContent {
   challenges: string[];
   approach: string;
   caseStudies: Array<{ title: string; href: string; note: string }>;
+  faqs?: Faq[];
   jsonLd?: Record<string, unknown>;
 }
 
@@ -17,10 +21,10 @@ export function IndustryDetailPage({ content }: { content: IndustryDetailContent
     <>
       <main id="main-content" className="min-h-screen bg-background pt-32 pb-0">
         {content.jsonLd && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(content.jsonLd) }}
-          />
+          <>
+            <JsonLd data={content.jsonLd} />
+            <JsonLd data={breadcrumbJsonLd([{ name: String(content.jsonLd.name), path: new URL(String(content.jsonLd.url)).pathname }])} />
+          </>
         )}
 
         <div className="max-w-4xl mx-auto px-6 lg:px-12 pb-24">
@@ -50,6 +54,8 @@ export function IndustryDetailPage({ content }: { content: IndustryDetailContent
             <h2 className="text-2xl font-display mb-4">Our approach</h2>
             <p className="text-muted-foreground leading-relaxed text-lg">{content.approach}</p>
           </div>
+
+          {content.faqs && <FaqSection faqs={content.faqs} />}
 
           <div className="mt-16">
             <h2 className="text-2xl font-display mb-6">Proof in this vertical</h2>
