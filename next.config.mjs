@@ -11,11 +11,31 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      // The .com site is the main address: send the old .dev host there (permanent, keeps the path).
+      // One official host: the apex. www redirects to it permanently (one hop, path kept).
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.dimensitylabs.com' }],
+        destination: 'https://dimensitylabs.com/:path*',
+        permanent: true,
+      },
+      // Old .dev domain (apex and www). Pages that moved or are hidden go straight to their
+      // closest .com page, so there is never a second hop.
+      {
+        source: '/pricing',
+        has: [{ type: 'host', value: '(www\\.)?dimensitylabs\\.dev' }],
+        destination: 'https://dimensitylabs.com/contact',
+        permanent: true,
+      },
+      {
+        source: '/work',
+        has: [{ type: 'host', value: '(www\\.)?dimensitylabs\\.dev' }],
+        destination: 'https://dimensitylabs.com/projects',
+        permanent: true,
+      },
       {
         source: '/:path*',
         has: [{ type: 'host', value: '(www\\.)?dimensitylabs\\.dev' }],
-        destination: 'https://www.dimensitylabs.com/:path*',
+        destination: 'https://dimensitylabs.com/:path*',
         permanent: true,
       },
       {
@@ -33,6 +53,15 @@ const nextConfig = {
   },
   async headers() {
     return [
+      // Keep vercel.app hostnames and preview deployments out of search results.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '.*\\.vercel\\.app' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      ...(process.env.VERCEL_ENV && process.env.VERCEL_ENV !== 'production'
+        ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]
+        : []),
       {
         source: '/(.*)',
         headers: [

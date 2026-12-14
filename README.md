@@ -30,7 +30,7 @@ Create a `.env.local` file for local development (and set the same values in pro
 
 ```bash
 # Public site URL (no trailing slash). Used for canonicals, sitemap, and robots.
-NEXT_PUBLIC_SITE_URL=https://dimensitylabs.dev
+NEXT_PUBLIC_SITE_URL=https://dimensitylabs.com
 
 # SMTP — required for the contact form to deliver mail
 SMTP_HOST=
