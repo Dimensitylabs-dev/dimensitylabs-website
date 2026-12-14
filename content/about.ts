@@ -17,7 +17,7 @@ export const FACTS = [
 ]
 
 export const TEAM_POINTS = [
-  'Small engineering-focused team.',
+  'Engineering-focused team.',
   'Direct involvement of founders and leads.',
   'Product engineering expertise.',
   'Modern technology stack.',
@@ -47,12 +47,12 @@ export const CONVICTIONS = [
   {
     label: 'Our Thesis',
     title: 'Build production-ready web, mobile, and AI systems without agency theater.',
-    body: 'We connect founders and enterprises directly with the senior engineers shipping their product, backed by transparent timelines, clear trade-offs, and full intellectual property ownership.',
+    body: 'We connect founders and enterprises directly with the engineers shipping their product, backed by transparent timelines, clear trade-offs, and full intellectual property ownership.',
   },
   {
     label: 'Our Craft',
     title: 'Replace sales handoffs and fragile demos with disciplined engineering.',
-    body: 'We work asynchronously across time zones with senior-led execution, building AI workflows around verifiable citations, systematic evaluations, and strict operational guardrails.',
+    body: 'We work asynchronously across time zones with engineer-led execution, building AI workflows around verifiable citations, systematic evaluations, and strict operational guardrails.',
   },
   {
     label: 'Our Permanence',
