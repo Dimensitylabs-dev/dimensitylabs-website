@@ -2,6 +2,8 @@
    MEND-X, Chronos Workflow and Aperio are reference builds, not client work, and say so wherever they appear.
    Update `updated` whenever an article changes: the sitemap and Article markup read it. */
 
+import { TREND_POSTS } from './blog-trends'
+
 export interface BlogSection {
   heading: string
   body: string[]
@@ -28,7 +30,7 @@ export interface BlogPost {
 
 const SURAJ = { name: 'Suraj Phirke', role: 'Founder & CTO' }
 
-export const POSTS: BlogPost[] = [
+const CORE_POSTS: BlogPost[] = [
   {
     slug: 'similarity-gate-stops-rag-from-guessing',
     title: 'How a similarity gate stops a RAG system from guessing',
@@ -253,5 +255,7 @@ export const POSTS: BlogPost[] = [
     ],
   },
 ]
+
+export const POSTS: BlogPost[] = [...CORE_POSTS, ...TREND_POSTS]
 
 export const getPost = (slug: string) => POSTS.find((p) => p.slug === slug)
