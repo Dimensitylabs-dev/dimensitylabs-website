@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/pages/legal-page";
+import { OG_IMAGES } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: "Accessibility Statement",
   description:
     "Dimensity Labs is committed to ensuring digital accessibility for people with disabilities. Learn about our accessibility efforts and standards.",
   alternates: { canonical: "/accessibility" },
+  openGraph: { title: "Accessibility Statement | Dimensity Labs", url: "/accessibility", images: OG_IMAGES },
 };
 
 const sections = [
