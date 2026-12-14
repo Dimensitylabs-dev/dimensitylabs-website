@@ -91,10 +91,10 @@ export function LegalPage({ eyebrow, title, subtitle, lastUpdated, sections }: L
           <p className="text-sm text-muted-foreground leading-relaxed">
             If you have any questions about this policy, please contact us at{' '}
             <a
-              href="mailto:legal@dimensitylabs.dev"
+              href="mailto:legal@dimensitylabs.com"
               className="text-foreground underline underline-offset-4 hover:text-foreground/80 transition-colors"
             >
-              legal@dimensitylabs.dev
+              legal@dimensitylabs.com
             </a>
           </p>
         </div>
