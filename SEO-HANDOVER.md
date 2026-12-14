@@ -69,3 +69,8 @@ See `docs/seo/content-proposal.md`. Facts in `lib/projects-data.ts` and `content
 - **Kept as is by owner decision:** existing metrics in `lib/projects-data.ts`, the "™" in titles, demo links (`*.dimensitylabs.dev`, `vercel.app`). Note: unsourced figures there are still unsourced; new copy deliberately does not repeat them.
 - **Blog:** `/blog` and five articles (`content/blog.ts`), each with a direct answer first, named author, dates, sources, Article + BreadcrumbList markup, sitemap entries and a footer link. Facts come only from the repo; reference builds are labelled. **Author is set to Suraj Phirke (Founder & CTO): he must read and approve every article before deploy, and the dates (2026-12-14) should be set to the real publish date.** No numbers from the unsourced metrics are used. Sources are external primary links; click-check them.
 - **Not done:** Up 'n Roll detail page, About FAQs, case-study outcomes (none confirmed).
+
+## Blog review and results
+- `seo-reviewer` checked the blog and FAQ copy against the repo; sentences it could not trace (edge-model sizes, the "how we approached" tournament process, a phones statistic, a booking-form detail) were removed or reworded as general guidance. Cosine similarity source changed from Wikipedia to scikit-learn docs.
+- Audit: OK on 26 sitemap URLs. Lighthouse mobile (local): `/blog` and a post both perf 99, a11y 100, best-practices 96, SEO 100, LCP 1.4 s, CLS 0.
+- Still needs the owner: author attribution (Suraj Phirke on all five), real publish dates, whether the 2-6 month and "days to a few weeks" timelines (now also in FAQPage markup) are real estimates, and whether Instagram is a real profile.

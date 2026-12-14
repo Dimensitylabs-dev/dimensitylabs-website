@@ -71,7 +71,7 @@ export const POSTS: BlogPost[] = [
     ],
     sources: [
       { label: 'Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)', url: 'https://arxiv.org/abs/2005.11401' },
-      { label: 'Cosine similarity (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Cosine_similarity' },
+      { label: 'scikit-learn documentation: cosine similarity', url: 'https://scikit-learn.org/stable/modules/metrics.html#cosine-similarity' },
     ],
     related: [
       { label: 'MEND-X reference build', href: '/projects/mend-x' },
@@ -147,7 +147,7 @@ export const POSTS: BlogPost[] = [
       {
         heading: 'What does the split cost?',
         body: [
-          'More moving parts to deploy and keep in sync, and smaller models at the edge than in the cloud. Whichever tier answers, the same similarity gate applies, so a weak match is refused instead of guessed. We have not published latency measurements from a plant, so treat any figure for this build as a design target.',
+          'More moving parts to deploy and keep in sync. In the build, the similarity gate is a pipeline stage that sits before tiered answer generation, so a weak match is refused instead of guessed. We have not published latency measurements from a plant, so treat any figure for this build as a design target.',
         ],
       },
     ],
@@ -188,13 +188,13 @@ export const POSTS: BlogPost[] = [
         heading: 'What should a booking or inquiry path do?',
         body: [
           'Make the next step obvious and short. For the Dhimahi Banquet Hall site in Virar West, Mumbai (also listed as live client work), we built a React, Vite and Tailwind CSS site with Framer Motion. It presents packages, lets a family set a guest capacity of up to 500, shows catering details, and takes site-tour bookings and event inquiries.',
-          'Inquiry flows that live only in phone calls or chat threads stall. A form that captures date, guests and contact details gives the venue something to follow up on.',
+          'Inquiry flows that live only in phone calls or chat threads stall. A reservation inquiry or a site-tour booking gives the venue something concrete to follow up on.',
         ],
       },
       {
         heading: 'What about mobile speed?',
         body: [
-          'Most local searches happen on phones. Keep images sized sensibly, avoid heavy scripts on the first screen, and test with Lighthouse and your own field data in Search Console rather than trusting one lab score.',
+          'Check in your own analytics how visitors arrive. If many use phones, keep images sized sensibly, avoid heavy scripts on the first screen, and test with Lighthouse and your own field data in Search Console rather than trusting one lab score.',
         ],
       },
     ],
@@ -210,42 +210,42 @@ export const POSTS: BlogPost[] = [
   },
   {
     slug: 'building-a-tournament-platform',
-    title: 'Building a tournament platform: registration, divisions and brackets',
+    title: 'What a grappling tournament platform needs: registration, divisions and brackets',
     description:
-      'How we approached Up ’n Roll, a no-gi grappling tournament platform with registration, weight classes, live brackets, rankings and admin-confirmed payments.',
+      'What a tournament platform has to handle, using Up \u2019n Roll, a no-gi grappling series platform, as the example: registration, weight classes, live brackets, rankings and admin-confirmed payments.',
     answer:
-      'Model the divisions and weight classes first, because registration, brackets and rankings all depend on them. Then build registration, then live brackets and rankings, and let event admins confirm payments.',
+      'A tournament platform has to model divisions and weight classes, take registrations against them, run brackets and rankings, and handle payments. In general, getting the division model right matters most, because the other parts depend on it.',
     author: SURAJ,
     published: '2026-12-14',
     updated: '2026-12-14',
     sections: [
       {
-        heading: 'What is Up ’n Roll?',
+        heading: 'What is Up \u2019n Roll?',
         body: [
-          'Up ’n Roll is a tournament platform for a no-gi grappling series, built and shipped for a client and live at upnroll.in. It handles athlete registration with division and weight-class selection, live brackets, rankings and event listings.',
+          'Up \u2019n Roll is a tournament platform for a no-gi grappling series, built and shipped for a client and live at upnroll.in. It handles athlete registration with division and weight-class selection, live brackets, rankings and event listings, with payment confirmation handled by event admins.',
         ],
       },
       {
-        heading: 'Why start with divisions?',
+        heading: 'Why do divisions matter so much?',
         body: [
-          'An athlete’s division and weight class decide who they can enter against. If that model is wrong, every later step is wrong too: the registration form, the bracket and the rankings. Getting it right first avoids rework.',
+          'As general guidance rather than a description of our project history: an athlete\u2019s division and weight class decide who they can be matched against. Registration forms, brackets and rankings all read from that model, so mistakes in it spread to every later step.',
         ],
       },
       {
-        heading: 'How do payments work?',
+        heading: 'Who confirms payments?',
         body: [
-          'Payment confirmation is handled by event admins. That keeps the organiser in control of who is entered, at the cost of manual steps on their side. Automating it is an option if volume grows.',
+          'On Up \u2019n Roll, event admins confirm payments. For any tournament platform, the question to settle early is whether organisers confirm entries by hand or the system reconciles payments automatically.',
         ],
       },
       {
-        heading: 'What would we do differently at larger scale?',
+        heading: 'What are we not claiming?',
         body: [
-          'We have not published results for this platform, and we make no claims about attendance or outcomes. At larger scale, automated payment reconciliation and load testing around event day would be the first things to look at.',
+          'We have not published results for this platform, and we make no claims about attendance or outcomes.',
         ],
       },
     ],
     sources: [
-      { label: 'Up ’n Roll (live client site)', url: 'https://upnroll.in/' },
+      { label: 'Up \u2019n Roll (live client site)', url: 'https://upnroll.in/' },
     ],
     related: [
       { label: 'Projects', href: '/projects' },
