@@ -85,7 +85,7 @@ export function DevelopersSection() {
           }`}
         >
           <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-md">
-            A small team obsessed with craft. Every project gets our founders and leads: direct access, no account-manager theater.
+            A team obsessed with craft. Every project gets our founders and leads: direct access, no account-manager theater.
           </p>
           <div className="grid grid-cols-2 gap-6">
             {features.map((feature, index) => (

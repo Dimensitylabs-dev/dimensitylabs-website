@@ -2,23 +2,27 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Words } from '@/components/home/split-text'
 import { WorkList } from '@/components/work/work-list'
+import { OG_IMAGES, breadcrumbJsonLd } from '@/lib/site'
+import { JsonLd } from '@/components/seo/json-ld'
 
 export const metadata: Metadata = {
   title: 'Our Projects: Selected Case Studies & Portfolio',
   description:
-    'Explore transformative digital products built by Dimensity Labs. High-end case studies spanning web applications, mobile platforms, and serverless workflows.',
+    'Explore digital products built by Dimensity Labs: case studies and reference builds across web applications, hospitality sites and AI systems, each labelled by type.',
   alternates: { canonical: '/projects' },
   openGraph: {
     title: 'Our Projects: Selected Case Studies & Portfolio | Dimensity Labs',
     description:
-      'Explore transformative digital products built by Dimensity Labs. High-end case studies spanning web, mobile, and serverless workflows.',
+      'Explore digital products built by Dimensity Labs: case studies and reference builds across web, hospitality and AI systems.',
     url: '/projects',
+    images: OG_IMAGES,
   },
 }
 
 export default function ProjectsPage() {
   return (
     <main id="main-content" className="dl pg-work">
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Projects', path: '/projects' }])} />
       <section className="wrap page-head" aria-labelledby="page-title">
         <p className="kicker mono">Work</p>
         <h1 id="page-title" data-split>

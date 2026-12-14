@@ -3,8 +3,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Calendar, Clock, Sparkles, User, ExternalLink } from 'lucide-react';
 import { ENGAGEMENT_TIER_LABELS, projects } from '@/lib/projects-data';
+import { OG_IMAGES, SITE_URL, breadcrumbJsonLd } from '@/lib/site'
+import { JsonLd } from '@/components/seo/json-ld'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dimensitylabs.com';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -34,6 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${project.title} Case Study | Dimensity Labs`,
       description: project.description,
       url: `/projects/${project.slug}`,
+      images: OG_IMAGES,
     },
   };
 }
@@ -67,9 +69,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkJsonLd) }}
+      <JsonLd data={creativeWorkJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Projects', path: '/projects' },
+          { name: project.title, path: `/projects/${project.slug}` },
+        ])}
       />
       
       <main id="main-content" className="min-h-screen bg-background text-foreground pt-32 pb-24 relative overflow-hidden">
