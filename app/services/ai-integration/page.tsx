@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ServiceDetailPage } from "@/components/pages/service-detail-page";
+import { OG_IMAGES, SITE_URL } from '@/lib/site'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dimensitylabs.com";
 
 export const metadata: Metadata = {
   title: "AI Integration: Production RAG, Agents & Guardrails",
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     description:
       "Production AI with guardrails: RAG pipelines, multi-agent systems, and ops tools built for industrial and enterprise workflows.",
     url: "/services/ai-integration",
+    images: OG_IMAGES,
   },
 };
 
@@ -52,6 +53,28 @@ export default function AiIntegrationPage() {
             title: "Aperio",
             href: "/projects/aperio",
             note: "Reference build · recycled-materials traceability",
+          },
+        ],
+        faqs: [
+          {
+            q: "What does AI integration mean at Dimensity Labs?",
+            a: "We embed language models and retrieval into products that must be trustworthy, with source citations, evaluation, and refusal when the evidence is weak.",
+          },
+          {
+            q: "What is a similarity gate?",
+            a: "A similarity gate checks how closely the retrieved source text matches a question and refuses to answer below a set threshold. In MEND-X, our reference build, the threshold is a cosine similarity of 0.75.",
+          },
+          {
+            q: "Do you have AI projects in production for clients?",
+            a: "The AI examples on this site are MEND-X and Aperio (reference builds, made to show capability) and ProcureAI (internal R&D). None of them is presented as a client engagement.",
+          },
+          {
+            q: "How long does an AI project take?",
+            a: "Focused pilots and sprints take weeks. Full production systems with operations integration typically take 2–6 months after discovery.",
+          },
+          {
+            q: "What do you deliver?",
+            a: "Use-case scoping and risk framing, retrieval pipelines with similarity gates, multi-agent orchestration where it earns its keep, evaluation harnesses and traceability, human-in-the-loop dashboards, and deployment and monitoring plans.",
           },
         ],
         jsonLd: {
