@@ -12,6 +12,12 @@ import { Statement } from '@/components/home/statement'
 import { Ticker } from '@/components/home/ticker'
 import { Words, wordCount } from '@/components/home/split-text'
 
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+}
+
 const LINE_1 = 'We Build Digital Products'
 const LINE_2 = 'That Move Business Forward.'
 
