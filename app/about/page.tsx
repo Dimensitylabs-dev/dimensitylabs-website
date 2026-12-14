@@ -7,17 +7,20 @@ import { Words } from '@/components/home/split-text'
 import { LogoStage } from '@/components/home/logo-stage'
 import { CONVICTIONS, FACTS, PHILOSOPHY } from '@/content/about'
 import { TESTIMONIALS } from '@/content/testimonials'
+import { OG_IMAGES, breadcrumbJsonLd } from '@/lib/site'
+import { JsonLd } from '@/components/seo/json-ld'
 
 export const metadata: Metadata = {
   title: 'About Us: Our Story & Values',
   description:
-    'Learn about Dimensity Labs. Founded in 2025, we combine world-class design and engineering to build digital products for the AI era.',
+    'Learn about Dimensity Labs. Founded in 2025, we combine design and engineering to build digital products for the AI era.',
   alternates: { canonical: '/about' },
   openGraph: {
     title: 'About Dimensity Labs: Our Story & Values',
     description:
       'Learn about Dimensity Labs. Founded in 2025, we combine design and engineering to build digital products for the AI era.',
     url: '/about',
+    images: OG_IMAGES,
   },
 }
 
@@ -38,6 +41,7 @@ function Rules({ items }: { items: { t: string; n: string }[] }) {
 export default function AboutPage() {
   return (
     <main id="main-content" className="dl pg-about">
+      <JsonLd data={breadcrumbJsonLd([{ name: 'About', path: '/about' }])} />
       <section className="wrap page-head" aria-labelledby="page-title">
         <p className="kicker mono">About</p>
         <h1 id="page-title" data-split>
@@ -49,6 +53,12 @@ export default function AboutPage() {
         <p data-reveal>
           We started Dimensity Labs because sales promises kept outrunning engineering. So founders and engineering
           leads do the work, and you talk to the people building your product.
+        </p>
+        <p data-reveal>
+          <strong>What is Dimensity Labs?</strong> Dimensity Labs is a digital product and AI integration studio. We
+          build web and mobile products, integrate AI with source citations and guardrails, and do design and UX. Our
+          team is based in India, with Mumbai as home, works remote-first, and serves clients in India and
+          internationally.
         </p>
       </section>
 

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/pages/legal-page";
+import { OG_IMAGES } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
     "Read the terms and conditions governing the use of Dimensity Labs services and website.",
   alternates: { canonical: "/terms" },
+  openGraph: { title: "Terms of Service | Dimensity Labs", url: "/terms", images: OG_IMAGES },
 };
 
 const sections = [

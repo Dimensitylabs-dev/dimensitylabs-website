@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ServiceDetailPage } from "@/components/pages/service-detail-page";
+import { OG_IMAGES, SITE_URL } from '@/lib/site'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dimensitylabs.com";
 
 export const metadata: Metadata = {
   title: "Web Development: Production Web Apps & Platforms",
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     description:
       "Custom web applications with honest timelines. From marketing sites to full-stack product platforms.",
     url: "/services/web-development",
+    images: OG_IMAGES,
   },
 };
 
@@ -52,6 +53,28 @@ export default function WebDevelopmentPage() {
             title: "Chronos Workflow",
             href: "/projects/chronos-workflow",
             note: "Reference build · multi-module SaaS workspace",
+          },
+        ],
+        faqs: [
+          {
+            q: "What does Dimensity Labs build on the web?",
+            a: "Marketing sites with SEO structure, booking and ordering flows, and full-stack platforms on Next.js and React, including APIs, authentication and data models.",
+          },
+          {
+            q: "How long does a web project take?",
+            a: "Brochure and local business sites take days to a few weeks. Custom product platforms typically take 2–6 months after discovery, depending on scope.",
+          },
+          {
+            q: "What do I receive at the end of a project?",
+            a: "Product discovery and technical scope, UI systems and responsive front ends, the full-stack build, performance, SEO and analytics hooks, and handoff documentation. Optional retainers are available.",
+          },
+          {
+            q: "Who will I work with?",
+            a: "Founders and engineering leads work directly on projects, so you talk to the people building your product rather than a chain of account managers.",
+          },
+          {
+            q: "Can I see examples?",
+            a: "Hugs and Mugs and Dhimahi Banquet Hall are listed on our projects page as live client projects. Chronos Workflow is a reference build, made to show capability and not a client engagement.",
           },
         ],
         jsonLd: {

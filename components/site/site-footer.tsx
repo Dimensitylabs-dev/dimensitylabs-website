@@ -17,7 +17,7 @@ const COLUMNS = [
       { label: 'Work and case studies', href: '/projects' },
       { label: 'About', href: '/about' },
       { label: 'Contact', href: '/contact' },
-      { label: 'Blog', href: 'https://blog.dimensitylabs.dev' },
+      { label: 'Blog', href: '/blog' },
       { label: 'Careers', href: '/careers' },
     ],
   },
@@ -33,9 +33,9 @@ const COLUMNS = [
   {
     title: 'Social',
     links: [
-      { label: 'Twitter', href: 'https://twitter.com/dimensitylabs' },
+      { label: 'Twitter', href: 'https://x.com/dimensitylabs' },
       { label: 'GitHub', href: 'https://github.com/dimensitylabs' },
-      { label: 'LinkedIn', href: 'https://linkedin.com/company/dimensitylabs' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/company/dimensitylabs' },
       { label: 'Instagram', href: 'https://www.instagram.com/dimensitylabs/' },
     ],
   },

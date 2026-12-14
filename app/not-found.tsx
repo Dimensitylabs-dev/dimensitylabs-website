@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: '404: Page Not Found | Dimensity Labs',
+  title: { absolute: 'Page not found | Dimensity Labs' },
   description: 'The page you are looking for could not be found. Explore our work or return to the home page.',
   robots: {
     index: false,

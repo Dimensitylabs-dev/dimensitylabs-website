@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { IndustryDetailPage } from "@/components/pages/industry-detail-page";
+import { OG_IMAGES, SITE_URL } from '@/lib/site'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dimensitylabs.com";
 
 export const metadata: Metadata = {
   title: "Hospitality Digital Products: Cafés, Venues & Local Brands",
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     description:
       "Digital storefronts and booking engines for hospitality businesses that need to convert local search into guests.",
     url: "/industries/hospitality",
+    images: OG_IMAGES,
   },
 };
 
@@ -42,6 +43,24 @@ export default function HospitalityPage() {
             title: "Dhimahi Banquet Hall",
             href: "/projects/dhimahi-banquet",
             note: "Venue showcase, packages, and inquiry funnel",
+          },
+        ],
+        faqs: [
+          {
+            q: "What does Dimensity Labs build for hospitality businesses?",
+            a: "Branded web products for cafés and venues: menus, galleries, booking inquiries, and local SEO structure.",
+          },
+          {
+            q: "Why have your own website instead of relying on aggregators?",
+            a: "Aggregator pages can bury your brand and margins. Your own site lets you own the visit, from ordering or reserving to a venue tour.",
+          },
+          {
+            q: "How do you approach a hospitality project?",
+            a: "We lead with the guest journey and the conversion event, ship fast, measure inquiries, and keep the stack simple enough for the business to operate.",
+          },
+          {
+            q: "Can I see examples?",
+            a: "Hugs and Mugs (an artisan café storefront) and Dhimahi Banquet Hall (a venue showcase with packages and an inquiry funnel) are listed on our projects page as live client projects.",
           },
         ],
         jsonLd: {

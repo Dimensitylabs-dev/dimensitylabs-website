@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/pages/legal-page";
+import { OG_IMAGES } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "Learn how Dimensity Labs collects, uses, and protects your personal information. Our commitment to your data privacy.",
   alternates: { canonical: "/privacy" },
+  openGraph: { title: "Privacy Policy | Dimensity Labs", url: "/privacy", images: OG_IMAGES },
 };
 
 const sections = [

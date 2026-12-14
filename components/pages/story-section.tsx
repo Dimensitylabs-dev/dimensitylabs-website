@@ -42,7 +42,7 @@ export function StorySection() {
             </p>
 
             <p>
-              We&apos;re small by design. We&apos;re selective by principle. And we&apos;re built to last.
+              We&apos;re selective by principle. And we&apos;re built to last.
             </p>
           </div>
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { IndustryDetailPage } from "@/components/pages/industry-detail-page";
+import { OG_IMAGES, SITE_URL } from '@/lib/site'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dimensitylabs.com";
 
 export const metadata: Metadata = {
   title: "Industrial AI: RAG for Manufacturing & Procurement",
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     description:
       "RAG for manufacturing, procurement agents, and ESG traceability, built for real ops constraints.",
     url: "/industries/industrial-ai",
+    images: OG_IMAGES,
   },
 };
 
@@ -47,6 +48,24 @@ export default function IndustrialAiPage() {
             title: "Aperio",
             href: "/projects/aperio",
             note: "Recycled materials lifecycle & carbon traceability",
+          },
+        ],
+        faqs: [
+          {
+            q: "What is industrial AI at Dimensity Labs?",
+            a: "Retrieval systems for manufacturing and procurement teams that cite their sources, respect latency budgets and compliance needs, and decline to answer when evidence is weak.",
+          },
+          {
+            q: "Which problems does it address?",
+            a: "Technicians losing hours in OEM manuals during downtime, procurement cycles lost in email and spreadsheets, ESG reporting without verifiable chain-of-custody, and generic AI demos that hallucinate under plant or ERP edge cases.",
+          },
+          {
+            q: "How do you approach an industrial AI project?",
+            a: "We start from the workflow and the failure mode, add retrieval, gates and human approval where risk is high, and ship measurable latency and auditability before expanding model ambition.",
+          },
+          {
+            q: "Which examples can I look at?",
+            a: "MEND-X and Aperio are reference builds, made to show capability. ProcureAI is internal R&D. None of them is a client engagement.",
           },
         ],
         jsonLd: {

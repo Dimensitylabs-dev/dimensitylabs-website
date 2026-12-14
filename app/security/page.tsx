@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/pages/legal-page";
+import { OG_IMAGES } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: "Security",
   description:
     "Learn about the security practices and measures Dimensity Labs implements to protect client data and project assets.",
   alternates: { canonical: "/security" },
+  openGraph: { title: "Security | Dimensity Labs", url: "/security", images: OG_IMAGES },
 };
 
 const sections = [
@@ -65,7 +67,7 @@ const sections = [
   {
     title: "8. Responsible Disclosure",
     content: [
-      "If you discover a security vulnerability on our website or in any product we maintain, we encourage responsible disclosure. Please report it to security@dimensitylabs.dev. We will acknowledge receipt within 24 hours and provide an initial assessment within 72 hours.",
+      "If you discover a security vulnerability on our website or in any product we maintain, we encourage responsible disclosure. Please report it to security@dimensitylabs.com. We will acknowledge receipt within 24 hours and provide an initial assessment within 72 hours.",
       "We do not pursue legal action against researchers who report vulnerabilities responsibly and in good faith.",
     ],
   },
