@@ -16,6 +16,8 @@ import { CommandMenu } from '@/components/site/command-menu'
 import { Dock } from '@/components/site/dock'
 import './globals.css'
 import './typography.css'
+import { SITE_URL, SITE_SLOGAN, SOCIAL_PROFILES } from '@/lib/site'
+import { JsonLd } from '@/components/seo/json-ld'
 
 /* Body: Manrope. Headings: Satoshi (Fontshare, free for commercial use).
    They keep the old variable names so every existing rule picks them up. */
@@ -42,8 +44,6 @@ const instrumentSerif = Instrument_Serif({
   preload: false,
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.dimensitylabs.com'
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -66,7 +66,6 @@ export const metadata: Metadata = {
   creator: 'Dimensity Labs',
   publisher: 'Dimensity Labs',
   robots: { index: true, follow: true },
-  alternates: { canonical: SITE_URL },
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -111,43 +110,42 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${manrope.variable} ${satoshi.variable} ${instrumentSerif.variable} font-sans antialiased`}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@graph': [
-                {
-                  '@type': 'Organization',
-                  '@id': `${SITE_URL}/#organization`,
-                  name: 'Dimensity Labs',
-                  url: SITE_URL,
-                  logo: {
-                    '@type': 'ImageObject',
-                    url: `${SITE_URL}/icon-512x512.png`,
-                    width: 512,
-                    height: 512,
-                  },
-                  image: `${SITE_URL}/opengraph-image`,
-                  sameAs: [
-                    'https://twitter.com/dimensitylabs',
-                    'https://github.com/dimensitylabs',
-                    'https://linkedin.com/company/dimensitylabs',
-                    'https://www.instagram.com/dimensitylabs/',
-                  ],
-                  foundingDate: '2025',
-                  description:
-                    'Digital Product & AI Integration Studio. Founders and engineers ship production web, mobile, and AI products with honest timelines.',
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@graph': [
+              {
+                '@type': 'Organization',
+                '@id': `${SITE_URL}/#organization`,
+                name: 'Dimensity Labs',
+                url: SITE_URL,
+                slogan: SITE_SLOGAN,
+                logo: {
+                  '@type': 'ImageObject',
+                  url: `${SITE_URL}/icon-512x512.png`,
+                  width: 512,
+                  height: 512,
                 },
-                {
-                  '@type': 'WebSite',
-                  '@id': `${SITE_URL}/#website`,
-                  url: SITE_URL,
-                  name: 'Dimensity Labs',
-                  publisher: { '@id': `${SITE_URL}/#organization` },
+                image: `${SITE_URL}/opengraph-image`,
+                sameAs: SOCIAL_PROFILES,
+                foundingDate: '2025',
+                description:
+                  'Dimensity Labs is a digital product and AI integration studio: web, mobile, AI integration, design and UX, for clients in India and internationally.',
+                contactPoint: {
+                  '@type': 'ContactPoint',
+                  contactType: 'customer service',
+                  email: 'contact@dimensitylabs.com',
+                  telephone: '+91-9137117451',
                 },
-              ],
-            }),
+              },
+              {
+                '@type': 'WebSite',
+                '@id': `${SITE_URL}/#website`,
+                url: SITE_URL,
+                name: 'Dimensity Labs',
+                publisher: { '@id': `${SITE_URL}/#organization` },
+              },
+            ],
           }}
         />
         <a
