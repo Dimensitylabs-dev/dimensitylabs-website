@@ -3,6 +3,8 @@ import { Suspense } from 'react'
 import { ContactForm } from '@/components/contact/contact-form'
 import { CopyButton } from '@/components/contact/copy-button'
 import { Words } from '@/components/home/split-text'
+import { OG_IMAGES, breadcrumbJsonLd } from '@/lib/site'
+import { JsonLd } from '@/components/seo/json-ld'
 
 export const metadata: Metadata = {
   title: 'Contact Us: Start a Project or Request a Call',
@@ -13,6 +15,7 @@ export const metadata: Metadata = {
     title: 'Contact Dimensity Labs: Start a Project',
     description: 'Share budget, timeline, and goals. We respond with an honest fit check, no sales theater.',
     url: '/contact',
+    images: OG_IMAGES,
   },
 }
 
@@ -50,6 +53,7 @@ const faqJsonLd = {
 export default function ContactPage() {
   return (
     <main id="main-content" className="dl pg-contact">
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Contact', path: '/contact' }])} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <div className="wrap contact">
         <section aria-labelledby="page-title">
