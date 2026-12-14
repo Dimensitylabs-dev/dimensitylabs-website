@@ -1,0 +1,13 @@
+# Dimensity Labs
+
+> Dimensity Labs is a digital product and AI integration studio: web, mobile, AI integration, design and UX. We work with clients in India and internationally. Tagline: Built with Integrity. Not related to MediaTek Dimensity chips.
+
+## Pages
+- [Services](https://dimensitylabs.com/services): web, mobile, AI integration, design and UX
+- [Web development](https://dimensitylabs.com/services/web-development)
+- [AI integration](https://dimensitylabs.com/services/ai-integration)
+- [Industrial AI](https://dimensitylabs.com/industries/industrial-ai)
+- [Hospitality](https://dimensitylabs.com/industries/hospitality)
+- [Projects](https://dimensitylabs.com/projects): case studies and labelled reference builds
+- [About](https://dimensitylabs.com/about)
+- [Contact](https://dimensitylabs.com/contact)
