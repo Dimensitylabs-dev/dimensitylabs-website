@@ -22,7 +22,7 @@ interface CareersAccordionProps {
 }
 
 export function CareersAccordion({ onSelectPosition }: CareersAccordionProps) {
-  const [openItem, setOpenItem] = React.useState<string | undefined>("developer-intern");
+  const [openItem, setOpenItem] = React.useState<string | undefined>("ui-ux-design-intern");
 
   const handleApplyClick = (position: CareerPosition) => {
     onSelectPosition(position.title);
