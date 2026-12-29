@@ -36,11 +36,6 @@ export const PEOPLE = [
     role: 'Co-founder & CEO',
     bio: 'Drives business growth and client relationships. Ensures every engagement delivers real value and long-term partnership.',
   },
-  {
-    name: 'Deep Godhani',
-    role: 'CFO',
-    bio: 'Looks after the finances behind every project: budgets, pricing, contracts and invoicing, so clients know where they stand and the numbers stay honest.',
-  },
 ]
 
 export const CONVICTIONS = [
@@ -65,7 +60,6 @@ export const CONVICTIONS = [
 export const TEAM: readonly { name: string; role: string; lead?: boolean; photo?: string; href?: string; exact?: boolean }[] = [
   { name: 'Suraj Phirke', role: 'Founder & CTO', lead: true, photo: '/images/team/suraj-phirke.jpg' },
   { name: 'James Lewis', role: 'Co-founder & CEO', lead: true, exact: true, photo: '/images/team/james-lewis-2.jpg' },
-  { name: 'Deep Godhani', role: 'CFO', lead: true, photo: '/images/team/deep-godhani.jpg' },
   { name: 'Pratham Mewada', role: 'Developer', photo: '/images/team/pratham-mewada.jpg' },
   { name: 'Chinmay Namase', role: 'Business Analyst', photo: '/images/team/chinmay-namase.jpg' },
   { name: 'Mahi Suthar', role: 'Content Associate', photo: '/images/team/mahi-suthar.jpg' },
@@ -92,12 +86,6 @@ export const FOUNDER_NOTES: { name: string; role: string; photo: string; thought
     photo: '/images/team/james-lewis-2.jpg',
     thought:
       "We'd rather lose a deal than make a promise we can't keep.",
-  },
-  {
-    name: 'Deep Godhani',
-    role: 'CFO',
-    photo: '/images/team/deep-godhani.jpg',
-    thought: 'Business is about more than money. Money is how it tells the truth.',
   },
 ]
 
