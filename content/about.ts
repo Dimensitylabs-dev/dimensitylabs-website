@@ -91,7 +91,7 @@ export const FOUNDER_NOTES: { name: string; role: string; photo: string; thought
     role: 'Co-founder & CEO',
     photo: '/images/team/james-lewis-2.jpg',
     thought:
-      'Honest timelines and long relationships, built on real value.',
+      "We'd rather lose a deal than make a promise we can't keep.",
   },
   {
     name: 'Deep Godhani',

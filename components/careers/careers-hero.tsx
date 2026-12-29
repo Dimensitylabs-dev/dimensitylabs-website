@@ -1,10 +1,13 @@
 'use client';
 
+import { careerPositions } from '@/lib/careers-data';
+
 import { useEffect, useState } from 'react';
 import { ArrowDown, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function CareersHero() {
+  const hiring = careerPositions.length > 0;
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -43,11 +46,15 @@ export function CareersHero() {
             }`}
           >
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-foreground/[0.06] border border-foreground/15 text-xs sm:text-sm font-mono text-foreground/90 backdrop-blur-md shadow-xs hover:border-foreground/30 transition-colors">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span>We&apos;re Hiring Interns</span>
+              {hiring ? (
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+              ) : (
+                <span className="inline-flex rounded-full h-2 w-2 bg-foreground/40"></span>
+              )}
+              <span>{hiring ? "We're Hiring Interns" : 'No open roles right now'}</span>
               <Sparkles className="w-3.5 h-3.5 text-foreground/60 ml-0.5" />
             </div>
           </div>
@@ -89,7 +96,7 @@ export function CareersHero() {
                 size="lg"
                 className="group rounded-full bg-foreground text-background hover:bg-foreground/90 font-medium px-8 h-12 text-sm sm:text-base shadow-lg transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
               >
-                <span>Explore Open Roles</span>
+                <span>{hiring ? 'Explore Open Roles' : 'See Openings'}</span>
                 <ArrowDown className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-y-1" />
               </Button>
             </a>
