@@ -5,6 +5,7 @@ import { CareersHero } from './careers-hero';
 import { CareersAccordion } from './careers-accordion';
 import { CultureValues } from './culture-values';
 import { ApplicationForm } from './application-form';
+import { careerPositions } from '@/lib/careers-data';
 
 export function CareersPageClient() {
   const [selectedPosition, setSelectedPosition] = useState<string>('');
@@ -24,11 +25,13 @@ export function CareersPageClient() {
       {/* 3. Culture & Values strip */}
       <CultureValues />
 
-      {/* 4. Candidate Application Form */}
-      <ApplicationForm
-        selectedPosition={selectedPosition}
-        onPositionChange={setSelectedPosition}
-      />
+      {/* 4. Candidate Application Form (only while there are open roles) */}
+      {careerPositions.length > 0 && (
+        <ApplicationForm
+          selectedPosition={selectedPosition}
+          onPositionChange={setSelectedPosition}
+        />
+      )}
     </div>
   );
 }

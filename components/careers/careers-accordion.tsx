@@ -22,7 +22,7 @@ interface CareersAccordionProps {
 }
 
 export function CareersAccordion({ onSelectPosition }: CareersAccordionProps) {
-  const [openItem, setOpenItem] = React.useState<string | undefined>("ui-ux-design-intern");
+  const [openItem, setOpenItem] = React.useState<string | undefined>(careerPositions[0]?.id);
 
   const handleApplyClick = (position: CareerPosition) => {
     onSelectPosition(position.title);
@@ -39,18 +39,33 @@ export function CareersAccordion({ onSelectPosition }: CareersAccordionProps) {
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-foreground/[0.05] border border-foreground/10 text-xs font-mono text-muted-foreground">
             <Briefcase className="w-3.5 h-3.5 text-foreground/70" />
-            <span>Opportunities ({careerPositions.length})</span>
+            <span>{careerPositions.length ? `Opportunities (${careerPositions.length})` : 'No openings right now'}</span>
           </div>
 
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-display tracking-tight text-foreground">
             Open Opportunities
           </h2>
 
-          <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
-            Explore our current internship opportunities and find the role that matches
-            your skills, interests, and career goals.
-          </p>
+          {careerPositions.length > 0 && (
+            <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
+              Explore our current internship opportunities and find the role that matches
+              your skills, interests, and career goals.
+            </p>
+          )}
         </div>
+
+        {careerPositions.length === 0 && (
+          <div className="fx-card max-w-2xl mx-auto text-center rounded-3xl border border-foreground/10 bg-foreground/[0.02] p-10 sm:p-14 space-y-4">
+            <div className="w-14 h-14 rounded-full bg-foreground/[0.05] border border-foreground/10 mx-auto flex items-center justify-center">
+              <Sparkles className="w-6 h-6 text-foreground/70" />
+            </div>
+            <h3 className="text-3xl sm:text-4xl font-display text-foreground">Thank you for your interest.</h3>
+            <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
+              There are no open roles at Dimensity Labs right now. New openings will be posted
+              here, so please check back soon.
+            </p>
+          </div>
+        )}
 
         {/* Accordion Component */}
         <AccordionPrimitive.Root
