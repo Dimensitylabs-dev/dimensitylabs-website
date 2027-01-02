@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { CurrentYear } from './current-year'
 import { Brand } from './site-header'
 
 const COLUMNS = [
@@ -85,7 +86,7 @@ export function SiteFooter() {
           ))}
         </div>
         <div className="footer-bottom mono">
-          <span>© {new Date().getFullYear()} Dimensity Labs™. All rights reserved.</span>
+          <span>© <CurrentYear /> Dimensity Labs™. All rights reserved.</span>
           <span>Mumbai, India</span>
         </div>
       </div>
