@@ -532,7 +532,7 @@ export function ApplicationForm({
                   id="graduationYear"
                   name="graduationYear"
                   type="text"
-                  placeholder="e.g. 2026 or 3rd Year"
+                  placeholder="e.g. 2027 or 3rd Year"
                   value={formData.graduationYear}
                   onChange={handleInputChange}
                   className="bg-foreground/[0.02] border-foreground/15 rounded-xl h-12 focus-visible:ring-foreground/20 text-sm"
